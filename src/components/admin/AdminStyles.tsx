@@ -4,151 +4,124 @@ import { useState, useRef, useEffect, Children, isValidElement } from 'react';
 import type { ReactNode } from 'react';
 import styled, { keyframes } from 'styled-components';
 
-// ============================================
-// Shared admin styled-components
-// Used across all admin CRUD pages
-// winnticket-style design in styled-components
-// ============================================
+/* 관리자 화면 공통 부품. 사이트 본문과 같은 PUUS 토큰을 쓴다.
+   회색 단계와 검정 하나로 만들고, 다크 모드는 토큰 값만 바뀌어서 여기서는 분기하지 않는다. */
 
 export const PageHeader = styled.div`
   display: flex;
   justify-content: space-between;
-  align-items: center;
+  align-items: flex-end;
   flex-wrap: wrap;
-  gap: 16px;
-  margin-bottom: 24px;
+  gap: var(--k-space-4);
+  margin-bottom: var(--k-space-6);
 `;
 
-export const PageTitle = styled.h1<{ $isDark: boolean }>`
-  font-size: 22px;
+export const PageTitle = styled.h1`
+  font-size: var(--k-text-2xl);
   font-weight: 700;
-  color: ${p => p.$isDark ? '#f5f5f7' : '#1d1d1f'};
-  letter-spacing: -0.5px;
+  line-height: 1.3;
+  color: var(--k-text);
 `;
 
 export const PageSubtitle = styled.p`
-  font-size: 13px;
-  color: #86868b;
-  margin-top: 4px;
+  margin-top: var(--k-space-1);
+  font-size: var(--k-text-sm);
+  color: var(--k-text-weak);
 `;
 
 // --- Cards ---
 
-export const Card = styled.div<{ $isDark: boolean }>`
-  background: ${p => p.$isDark ? '#1a1a1a' : '#ffffff'};
-  border: 1px solid ${p => p.$isDark ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.06)'};
-  border-radius: 12px;
+export const Card = styled.div`
+  background: var(--k-bg);
+  border: 1px solid var(--k-line);
+  border-radius: var(--k-radius-lg);
   overflow: hidden;
 `;
 
-export const CardHeader = styled.div<{ $isDark: boolean }>`
+export const CardHeader = styled.div`
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 20px 24px;
-  border-bottom: 1px solid ${p => p.$isDark ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.04)'};
+  gap: var(--k-space-3);
+  padding: var(--k-space-4) var(--k-space-5);
+  border-bottom: 1px solid var(--k-line);
 `;
 
 export const CardBody = styled.div`
-  padding: 24px;
+  padding: var(--k-space-5);
 `;
 
 // --- Buttons ---
 
-export const PrimaryButton = styled.button<{ $isDark?: boolean }>`
+const buttonBase = `
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 6px;
   height: 36px;
-  padding: 0 16px;
-  background: #0c8ce9;
-  color: #ffffff;
-  border: none;
-  border-radius: 8px;
-  font-size: 14px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: all 0.15s ease;
+  padding: 0 var(--k-space-4);
+  border: 1px solid transparent;
+  border-radius: var(--k-radius);
   font-family: inherit;
+  font-size: var(--k-text-md);
+  font-weight: 600;
   white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.15s var(--k-ease), border-color 0.15s var(--k-ease), color 0.15s var(--k-ease);
 
-  &:hover:not(:disabled) {
-    background: #0a7ad4;
-    transform: translateY(-1px);
-  }
-
+  &:active:not(:disabled) { transform: scale(0.97); }
   &:disabled {
-    opacity: 0.5;
+    background: var(--k-bg-hover);
+    border-color: transparent;
+    color: var(--k-text-disabled);
     cursor: not-allowed;
   }
 
   svg { width: 16px; height: 16px; }
 `;
 
-export const SecondaryButton = styled.button<{ $isDark: boolean }>`
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  height: 36px;
-  padding: 0 16px;
-  background: ${p => p.$isDark ? 'rgba(255,255,255,0.05)' : '#ffffff'};
-  color: ${p => p.$isDark ? 'rgba(255,255,255,0.7)' : 'rgba(0,0,0,0.6)'};
-  border: 1px solid ${p => p.$isDark ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.08)'};
-  border-radius: 8px;
-  font-size: 14px;
-  font-weight: 500;
-  cursor: pointer;
-  transition: all 0.15s ease;
-  font-family: inherit;
-  white-space: nowrap;
+export const PrimaryButton = styled.button`
+  ${buttonBase}
+  background: var(--k-accent);
+  color: var(--k-on-accent);
 
-  &:hover {
-    background: ${p => p.$isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.03)'};
-  }
+  &:hover:not(:disabled) { background: var(--k-accent-hover); }
+`;
 
-  svg { width: 16px; height: 16px; }
+export const SecondaryButton = styled.button`
+  ${buttonBase}
+  background: var(--k-bg);
+  border-color: var(--k-line-strong);
+  color: var(--k-text);
+
+  &:hover:not(:disabled) { background: var(--k-bg-hover); }
 `;
 
 export const DestructiveButton = styled.button`
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  height: 36px;
-  padding: 0 16px;
-  background: rgba(212, 24, 61, 0.1);
-  color: #d4183d;
-  border: 1px solid rgba(212, 24, 61, 0.2);
-  border-radius: 8px;
-  font-size: 14px;
-  font-weight: 500;
-  cursor: pointer;
-  transition: all 0.15s ease;
-  font-family: inherit;
-  white-space: nowrap;
+  ${buttonBase}
+  background: var(--k-bg);
+  border-color: var(--k-line-strong);
+  color: var(--k-danger);
 
-  &:hover {
-    background: rgba(212, 24, 61, 0.15);
-  }
-
-  svg { width: 16px; height: 16px; }
+  &:hover:not(:disabled) { background: var(--k-danger-bg); }
 `;
 
-export const GhostButton = styled.button<{ $isDark: boolean }>`
+export const GhostButton = styled.button`
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 32px;
-  height: 32px;
-  background: transparent;
+  width: var(--k-control-sm);
+  height: var(--k-control-sm);
+  background: none;
   border: none;
-  border-radius: 6px;
-  color: ${p => p.$isDark ? 'rgba(255,255,255,0.5)' : 'rgba(0,0,0,0.4)'};
+  border-radius: var(--k-radius);
+  color: var(--k-text-weak);
   cursor: pointer;
-  transition: all 0.15s ease;
+  transition: background 0.15s var(--k-ease), color 0.15s var(--k-ease);
 
   &:hover {
-    background: ${p => p.$isDark ? 'rgba(255,255,255,0.05)' : 'rgba(0,0,0,0.04)'};
-    color: ${p => p.$isDark ? '#f5f5f7' : '#1d1d1f'};
+    background: var(--k-bg-hover);
+    color: var(--k-text);
   }
 
   svg { width: 16px; height: 16px; }
@@ -159,152 +132,124 @@ export const GhostButton = styled.button<{ $isDark: boolean }>`
 export const FormGroup = styled.div`
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: var(--k-space-2);
 `;
 
-export const FormLabel = styled.label<{ $isDark: boolean }>`
-  font-size: 13px;
+export const FormLabel = styled.label`
+  font-size: var(--k-text-sm);
   font-weight: 600;
-  color: ${p => p.$isDark ? 'rgba(255,255,255,0.6)' : 'rgba(0,0,0,0.55)'};
+  color: var(--k-text-sub);
 `;
 
-export const FormInput = styled.input<{ $isDark: boolean }>`
-  height: 40px;
-  padding: 0 14px;
-  font-size: 14px;
-  background: ${p => p.$isDark ? 'rgba(255,255,255,0.05)' : '#f3f3f5'};
-  border: 1px solid ${p => p.$isDark ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.08)'};
-  border-radius: 8px;
-  color: ${p => p.$isDark ? '#f5f5f7' : '#1d1d1f'};
+const fieldBase = `
+  width: 100%;
   font-family: inherit;
-  transition: border-color 0.15s ease;
+  font-size: var(--k-text-md);
+  color: var(--k-text);
+  background: var(--k-bg);
+  border: 1px solid var(--k-line-strong);
+  border-radius: var(--k-radius);
+  transition: border-color 0.15s var(--k-ease);
 
-  &:focus {
-    outline: none;
-    border-color: #0c8ce9;
-  }
-
-  &::placeholder { color: #86868b; }
+  &:hover { border-color: var(--k-text-disabled); }
+  &:focus { outline: none; border-color: var(--k-accent); }
+  &:disabled { background: var(--k-bg-sub); color: var(--k-text-weak); }
+  &::placeholder { color: var(--k-text-disabled); }
 `;
 
-export const FormTextarea = styled.textarea<{ $isDark: boolean }>`
-  padding: 12px 14px;
-  font-size: 14px;
-  line-height: 1.6;
-  background: ${p => p.$isDark ? 'rgba(255,255,255,0.05)' : '#f3f3f5'};
-  border: 1px solid ${p => p.$isDark ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.08)'};
-  border-radius: 8px;
-  color: ${p => p.$isDark ? '#f5f5f7' : '#1d1d1f'};
-  font-family: inherit;
-  resize: vertical;
+export const FormInput = styled.input`
+  ${fieldBase}
+  height: var(--k-control-md);
+  padding: 0 var(--k-space-3);
+`;
+
+export const FormTextarea = styled.textarea`
+  ${fieldBase}
   min-height: 100px;
-  transition: border-color 0.15s ease;
-
-  &:focus {
-    outline: none;
-    border-color: #0c8ce9;
-  }
-
-  &::placeholder { color: #86868b; }
+  padding: 10px var(--k-space-3);
+  line-height: 1.6;
+  resize: vertical;
 `;
 
-/* ── Custom Select (replaces native <select>) ── */
+/* ── 직접 만든 선택 상자 (기본 <select> 대신) ── */
 
 const dropIn = keyframes`
-  from { opacity: 0; transform: translateY(-6px) scale(0.98); }
-  to   { opacity: 1; transform: translateY(0) scale(1); }
+  from { opacity: 0; transform: translateY(-4px); }
+  to   { opacity: 1; transform: none; }
 `;
 
 const SelectWrap = styled.div`
   position: relative;
 `;
 
-const SelectTrigger = styled.button<{ $isDark: boolean; $open: boolean }>`
+const SelectTrigger = styled.button<{ $open: boolean }>`
+  ${fieldBase}
   display: flex;
   align-items: center;
   justify-content: space-between;
-  width: 100%;
-  height: 40px;
-  padding: 0 14px;
-  font-size: 14px;
-  background: ${p => p.$isDark ? 'rgba(255,255,255,0.05)' : '#f3f3f5'};
-  border: 1px solid ${p =>
-    p.$open ? '#0c8ce9'
-    : p.$isDark ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.08)'};
-  border-radius: 8px;
-  color: ${p => p.$isDark ? '#f5f5f7' : '#1d1d1f'};
-  font-family: inherit;
-  cursor: pointer;
-  transition: border-color 0.15s ease;
+  gap: var(--k-space-2);
+  height: var(--k-control-md);
+  padding: 0 var(--k-space-3);
   text-align: left;
+  cursor: pointer;
+  border-color: ${p => (p.$open ? 'var(--k-text-disabled)' : 'var(--k-line-strong)')};
 
-  &:hover {
-    border-color: ${p => p.$open ? '#0c8ce9' : p.$isDark ? 'rgba(255,255,255,0.2)' : 'rgba(0,0,0,0.15)'};
-  }
+  span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
   svg {
+    flex-shrink: 0;
     width: 16px;
     height: 16px;
-    color: #86868b;
-    flex-shrink: 0;
-    transition: transform 0.2s ease;
-    transform: rotate(${p => p.$open ? '180deg' : '0deg'});
+    color: var(--k-text-weak);
+    transition: transform 0.15s var(--k-ease);
+    transform: rotate(${p => (p.$open ? '180deg' : '0deg')});
   }
 `;
 
-const SelectMenu = styled.div<{ $isDark: boolean }>`
+const SelectMenu = styled.div`
   position: absolute;
   top: calc(100% + 4px);
   left: 0;
   right: 0;
   z-index: 500;
-  background: ${p => p.$isDark ? '#252525' : '#ffffff'};
-  border: 1px solid ${p => p.$isDark ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.08)'};
-  border-radius: 10px;
-  padding: 4px;
-  box-shadow: ${p => p.$isDark
-    ? '0 8px 32px rgba(0,0,0,0.5)'
-    : '0 8px 32px rgba(0,0,0,0.1), 0 0 0 1px rgba(0,0,0,0.03)'};
-  animation: ${dropIn} 0.15s ease;
-  overflow: hidden;
+  max-height: 320px;
+  overflow-y: auto;
+  padding: var(--k-space-1);
+  background: var(--k-bg-pop);
+  border-radius: var(--k-radius);
+  box-shadow: var(--k-shadow-pop);
+  animation: ${dropIn} 0.12s var(--k-ease);
 `;
 
-const SelectItem = styled.div<{ $isDark: boolean; $active: boolean }>`
+const SelectItem = styled.div<{ $active: boolean }>`
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 9px 12px;
-  font-size: 14px;
-  border-radius: 6px;
+  gap: var(--k-space-3);
+  padding: var(--k-space-2) var(--k-space-3);
+  border-radius: var(--k-radius-sm);
+  font-size: var(--k-text-md);
+  font-weight: ${p => (p.$active ? 600 : 400)};
+  color: var(--k-text);
   cursor: pointer;
-  transition: background 0.1s ease;
-  color: ${p => p.$active ? '#0c8ce9' : p.$isDark ? '#f5f5f7' : '#1d1d1f'};
-  font-weight: ${p => p.$active ? '600' : '400'};
-  background: ${p => p.$active
-    ? (p.$isDark ? 'rgba(12,140,233,0.12)' : 'rgba(12,140,233,0.06)')
-    : 'transparent'};
 
-  &:hover {
-    background: ${p => p.$isDark ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.04)'};
-  }
+  &:hover { background: var(--k-bg-hover); }
 
   svg {
+    flex-shrink: 0;
     width: 14px;
     height: 14px;
-    color: #0c8ce9;
-    flex-shrink: 0;
   }
 `;
 
 interface FormSelectProps {
-  $isDark: boolean;
   value?: string;
   onChange?: (e: { target: { value: string } }) => void;
   children: ReactNode;
   style?: React.CSSProperties;
 }
 
-export function FormSelect({ $isDark, value, onChange, children, style }: FormSelectProps) {
+export function FormSelect({ value, onChange, children, style }: FormSelectProps) {
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
 
@@ -323,27 +268,33 @@ export function FormSelect({ $isDark, value, onChange, children, style }: FormSe
 
   useEffect(() => {
     if (!open) return;
-    const handler = (e: MouseEvent) => {
+    const onDown = (e: MouseEvent) => {
       if (ref.current && !ref.current.contains(e.target as Node)) setOpen(false);
     };
-    document.addEventListener('mousedown', handler);
-    return () => document.removeEventListener('mousedown', handler);
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setOpen(false); };
+    document.addEventListener('mousedown', onDown);
+    document.addEventListener('keydown', onKey);
+    return () => {
+      document.removeEventListener('mousedown', onDown);
+      document.removeEventListener('keydown', onKey);
+    };
   }, [open]);
 
   return (
     <SelectWrap ref={ref} style={style}>
-      <SelectTrigger $isDark={$isDark} $open={open} type="button" onClick={() => setOpen(v => !v)}>
+      <SelectTrigger $open={open} type="button" onClick={() => setOpen(v => !v)} aria-expanded={open}>
         <span>{selectedLabel}</span>
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
           <path d="m6 9 6 6 6-6" />
         </svg>
       </SelectTrigger>
       {open && (
-        <SelectMenu $isDark={$isDark}>
+        <SelectMenu role="listbox">
           {options.map(opt => (
             <SelectItem
               key={opt.value}
-              $isDark={$isDark}
+              role="option"
+              aria-selected={opt.value === value}
               $active={opt.value === value}
               onClick={() => {
                 onChange?.({ target: { value: opt.value } });
@@ -367,109 +318,119 @@ export function FormSelect({ $isDark, value, onChange, children, style }: FormSe
 export const FormRow = styled.div`
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 16px;
+  gap: var(--k-space-4);
 
   @media (max-width: 640px) {
     grid-template-columns: 1fr;
   }
 `;
 
-export const FormSection = styled.div<{ $isDark: boolean }>`
-  padding: 24px;
-  border-bottom: 1px solid ${p => p.$isDark ? 'rgba(255,255,255,0.04)' : 'rgba(0,0,0,0.04)'};
+export const FormSection = styled.div`
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: var(--k-space-4);
+  padding: var(--k-space-5);
+  border-bottom: 1px solid var(--k-line);
 
-  &:last-child {
-    border-bottom: none;
+  &:last-child { border-bottom: none; }
+`;
+
+export const SectionTitle = styled.h3`
+  font-size: var(--k-text-lg);
+  font-weight: 700;
+  color: var(--k-text);
+`;
+
+// --- Tabs (PUUS 탭: 글자만, 고른 탭 아래 검은 줄) ---
+
+export const TabRow = styled.div`
+  display: flex;
+  gap: var(--k-space-6);
+  border-bottom: 1px solid var(--k-line);
+  overflow-x: auto;
+  scrollbar-width: none;
+
+  /* 카드 안에서는 카드 본문과 같은 여백을 둬서 탭이 테두리에 붙지 않게 */
+  ${Card} > & {
+    padding: 0 var(--k-space-5);
   }
 `;
 
-export const SectionTitle = styled.h3<{ $isDark: boolean }>`
-  font-size: 15px;
-  font-weight: 600;
-  color: ${p => p.$isDark ? '#f5f5f7' : '#1d1d1f'};
-  letter-spacing: -0.3px;
-`;
-
-// --- Tabs ---
-
-export const TabRow = styled.div<{ $isDark: boolean }>`
-  display: flex;
-  gap: 0;
-  border-bottom: 1px solid ${p => p.$isDark ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.06)'};
-`;
-
-export const Tab = styled.button<{ $isDark: boolean; $active: boolean }>`
-  padding: 10px 20px;
-  font-size: 14px;
-  font-weight: ${p => p.$active ? '600' : '500'};
-  color: ${p => p.$active ? '#0c8ce9' : p.$isDark ? 'rgba(255,255,255,0.5)' : 'rgba(0,0,0,0.4)'};
+export const Tab = styled.button<{ $active: boolean }>`
+  position: relative;
+  flex: none;
+  height: 44px;
+  padding: 0;
   background: none;
   border: none;
-  border-bottom: 2px solid ${p => p.$active ? '#0c8ce9' : 'transparent'};
-  cursor: pointer;
   font-family: inherit;
-  transition: all 0.15s ease;
-  margin-bottom: -1px;
+  font-size: var(--k-text-md);
+  font-weight: ${p => (p.$active ? 700 : 500)};
+  color: ${p => (p.$active ? 'var(--k-text)' : 'var(--k-text-weak)')};
+  white-space: nowrap;
+  cursor: pointer;
 
-  &:hover {
-    color: ${p => p.$active ? '#0c8ce9' : p.$isDark ? 'rgba(255,255,255,0.7)' : 'rgba(0,0,0,0.6)'};
+  &:hover { color: var(--k-text); }
+
+  &::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 2px;
+    background: ${p => (p.$active ? 'var(--k-accent)' : 'transparent')};
   }
 `;
 
 // --- Table ---
 
-export const Table = styled.table<{ $isDark: boolean }>`
+export const Table = styled.table`
   width: 100%;
   border-collapse: collapse;
-  font-size: 14px;
+  font-size: var(--k-text-md);
 
   th {
+    padding: 10px var(--k-space-4);
     text-align: left;
-    padding: 12px 16px;
+    font-size: var(--k-text-sm);
     font-weight: 600;
-    font-size: 12px;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-    color: ${p => p.$isDark ? 'rgba(255,255,255,0.4)' : 'rgba(0,0,0,0.4)'};
-    border-bottom: 1px solid ${p => p.$isDark ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.06)'};
+    color: var(--k-text-weak);
+    background: var(--k-bg-sub);
+    border-bottom: 1px solid var(--k-line);
+    white-space: nowrap;
   }
 
   td {
-    padding: 14px 16px;
-    color: ${p => p.$isDark ? 'rgba(255,255,255,0.8)' : 'rgba(0,0,0,0.75)'};
-    border-bottom: 1px solid ${p => p.$isDark ? 'rgba(255,255,255,0.03)' : 'rgba(0,0,0,0.03)'};
+    padding: var(--k-space-3) var(--k-space-4);
+    color: var(--k-text);
+    border-bottom: 1px solid var(--k-line);
     vertical-align: middle;
   }
 
-  tr:last-child td {
-    border-bottom: none;
-  }
-
-  tr:hover td {
-    background: ${p => p.$isDark ? 'rgba(255,255,255,0.02)' : 'rgba(0,0,0,0.01)'};
-  }
+  tr:last-child td { border-bottom: none; }
+  tbody tr:hover td { background: var(--k-bg-sub); }
 `;
 
-// --- Badge ---
+// --- Badge (PUUS 배지: 작은 회색 칸. 공개처럼 켜진 상태만 검정) ---
 
-export const Badge = styled.span<{ $variant?: 'default' | 'success' | 'warning' | 'danger'; $isDark?: boolean }>`
+export const Badge = styled.span<{ $variant?: 'default' | 'success' | 'warning' | 'danger' }>`
   display: inline-flex;
+  flex: none;
   align-items: center;
-  padding: 3px 10px;
-  border-radius: 99px;
-  font-size: 12px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: var(--k-radius-sm);
+  font-size: var(--k-text-xs);
   font-weight: 600;
   white-space: nowrap;
 
   ${p => {
     switch (p.$variant) {
-      case 'success': return `background: rgba(16,185,129,0.12); color: #10b981;`;
-      case 'warning': return `background: rgba(245,158,11,0.12); color: #f59e0b;`;
-      case 'danger':  return `background: rgba(212,24,61,0.12); color: #d4183d;`;
-      default:        return `background: ${p.$isDark ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.06)'}; color: #86868b;`;
+      case 'success': return 'background: var(--k-accent); color: var(--k-on-accent);';
+      case 'warning': return 'background: var(--k-warning-bg); color: var(--k-warning);';
+      case 'danger':  return 'background: var(--k-danger-bg); color: var(--k-danger);';
+      default:        return 'background: var(--k-bg-hover); color: var(--k-text-sub); font-weight: 500;';
     }
   }}
 `;
@@ -484,77 +445,80 @@ export const ToggleWrapper = styled.label`
 `;
 
 export const ToggleSwitch = styled.div<{ $on: boolean }>`
-  width: 40px;
-  height: 22px;
-  border-radius: 11px;
-  background: ${p => p.$on ? '#0c8ce9' : 'rgba(128,128,128,0.3)'};
   position: relative;
-  transition: background 0.2s ease;
+  flex: none;
+  width: 36px;
+  height: 20px;
+  border-radius: 999px;
+  background: ${p => (p.$on ? 'var(--k-accent)' : 'var(--k-line-strong)')};
+  transition: background 0.15s var(--k-ease);
 
   &::after {
     content: '';
     position: absolute;
     top: 2px;
-    left: ${p => p.$on ? '20px' : '2px'};
-    width: 18px;
-    height: 18px;
+    left: 2px;
+    width: 16px;
+    height: 16px;
     border-radius: 50%;
-    background: white;
-    transition: left 0.2s ease;
-    box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+    background: ${p => (p.$on ? 'var(--k-on-accent)' : 'var(--k-white)')};
+    transform: translateX(${p => (p.$on ? '16px' : '0')});
+    transition: transform 0.15s var(--k-ease);
   }
 `;
 
-export const ToggleLabel = styled.span<{ $isDark: boolean }>`
-  font-size: 14px;
-  color: ${p => p.$isDark ? 'rgba(255,255,255,0.7)' : 'rgba(0,0,0,0.6)'};
+export const ToggleLabel = styled.span`
+  font-size: var(--k-text-md);
+  color: var(--k-text-sub);
 `;
 
 // --- Empty state ---
 
-export const EmptyState = styled.div<{ $isDark: boolean }>`
+export const EmptyState = styled.div`
+  padding: 72px var(--k-space-4);
   text-align: center;
-  padding: 60px 20px;
-  color: ${p => p.$isDark ? 'rgba(255,255,255,0.3)' : 'rgba(0,0,0,0.3)'};
-  font-size: 14px;
+  font-size: var(--k-text-md);
+  color: var(--k-text-weak);
 `;
 
-// --- Search ---
+// --- Search (PUUS 검색창: 옅은 회색 바탕, 누르면 흰 바탕) ---
 
-export const SearchInput = styled.div<{ $isDark: boolean }>`
+export const SearchInput = styled.div`
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--k-space-2);
   height: 36px;
-  padding: 0 12px;
-  background: ${p => p.$isDark ? 'rgba(255,255,255,0.05)' : '#f3f3f5'};
+  padding: 0 var(--k-space-3);
+  background: var(--k-bg-sub);
   border: 1px solid transparent;
-  border-radius: 8px;
-  transition: all 0.15s ease;
+  border-radius: var(--k-radius);
+  transition: background 0.15s var(--k-ease), border-color 0.15s var(--k-ease);
 
+  &:hover { background: var(--k-bg-hover); }
   &:focus-within {
-    border-color: #0c8ce9;
-    box-shadow: 0 0 0 3px rgba(12,140,233,0.1);
+    background: var(--k-bg);
+    border-color: var(--k-accent);
   }
 
   svg {
+    flex-shrink: 0;
     width: 16px;
     height: 16px;
-    color: #86868b;
-    flex-shrink: 0;
+    color: var(--k-text-weak);
   }
 
   input {
     flex: 1;
+    min-width: 0;
     height: 100%;
     background: none;
     border: none;
-    font-size: 14px;
-    color: ${p => p.$isDark ? '#f5f5f7' : '#1d1d1f'};
     font-family: inherit;
+    font-size: var(--k-text-md);
+    color: var(--k-text);
 
     &:focus { outline: none; }
-    &::placeholder { color: #86868b; }
+    &::placeholder { color: var(--k-text-disabled); }
   }
 `;
 
@@ -562,43 +526,41 @@ export const SearchInput = styled.div<{ $isDark: boolean }>`
 
 export const ActionsRow = styled.div`
   display: flex;
-  gap: 8px;
+  gap: var(--k-space-2);
   align-items: center;
 `;
 
 // --- File upload ---
 
-export const FileUploadArea = styled.label<{ $isDark: boolean; $hasFile?: boolean }>`
+export const FileUploadArea = styled.label<{ $hasFile?: boolean }>`
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 8px;
-  padding: 32px;
-  border: 2px dashed ${p => p.$hasFile ? '#0c8ce9' : p.$isDark ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.1)'};
-  border-radius: 12px;
-  background: ${p => p.$isDark ? 'rgba(255,255,255,0.02)' : 'rgba(0,0,0,0.01)'};
-  cursor: pointer;
-  transition: all 0.15s ease;
+  gap: var(--k-space-2);
+  padding: var(--k-space-8);
+  border: 1px dashed ${p => (p.$hasFile ? 'var(--k-accent)' : 'var(--k-line-strong)')};
+  border-radius: var(--k-radius-lg);
+  background: var(--k-bg-sub);
   text-align: center;
+  cursor: pointer;
+  transition: background 0.15s var(--k-ease), border-color 0.15s var(--k-ease);
 
   &:hover {
-    border-color: #0c8ce9;
-    background: ${p => p.$isDark ? 'rgba(12,140,233,0.05)' : 'rgba(12,140,233,0.03)'};
+    border-color: var(--k-text-disabled);
+    background: var(--k-bg-hover);
   }
 
-  input {
-    display: none;
-  }
+  input { display: none; }
 
   svg {
     width: 24px;
     height: 24px;
-    color: #86868b;
+    color: var(--k-text-weak);
   }
 
   span {
-    font-size: 13px;
-    color: #86868b;
+    font-size: var(--k-text-sm);
+    color: var(--k-text-weak);
   }
 `;

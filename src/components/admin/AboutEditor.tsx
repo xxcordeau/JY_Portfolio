@@ -5,7 +5,6 @@ import styled from 'styled-components';
 import { Plus, Trash2, Save, Upload } from 'lucide-react';
 import { supabase } from '../../lib/supabase';
 import { uploadFile, deleteFile } from '../../lib/uploadFile';
-import { useTheme } from '../../contexts/ThemeContext';
 import type { DbSkill, DbEducation, DbExperience } from '../../lib/types/database';
 import {
   PageHeader, PageTitle, PageSubtitle,
@@ -15,29 +14,28 @@ import {
   TabRow, Tab, EmptyState
 } from './AdminStyles';
 
-const ItemCard = styled.div<{ $isDark: boolean }>`
+const ItemCard = styled.div`
   padding: 16px;
-  border: 1px solid ${p => p.$isDark ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.06)'};
-  border-radius: 10px;
+  border: 1px solid var(--k-line);
+  border-radius: var(--k-radius);
   display: flex;
   flex-direction: column;
   gap: 12px;
 `;
 
-const CategorySection = styled.div<{ $isDark: boolean }>`
+const CategorySection = styled.div`
   padding: 16px;
-  border: 1px solid ${p => p.$isDark ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.06)'};
-  border-radius: 10px;
+  border: 1px solid var(--k-line);
+  border-radius: var(--k-radius);
   display: flex;
   flex-direction: column;
   gap: 12px;
 `;
 
-const CategoryLabel = styled.div<{ $isDark: boolean }>`
+const CategoryLabel = styled.div`
   font-size: 12px;
   font-weight: 600;
-  color: ${p => p.$isDark ? '#a1a1a6' : '#86868b'};
-  text-transform: uppercase;
+  color: var(--k-text-weak);
   letter-spacing: 1px;
 `;
 
@@ -48,24 +46,16 @@ const BadgeRow = styled.div`
   min-height: 32px;
 `;
 
-const BADGE_COLORS: Record<string, { bg: string; border: string; text: string }> = {
-  frontend: { bg: 'rgba(0,122,255,0.12)',   border: 'rgba(0,122,255,0.3)',   text: '#007AFF' },
-  backend:  { bg: 'rgba(52,199,89,0.12)',   border: 'rgba(52,199,89,0.3)',   text: '#34C759' },
-  design:   { bg: 'rgba(255,45,85,0.12)',   border: 'rgba(255,45,85,0.3)',   text: '#FF2D55' },
-  other:    { bg: 'rgba(88,86,214,0.12)',   border: 'rgba(88,86,214,0.3)',   text: '#5856D6' },
-};
-
 const Badge = styled.span<{ $cat: string }>`
   display: inline-flex;
   align-items: center;
   gap: 6px;
   padding: 4px 10px 4px 12px;
-  border-radius: 20px;
+  border-radius: var(--k-radius-sm);
   font-size: 13px;
   font-weight: 500;
-  background: ${p => BADGE_COLORS[p.$cat]?.bg ?? 'rgba(128,128,128,0.1)'};
-  border: 1px solid ${p => BADGE_COLORS[p.$cat]?.border ?? 'rgba(128,128,128,0.2)'};
-  color: ${p => BADGE_COLORS[p.$cat]?.text ?? '#86868b'};
+  background: var(--k-bg-hover);
+  color: var(--k-text-sub);
 `;
 
 const BadgeRemove = styled.button`
@@ -90,9 +80,9 @@ type ActiveTab = 'skills' | 'education' | 'experience' | 'photo';
 const PhotoPreviewBox = styled.div`
   width: 200px;
   height: 260px;
-  border-radius: 16px;
+  border-radius: var(--k-radius-lg);
   overflow: hidden;
-  background: #f0f0f0;
+  background: var(--k-bg-hover);
   margin-bottom: 20px;
   img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
 `;
@@ -101,9 +91,9 @@ const UploadLabel = styled.label`
   align-items: center;
   gap: 8px;
   padding: 10px 20px;
-  border-radius: 10px;
-  background: #007AFF;
-  color: #fff;
+  border-radius: var(--k-radius);
+  background: var(--k-accent);
+  color: var(--k-on-accent);
   font-size: 14px;
   font-weight: 500;
   cursor: pointer;
@@ -112,12 +102,11 @@ const UploadLabel = styled.label`
 `;
 const PhotoMsg = styled.div<{ $ok: boolean }>`
   font-size: 13px;
-  color: ${p => p.$ok ? '#34C759' : '#FF3B30'};
+  color: ${p => p.$ok ? 'var(--k-text)' : 'var(--k-danger)'};
   margin-top: 10px;
 `;
 
 export default function AboutEditor() {
-  const { isDark } = useTheme();
   const [tab, setTab] = useState<ActiveTab>('skills');
   const [skills, setSkills] = useState<DbSkill[]>([]);
   const [education, setEducation] = useState<DbEducation[]>([]);
@@ -277,14 +266,14 @@ export default function AboutEditor() {
   };
 
   if (loading) {
-    return <EmptyState $isDark={isDark}>불러오는 중...</EmptyState>;
+    return <EmptyState>불러오는 중...</EmptyState>;
   }
 
   return (
     <>
       <PageHeader>
         <div>
-          <PageTitle $isDark={isDark}>About 관리</PageTitle>
+          <PageTitle>About 관리</PageTitle>
           <PageSubtitle>스킬, 학력, 경력 정보를 관리합니다</PageSubtitle>
         </div>
         <PrimaryButton onClick={handleSave} disabled={saving}>
@@ -292,31 +281,30 @@ export default function AboutEditor() {
         </PrimaryButton>
       </PageHeader>
 
-      <Card $isDark={isDark}>
-        <TabRow $isDark={isDark}>
-          <Tab $isDark={isDark} $active={tab === 'skills'} onClick={() => setTab('skills')}>
+      <Card>
+        <TabRow>
+          <Tab $active={tab === 'skills'} onClick={() => setTab('skills')}>
             스킬 ({skills.length})
           </Tab>
-          <Tab $isDark={isDark} $active={tab === 'education'} onClick={() => setTab('education')}>
+          <Tab $active={tab === 'education'} onClick={() => setTab('education')}>
             학력 ({education.length})
           </Tab>
-          <Tab $isDark={isDark} $active={tab === 'experience'} onClick={() => setTab('experience')}>
+          <Tab $active={tab === 'experience'} onClick={() => setTab('experience')}>
             경력 ({experiences.length})
           </Tab>
-          <Tab $isDark={isDark} $active={tab === 'photo'} onClick={() => setTab('photo')}>
+          <Tab $active={tab === 'photo'} onClick={() => setTab('photo')}>
             사진
           </Tab>
         </TabRow>
 
         {/* === Skills Tab === */}
         {tab === 'skills' && (
-          <FormSection $isDark={isDark}>
-            <SectionTitle $isDark={isDark}>기술 스택 뱃지</SectionTitle>
+          <FormSection>
+            <SectionTitle>기술 스택 뱃지</SectionTitle>
 
             {/* 뱃지 추가 */}
             <AddSkillRow>
               <FormInput
-                $isDark={isDark}
                 value={newSkillName}
                 onChange={e => setNewSkillName(e.target.value)}
                 onKeyDown={e => e.key === 'Enter' && addSkill()}
@@ -324,7 +312,6 @@ export default function AboutEditor() {
                 style={{ flex: 1 }}
               />
               <FormSelect
-                $isDark={isDark}
                 value={newSkillCat}
                 onChange={e => setNewSkillCat(e.target.value as DbSkill['category'])}
                 style={{ width: 130 }}
@@ -334,18 +321,18 @@ export default function AboutEditor() {
                 <option value="design">Design</option>
                 <option value="other">Other</option>
               </FormSelect>
-              <SecondaryButton $isDark={isDark} onClick={addSkill}>
+              <SecondaryButton onClick={addSkill}>
                 <Plus /> 추가
               </SecondaryButton>
             </AddSkillRow>
 
             {/* 카테고리별 뱃지 목록 */}
             {CATEGORIES.map(cat => (
-              <CategorySection key={cat} $isDark={isDark}>
-                <CategoryLabel $isDark={isDark}>{CATEGORY_LABELS[cat]}</CategoryLabel>
+              <CategorySection key={cat}>
+                <CategoryLabel>{CATEGORY_LABELS[cat]}</CategoryLabel>
                 <BadgeRow>
                   {groupedSkills[cat].length === 0
-                    ? <span style={{ fontSize: 13, color: '#86868b' }}>뱃지 없음</span>
+                    ? <span style={{ fontSize: 13, color: 'var(--k-text-weak)' }}>뱃지 없음</span>
                     : groupedSkills[cat].map(skill => (
                         <Badge key={skill.id} $cat={skill.category}>
                           {skill.name}
@@ -361,139 +348,139 @@ export default function AboutEditor() {
 
         {/* === Education Tab === */}
         {tab === 'education' && (
-          <FormSection $isDark={isDark}>
+          <FormSection>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-              <SectionTitle $isDark={isDark}>학력 목록</SectionTitle>
-              <SecondaryButton $isDark={isDark} onClick={addEducation}><Plus /> 추가</SecondaryButton>
+              <SectionTitle>학력 목록</SectionTitle>
+              <SecondaryButton onClick={addEducation}><Plus /> 추가</SecondaryButton>
             </div>
             {education.map((edu, i) => (
-              <ItemCard key={edu.id} $isDark={isDark}>
+              <ItemCard key={edu.id}>
                 <FormRow>
                   <FormGroup>
-                    <FormLabel $isDark={isDark}>학교 (KO)</FormLabel>
-                    <FormInput $isDark={isDark} value={edu.school_ko}
+                    <FormLabel>학교 (KO)</FormLabel>
+                    <FormInput value={edu.school_ko}
                       onChange={e => updateEdu(i, 'school_ko', e.target.value)} />
                   </FormGroup>
                   <FormGroup>
-                    <FormLabel $isDark={isDark}>학교 (EN)</FormLabel>
-                    <FormInput $isDark={isDark} value={edu.school_en}
+                    <FormLabel>학교 (EN)</FormLabel>
+                    <FormInput value={edu.school_en}
                       onChange={e => updateEdu(i, 'school_en', e.target.value)} />
                   </FormGroup>
                 </FormRow>
                 <FormRow>
                   <FormGroup>
-                    <FormLabel $isDark={isDark}>학위 (KO)</FormLabel>
-                    <FormInput $isDark={isDark} value={edu.degree_ko}
+                    <FormLabel>학위 (KO)</FormLabel>
+                    <FormInput value={edu.degree_ko}
                       onChange={e => updateEdu(i, 'degree_ko', e.target.value)} />
                   </FormGroup>
                   <FormGroup>
-                    <FormLabel $isDark={isDark}>학위 (EN)</FormLabel>
-                    <FormInput $isDark={isDark} value={edu.degree_en}
+                    <FormLabel>학위 (EN)</FormLabel>
+                    <FormInput value={edu.degree_en}
                       onChange={e => updateEdu(i, 'degree_en', e.target.value)} />
                   </FormGroup>
                 </FormRow>
                 <FormRow>
                   <FormGroup>
-                    <FormLabel $isDark={isDark}>전공 (KO)</FormLabel>
-                    <FormInput $isDark={isDark} value={edu.major_ko}
+                    <FormLabel>전공 (KO)</FormLabel>
+                    <FormInput value={edu.major_ko}
                       onChange={e => updateEdu(i, 'major_ko', e.target.value)} />
                   </FormGroup>
                   <FormGroup>
-                    <FormLabel $isDark={isDark}>전공 (EN)</FormLabel>
-                    <FormInput $isDark={isDark} value={edu.major_en}
+                    <FormLabel>전공 (EN)</FormLabel>
+                    <FormInput value={edu.major_en}
                       onChange={e => updateEdu(i, 'major_en', e.target.value)} />
                   </FormGroup>
                 </FormRow>
                 <FormRow>
                   <FormGroup>
-                    <FormLabel $isDark={isDark}>기간</FormLabel>
-                    <FormInput $isDark={isDark} value={edu.period}
+                    <FormLabel>기간</FormLabel>
+                    <FormInput value={edu.period}
                       onChange={e => updateEdu(i, 'period', e.target.value)} placeholder="2020.03 - 2024.02" />
                   </FormGroup>
                   <FormGroup>
-                    <FormLabel $isDark={isDark}>정렬 순서</FormLabel>
-                    <FormInput $isDark={isDark} type="number" value={edu.sort_order}
+                    <FormLabel>정렬 순서</FormLabel>
+                    <FormInput type="number" value={edu.sort_order}
                       onChange={e => updateEdu(i, 'sort_order', Number(e.target.value) as any)} />
                   </FormGroup>
                 </FormRow>
-                <GhostButton $isDark={isDark} onClick={() => removeEdu(i)} style={{ color: '#d4183d', alignSelf: 'flex-end' }}>
+                <GhostButton onClick={() => removeEdu(i)} style={{ color: 'var(--k-danger)', alignSelf: 'flex-end' }}>
                   <Trash2 />
                 </GhostButton>
               </ItemCard>
             ))}
-            {education.length === 0 && <EmptyState $isDark={isDark}>학력 정보가 없습니다</EmptyState>}
+            {education.length === 0 && <EmptyState>학력 정보가 없습니다</EmptyState>}
           </FormSection>
         )}
 
         {/* === Experience Tab === */}
         {tab === 'experience' && (
-          <FormSection $isDark={isDark}>
+          <FormSection>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-              <SectionTitle $isDark={isDark}>경력 목록</SectionTitle>
-              <SecondaryButton $isDark={isDark} onClick={addExperience}><Plus /> 추가</SecondaryButton>
+              <SectionTitle>경력 목록</SectionTitle>
+              <SecondaryButton onClick={addExperience}><Plus /> 추가</SecondaryButton>
             </div>
             {experiences.map((exp, i) => (
-              <ItemCard key={exp.id} $isDark={isDark}>
+              <ItemCard key={exp.id}>
                 <FormRow>
                   <FormGroup>
-                    <FormLabel $isDark={isDark}>회사 (KO)</FormLabel>
-                    <FormInput $isDark={isDark} value={exp.company_ko}
+                    <FormLabel>회사 (KO)</FormLabel>
+                    <FormInput value={exp.company_ko}
                       onChange={e => updateExp(i, 'company_ko', e.target.value)} />
                   </FormGroup>
                   <FormGroup>
-                    <FormLabel $isDark={isDark}>회사 (EN)</FormLabel>
-                    <FormInput $isDark={isDark} value={exp.company_en}
+                    <FormLabel>회사 (EN)</FormLabel>
+                    <FormInput value={exp.company_en}
                       onChange={e => updateExp(i, 'company_en', e.target.value)} />
                   </FormGroup>
                 </FormRow>
                 <FormRow>
                   <FormGroup>
-                    <FormLabel $isDark={isDark}>직위 (KO)</FormLabel>
-                    <FormInput $isDark={isDark} value={exp.position_ko}
+                    <FormLabel>직위 (KO)</FormLabel>
+                    <FormInput value={exp.position_ko}
                       onChange={e => updateExp(i, 'position_ko', e.target.value)} />
                   </FormGroup>
                   <FormGroup>
-                    <FormLabel $isDark={isDark}>직위 (EN)</FormLabel>
-                    <FormInput $isDark={isDark} value={exp.position_en}
+                    <FormLabel>직위 (EN)</FormLabel>
+                    <FormInput value={exp.position_en}
                       onChange={e => updateExp(i, 'position_en', e.target.value)} />
                   </FormGroup>
                 </FormRow>
                 <FormRow>
                   <FormGroup>
-                    <FormLabel $isDark={isDark}>기간</FormLabel>
-                    <FormInput $isDark={isDark} value={exp.period}
+                    <FormLabel>기간</FormLabel>
+                    <FormInput value={exp.period}
                       onChange={e => updateExp(i, 'period', e.target.value)} placeholder="2023.01 - 현재" />
                   </FormGroup>
                   <FormGroup>
-                    <FormLabel $isDark={isDark}>정렬 순서</FormLabel>
-                    <FormInput $isDark={isDark} type="number" value={exp.sort_order}
+                    <FormLabel>정렬 순서</FormLabel>
+                    <FormInput type="number" value={exp.sort_order}
                       onChange={e => updateExp(i, 'sort_order', Number(e.target.value) as any)} />
                   </FormGroup>
                 </FormRow>
                 <FormGroup>
-                  <FormLabel $isDark={isDark}>설명 (KO)</FormLabel>
-                  <FormTextarea $isDark={isDark} value={exp.description_ko ?? ''}
+                  <FormLabel>설명 (KO)</FormLabel>
+                  <FormTextarea value={exp.description_ko ?? ''}
                     onChange={e => updateExp(i, 'description_ko', e.target.value || null)}
                     style={{ minHeight: 60 }} />
                 </FormGroup>
                 <FormGroup>
-                  <FormLabel $isDark={isDark}>설명 (EN)</FormLabel>
-                  <FormTextarea $isDark={isDark} value={exp.description_en ?? ''}
+                  <FormLabel>설명 (EN)</FormLabel>
+                  <FormTextarea value={exp.description_en ?? ''}
                     onChange={e => updateExp(i, 'description_en', e.target.value || null)}
                     style={{ minHeight: 60 }} />
                 </FormGroup>
-                <GhostButton $isDark={isDark} onClick={() => removeExp(i)} style={{ color: '#d4183d', alignSelf: 'flex-end' }}>
+                <GhostButton onClick={() => removeExp(i)} style={{ color: 'var(--k-danger)', alignSelf: 'flex-end' }}>
                   <Trash2 />
                 </GhostButton>
               </ItemCard>
             ))}
-            {experiences.length === 0 && <EmptyState $isDark={isDark}>경력 정보가 없습니다</EmptyState>}
+            {experiences.length === 0 && <EmptyState>경력 정보가 없습니다</EmptyState>}
           </FormSection>
         )}
 
         {tab === 'photo' && (
-          <FormSection $isDark={isDark}>
-            <SectionTitle $isDark={isDark}>프로필 사진</SectionTitle>
+          <FormSection>
+            <SectionTitle>프로필 사진</SectionTitle>
             {photoUrl ? (
               <PhotoPreviewBox>
                 <img
@@ -503,7 +490,7 @@ export default function AboutEditor() {
                 />
               </PhotoPreviewBox>
             ) : (
-              <div style={{ marginBottom: 20, color: '#86868b', fontSize: 14 }}>
+              <div style={{ marginBottom: 20, color: 'var(--k-text-weak)', fontSize: 14 }}>
                 등록된 사진이 없어요 — 기본 사진(profile.png)이 사용됩니다.
               </div>
             )}
@@ -516,7 +503,6 @@ export default function AboutEditor() {
               {photoUrl && (
                 <>
                   <GhostButton
-                    $isDark={isDark}
                     onClick={async () => {
                       if (!confirm('저장된 URL을 초기화해서 기본 사진으로 되돌릴까요?')) return;
                       await supabase.from('site_settings').delete().eq('key', 'profile_photo_url');
@@ -527,14 +513,14 @@ export default function AboutEditor() {
                   >
                     기본으로 되돌리기
                   </GhostButton>
-                  <GhostButton $isDark={isDark} onClick={handlePhotoDelete} disabled={photoUploading}>
+                  <GhostButton onClick={handlePhotoDelete} disabled={photoUploading}>
                     <Trash2 size={14} /> 사진 삭제
                   </GhostButton>
                 </>
               )}
             </div>
             {photoMsg && <PhotoMsg $ok={photoMsg.startsWith('✓')}>{photoMsg}</PhotoMsg>}
-            <div style={{ marginTop: 16, fontSize: 13, color: '#86868b' }}>
+            <div style={{ marginTop: 16, fontSize: 13, color: 'var(--k-text-weak)' }}>
               * 업로드한 사진은 포트폴리오 소개 섹션에 자동으로 반영됩니다.<br />
               * URL이 깨져서 사진이 안 보이면 "기본으로 되돌리기"를 눌러주세요.
             </div>

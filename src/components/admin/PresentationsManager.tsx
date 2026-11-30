@@ -6,7 +6,6 @@ import { Plus, Trash2, Save, Upload, Eye, EyeOff, ExternalLink } from 'lucide-re
 import { supabase } from '../../lib/supabase';
 import { uploadFile } from '../../lib/uploadFile';
 import { compressPdf } from '../../lib/compressPdf';
-import { useTheme } from '../../contexts/ThemeContext';
 import type { DbPresentation } from '../../lib/types/database';
 import {
   PageHeader, PageTitle, PageSubtitle,
@@ -23,37 +22,37 @@ const ActionCell = styled.div`
   justify-content: flex-end;
 `;
 
-const EditPanel = styled.div<{ $isDark: boolean }>`
+const EditPanel = styled.div`
   position: fixed;
   inset: 0;
   z-index: 9998;
   display: flex;
   justify-content: flex-end;
-  background: rgba(0,0,0,0.4);
+  background: var(--k-dim);
 `;
 
-const EditDrawer = styled.div<{ $isDark: boolean }>`
+const EditDrawer = styled.div`
   width: 560px;
   max-width: 95vw;
-  background: ${p => p.$isDark ? '#1a1a1a' : '#ffffff'};
-  border-left: 1px solid ${p => p.$isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.08)'};
+  background: var(--k-bg);
+  border-left: 1px solid var(--k-line-strong);
   overflow-y: auto;
   display: flex;
   flex-direction: column;
 `;
 
-const DrawerHeader = styled.div<{ $isDark: boolean }>`
+const DrawerHeader = styled.div`
   padding: 20px 24px;
-  border-bottom: 1px solid ${p => p.$isDark ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.06)'};
+  border-bottom: 1px solid var(--k-line);
   display: flex;
   justify-content: space-between;
   align-items: center;
 `;
 
-const DrawerTitle = styled.h3<{ $isDark: boolean }>`
+const DrawerTitle = styled.h3`
   font-size: 18px;
   font-weight: 600;
-  color: ${p => p.$isDark ? '#f5f5f7' : '#1d1d1f'};
+  color: var(--k-text);
 `;
 
 const DrawerBody = styled.div`
@@ -63,7 +62,7 @@ const DrawerBody = styled.div`
 
 const DrawerFooter = styled.div`
   padding: 16px 24px;
-  border-top: 1px solid rgba(128,128,128,0.1);
+  border-top: 1px solid var(--k-line);
   display: flex;
   gap: 8px;
   justify-content: flex-end;
@@ -72,25 +71,25 @@ const DrawerFooter = styled.div`
 const ThumbnailPreview = styled.img`
   width: 100%;
   max-width: 200px;
-  border-radius: 8px;
+  border-radius: var(--k-radius);
   object-fit: cover;
   margin-top: 8px;
 `;
 
-const DeleteConfirm = styled.div<{ $isDark: boolean }>`
+const DeleteConfirm = styled.div`
   position: fixed;
   inset: 0;
   z-index: 9999;
   display: flex;
   align-items: center;
   justify-content: center;
-  background: rgba(0,0,0,0.5);
+  background: var(--k-dim);
 `;
 
-const DeleteDialog = styled.div<{ $isDark: boolean }>`
-  background: ${p => p.$isDark ? '#1a1a1a' : '#ffffff'};
-  border: 1px solid ${p => p.$isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.08)'};
-  border-radius: 16px;
+const DeleteDialog = styled.div`
+  background: var(--k-bg);
+  border-radius: var(--k-radius-lg);
+  box-shadow: var(--k-shadow-pop);
   padding: 32px;
   max-width: 400px;
   width: 90%;
@@ -100,10 +99,10 @@ const DeleteDialog = styled.div<{ $isDark: boolean }>`
   gap: 16px;
 `;
 
-const DialogTitle = styled.h3<{ $isDark: boolean }>`
+const DialogTitle = styled.h3`
   font-size: 18px;
   font-weight: 600;
-  color: ${p => p.$isDark ? '#f5f5f7' : '#1d1d1f'};
+  color: var(--k-text);
 `;
 
 const DialogActions = styled.div`
@@ -125,7 +124,6 @@ const emptyPresentation: Omit<DbPresentation, 'created_at'> = {
 };
 
 export default function PresentationsManager() {
-  const { isDark } = useTheme();
   const [presentations, setPresentations] = useState<DbPresentation[]>([]);
   const [loading, setLoading] = useState(true);
   const [editing, setEditing] = useState<Omit<DbPresentation, 'created_at'> | null>(null);
@@ -144,17 +142,9 @@ export default function PresentationsManager() {
     setLoading(false);
   };
 
-  // PT자료 관리에 들어오면 nav 메뉴 자동 활성화
-  const enableNavItem = async () => {
-    await supabase.from('site_settings').upsert(
-      { key: 'nav_presentations', value: 'true' },
-      { onConflict: 'key' }
-    );
-  };
-
+  // 메뉴에 보일지는 사이트 설정에서만 정한다. 여기 들어왔다고 켜지 않는다
   useEffect(() => {
     fetchPresentations();
-    enableNavItem();
   }, []);
 
   const openNew = () => {
@@ -261,20 +251,20 @@ export default function PresentationsManager() {
     <>
       <PageHeader>
         <div>
-          <PageTitle $isDark={isDark}>PT 자료 관리</PageTitle>
+          <PageTitle>PT 자료 관리</PageTitle>
           <PageSubtitle>총 {presentations.length}개</PageSubtitle>
         </div>
         <PrimaryButton onClick={openNew}><Plus /> 새 PT 자료</PrimaryButton>
       </PageHeader>
 
-      <Card $isDark={isDark}>
+      <Card>
         {loading ? (
-          <EmptyState $isDark={isDark}>불러오는 중...</EmptyState>
+          <EmptyState>불러오는 중...</EmptyState>
         ) : presentations.length === 0 ? (
-          <EmptyState $isDark={isDark}>PT 자료가 없습니다</EmptyState>
+          <EmptyState>PT 자료가 없습니다</EmptyState>
         ) : (
           <div style={{ overflowX: 'auto' }}>
-            <Table $isDark={isDark}>
+            <Table>
               <thead>
                 <tr>
                   <th>제목</th>
@@ -288,8 +278,8 @@ export default function PresentationsManager() {
                 {presentations.map(p => (
                   <tr key={p.id}>
                     <td style={{ fontWeight: 600 }}>{p.title_ko}</td>
-                    <td><Badge $isDark={isDark}>{p.category_tag || '-'}</Badge></td>
-                    <td style={{ fontSize: 13, color: '#86868b' }}>{p.date}</td>
+                    <td><Badge>{p.category_tag || '-'}</Badge></td>
+                    <td style={{ fontSize: 13, color: 'var(--k-text-weak)' }}>{p.date}</td>
                     <td>
                       <Badge $variant={p.is_public ? 'success' : 'warning'}>
                         {p.is_public ? '공개' : '비공개'}
@@ -297,13 +287,13 @@ export default function PresentationsManager() {
                     </td>
                     <td>
                       <ActionCell>
-                        <GhostButton $isDark={isDark} onClick={() => toggleVisibility(p)}>
+                        <GhostButton onClick={() => toggleVisibility(p)}>
                           {p.is_public ? <EyeOff /> : <Eye />}
                         </GhostButton>
-                        <GhostButton $isDark={isDark} onClick={() => openEdit(p)}>
+                        <GhostButton onClick={() => openEdit(p)}>
                           <ExternalLink />
                         </GhostButton>
-                        <GhostButton $isDark={isDark} onClick={() => setDeleteTarget(p.id)} style={{ color: '#d4183d' }}>
+                        <GhostButton onClick={() => setDeleteTarget(p.id)} style={{ color: 'var(--k-danger)' }}>
                           <Trash2 />
                         </GhostButton>
                       </ActionCell>
@@ -318,72 +308,72 @@ export default function PresentationsManager() {
 
       {/* Edit Drawer */}
       {editing && (
-        <EditPanel $isDark={isDark} onClick={() => setEditing(null)}>
-          <EditDrawer $isDark={isDark} onClick={e => e.stopPropagation()}>
-            <DrawerHeader $isDark={isDark}>
-              <DrawerTitle $isDark={isDark}>{isNew ? '새 PT 자료' : '수정'}</DrawerTitle>
-              <SecondaryButton $isDark={isDark} onClick={() => setEditing(null)}>닫기</SecondaryButton>
+        <EditPanel onClick={() => setEditing(null)}>
+          <EditDrawer onClick={e => e.stopPropagation()}>
+            <DrawerHeader>
+              <DrawerTitle>{isNew ? '새 PT 자료' : '수정'}</DrawerTitle>
+              <SecondaryButton onClick={() => setEditing(null)}>닫기</SecondaryButton>
             </DrawerHeader>
             <DrawerBody>
-              <FormSection $isDark={isDark}>
+              <FormSection>
                 <FormRow>
                   <FormGroup>
-                    <FormLabel $isDark={isDark}>제목 (KO)</FormLabel>
-                    <FormInput $isDark={isDark} value={editing.title_ko} onChange={e => update({ title_ko: e.target.value })} />
+                    <FormLabel>제목 (KO)</FormLabel>
+                    <FormInput value={editing.title_ko} onChange={e => update({ title_ko: e.target.value })} />
                   </FormGroup>
                   <FormGroup>
-                    <FormLabel $isDark={isDark}>제목 (EN)</FormLabel>
-                    <FormInput $isDark={isDark} value={editing.title_en} onChange={e => update({ title_en: e.target.value })} />
+                    <FormLabel>제목 (EN)</FormLabel>
+                    <FormInput value={editing.title_en} onChange={e => update({ title_en: e.target.value })} />
                   </FormGroup>
                 </FormRow>
                 <FormGroup>
-                  <FormLabel $isDark={isDark}>설명 (KO)</FormLabel>
-                  <FormTextarea $isDark={isDark} value={editing.description_ko ?? ''}
+                  <FormLabel>설명 (KO)</FormLabel>
+                  <FormTextarea value={editing.description_ko ?? ''}
                     onChange={e => update({ description_ko: e.target.value || null })} style={{ minHeight: 60 }} />
                 </FormGroup>
                 <FormGroup>
-                  <FormLabel $isDark={isDark}>설명 (EN)</FormLabel>
-                  <FormTextarea $isDark={isDark} value={editing.description_en ?? ''}
+                  <FormLabel>설명 (EN)</FormLabel>
+                  <FormTextarea value={editing.description_en ?? ''}
                     onChange={e => update({ description_en: e.target.value || null })} style={{ minHeight: 60 }} />
                 </FormGroup>
                 <FormRow>
                   <FormGroup>
-                    <FormLabel $isDark={isDark}>카테고리 태그</FormLabel>
-                    <FormInput $isDark={isDark} value={editing.category_tag ?? ''}
+                    <FormLabel>카테고리 태그</FormLabel>
+                    <FormInput value={editing.category_tag ?? ''}
                       onChange={e => update({ category_tag: e.target.value.trim() || null })} placeholder="Design, Tech..." />
                   </FormGroup>
                   <FormGroup>
-                    <FormLabel $isDark={isDark}>날짜</FormLabel>
-                    <FormInput $isDark={isDark} type="date" value={editing.date} onChange={e => update({ date: e.target.value })} />
+                    <FormLabel>날짜</FormLabel>
+                    <FormInput type="date" value={editing.date} onChange={e => update({ date: e.target.value })} />
                   </FormGroup>
                 </FormRow>
                 <FormRow>
                   <FormGroup>
-                    <FormLabel $isDark={isDark}>정렬 순서</FormLabel>
-                    <FormInput $isDark={isDark} type="number" value={editing.sort_order}
+                    <FormLabel>정렬 순서</FormLabel>
+                    <FormInput type="number" value={editing.sort_order}
                       onChange={e => update({ sort_order: Number(e.target.value) })} />
                   </FormGroup>
                   <FormGroup>
                     <ToggleWrapper onClick={() => update({ is_public: !editing.is_public })}>
                       <ToggleSwitch $on={editing.is_public} />
-                      <ToggleLabel $isDark={isDark}>공개</ToggleLabel>
+                      <ToggleLabel>공개</ToggleLabel>
                     </ToggleWrapper>
                   </FormGroup>
                 </FormRow>
               </FormSection>
 
-              <FormSection $isDark={isDark}>
-                <SectionTitle $isDark={isDark}>PDF 파일</SectionTitle>
-                <FileUploadArea $isDark={isDark} $hasFile={!!pdfFile || !!editing.file_url}>
+              <FormSection>
+                <SectionTitle>PDF 파일</SectionTitle>
+                <FileUploadArea $hasFile={!!pdfFile || !!editing.file_url}>
                   <Upload />
                   <span>{pdfFile ? pdfFile.name : editing.file_url ? '파일 업로드됨 (변경하려면 클릭)' : 'PDF 파일 업로드'}</span>
                   <input type="file" accept=".pdf" onChange={e => setPdfFile(e.target.files?.[0] ?? null)} />
                 </FileUploadArea>
               </FormSection>
 
-              <FormSection $isDark={isDark}>
-                <SectionTitle $isDark={isDark}>썸네일</SectionTitle>
-                <FileUploadArea $isDark={isDark} $hasFile={!!thumbFile || !!editing.thumbnail_url}>
+              <FormSection>
+                <SectionTitle>썸네일</SectionTitle>
+                <FileUploadArea $hasFile={!!thumbFile || !!editing.thumbnail_url}>
                   <Upload />
                   <span>{thumbFile ? thumbFile.name : '썸네일 이미지 업로드'}</span>
                   <input type="file" accept="image/*" onChange={e => setThumbFile(e.target.files?.[0] ?? null)} />
@@ -398,12 +388,12 @@ export default function PresentationsManager() {
             </DrawerBody>
             <DrawerFooter>
               {saveError && (
-                <span style={{ fontSize: 12, color: '#d4183d', flex: 1 }}>{saveError}</span>
+                <span style={{ fontSize: 12, color: 'var(--k-danger)', flex: 1 }}>{saveError}</span>
               )}
               {saveStatus && !saveError && (
-                <span style={{ fontSize: 12, color: '#86868b', flex: 1 }}>{saveStatus}</span>
+                <span style={{ fontSize: 12, color: 'var(--k-text-weak)', flex: 1 }}>{saveStatus}</span>
               )}
-              <SecondaryButton $isDark={isDark} onClick={() => setEditing(null)}>취소</SecondaryButton>
+              <SecondaryButton onClick={() => setEditing(null)}>취소</SecondaryButton>
               <PrimaryButton onClick={handleSave} disabled={saving || !editing.title_ko}>
                 <Save /> {saving ? (saveStatus ? '처리 중...' : '저장 중...') : '저장'}
               </PrimaryButton>
@@ -413,9 +403,9 @@ export default function PresentationsManager() {
       )}
 
       {deleteTarget && (
-        <DeleteConfirm $isDark={isDark} onClick={() => setDeleteTarget(null)}>
-          <DeleteDialog $isDark={isDark} onClick={e => e.stopPropagation()}>
-            <DialogTitle $isDark={isDark}>PT 자료 삭제</DialogTitle>
+        <DeleteConfirm onClick={() => setDeleteTarget(null)}>
+          <DeleteDialog onClick={e => e.stopPropagation()}>
+            <DialogTitle>PT 자료 삭제</DialogTitle>
             <DialogActions>
               <DestructiveButton onClick={handleDelete}>삭제</DestructiveButton>
               <PrimaryButton onClick={() => setDeleteTarget(null)}>취소</PrimaryButton>

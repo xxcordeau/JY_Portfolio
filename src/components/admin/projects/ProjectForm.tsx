@@ -7,7 +7,6 @@ import { ArrowLeft, Upload, Save, Trash2, ChevronUp, ChevronDown } from 'lucide-
 import { toast } from 'sonner';
 import { supabase } from '../../../lib/supabase';
 import { uploadFile } from '../../../lib/uploadFile';
-import { useTheme } from '../../../contexts/ThemeContext';
 import type { DbProject, DbProjectImage } from '../../../lib/types/database';
 import TagInput from '../../ui/TagInput';
 import {
@@ -29,27 +28,26 @@ const PageTop = styled.div`
   margin-bottom: 24px;
 `;
 
-const BackBtn = styled.button<{ $isDark: boolean }>`
+const BackBtn = styled.button`
   display: flex;
   align-items: center;
   gap: 6px;
   background: none;
   border: none;
-  color: ${p => p.$isDark ? 'rgba(255,255,255,0.5)' : 'rgba(0,0,0,0.5)'};
+  color: var(--k-text-weak);
   font-size: 14px;
   cursor: pointer;
   font-family: inherit;
   padding: 6px 0;
 
-  &:hover { color: #0c8ce9; }
+  &:hover { color: var(--k-text); }
   svg { width: 18px; height: 18px; }
 `;
 
-const PageTitle = styled.h1<{ $isDark: boolean }>`
+const PageTitle = styled.h1`
   font-size: 22px;
   font-weight: 700;
-  color: ${p => p.$isDark ? '#f5f5f7' : '#1d1d1f'};
-  letter-spacing: -0.5px;
+  color: var(--k-text);
 `;
 
 const FormActions = styled.div`
@@ -57,7 +55,7 @@ const FormActions = styled.div`
   gap: 8px;
   justify-content: flex-end;
   padding: 16px 24px;
-  border-top: 1px solid rgba(128,128,128,0.1);
+  border-top: 1px solid var(--k-line);
 `;
 
 const ListItemRow = styled.div`
@@ -66,20 +64,20 @@ const ListItemRow = styled.div`
   align-items: flex-start;
 `;
 
-const ListItemInput = styled.textarea<{ $isDark: boolean }>`
+const ListItemInput = styled.textarea`
   flex: 1;
   padding: 8px 12px;
   font-size: 14px;
   line-height: 1.5;
-  background: ${p => p.$isDark ? 'rgba(255,255,255,0.05)' : '#f3f3f5'};
-  border: 1px solid ${p => p.$isDark ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.08)'};
-  border-radius: 8px;
-  color: ${p => p.$isDark ? '#f5f5f7' : '#1d1d1f'};
+  background: var(--k-bg-sub);
+  border: 1px solid var(--k-line-strong);
+  border-radius: var(--k-radius);
+  color: var(--k-text);
   font-family: inherit;
   resize: vertical;
   min-height: 40px;
 
-  &:focus { outline: none; border-color: #0c8ce9; }
+  &:focus { outline: none; border-color: var(--k-accent); }
 `;
 
 const RemoveBtn = styled.button`
@@ -90,19 +88,19 @@ const RemoveBtn = styled.button`
   height: 32px;
   border-radius: 6px;
   border: none;
-  background: rgba(212,24,61,0.08);
-  color: #d4183d;
+  background: var(--k-danger-bg);
+  color: var(--k-danger);
   cursor: pointer;
   flex-shrink: 0;
   margin-top: 4px;
 
-  &:hover { background: rgba(212,24,61,0.15); }
+  &:hover { background: var(--k-danger-bg); }
   svg { width: 14px; height: 14px; }
 `;
 
-const AddItemBtn = styled.button<{ $isDark: boolean }>`
+const AddItemBtn = styled.button`
   font-size: 13px;
-  color: #0c8ce9;
+  color: var(--k-text);
   background: none;
   border: none;
   cursor: pointer;
@@ -120,11 +118,11 @@ const CoverPreview = styled.img`
   margin-top: 8px;
 `;
 
-const GalleryItem = styled.div<{ $isDark: boolean }>`
+const GalleryItem = styled.div`
   display: flex;
   gap: 16px;
   padding: 16px;
-  background: ${p => p.$isDark ? 'rgba(255,255,255,0.03)' : 'rgba(0,0,0,0.02)'};
+  background: var(--k-bg-sub);
   border-radius: 12px;
   margin-bottom: 12px;
 
@@ -136,7 +134,7 @@ const GalleryItem = styled.div<{ $isDark: boolean }>`
 const GalleryPreview = styled.img`
   width: 160px;
   max-height: 120px;
-  border-radius: 8px;
+  border-radius: var(--k-radius);
   object-fit: cover;
   flex-shrink: 0;
 `;
@@ -154,7 +152,7 @@ const GalleryBtns = styled.div`
   align-items: flex-start;
 `;
 
-const SmallBtn = styled.button<{ $isDark: boolean; $danger?: boolean }>`
+const SmallBtn = styled.button<{ $danger?: boolean }>`
   display: flex;
   align-items: center;
   justify-content: center;
@@ -162,13 +160,13 @@ const SmallBtn = styled.button<{ $isDark: boolean; $danger?: boolean }>`
   height: 30px;
   border-radius: 6px;
   border: none;
-  background: ${p => p.$danger ? 'rgba(212,24,61,0.08)' : p.$isDark ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.04)'};
-  color: ${p => p.$danger ? '#d4183d' : p.$isDark ? 'rgba(255,255,255,0.6)' : 'rgba(0,0,0,0.5)'};
+  background: ${p => p.$danger ? 'var(--k-danger-bg)' : 'var(--k-bg-sub)'};
+  color: ${p => p.$danger ? 'var(--k-danger)' : 'var(--k-text-weak)'};
   cursor: pointer;
   flex-shrink: 0;
 
   &:hover {
-    background: ${p => p.$danger ? 'rgba(212,24,61,0.15)' : p.$isDark ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.08)'};
+    background: ${p => p.$danger ? 'var(--k-danger-bg)' : 'var(--k-bg-hover)'};
   }
 
   &:disabled { opacity: 0.3; cursor: default; }
@@ -216,7 +214,6 @@ interface GalleryImage {
 // ============================================
 
 export default function ProjectForm() {
-  const { isDark } = useTheme();
   const { id } = (useParams() as { id?: string });
   const router = useRouter();
   const isEdit = !!id && id !== 'new';
@@ -386,30 +383,29 @@ export default function ProjectForm() {
   };
 
   if (loading) {
-    return <div style={{ padding: 40, color: '#86868b' }}>불러오는 중...</div>;
+    return <div style={{ padding: 40, color: 'var(--k-text-weak)' }}>불러오는 중...</div>;
   }
 
   return (
     <>
       <PageTop>
-        <BackBtn $isDark={isDark} onClick={() => router.push('/admin/projects')}>
+        <BackBtn onClick={() => router.push('/admin/projects')}>
           <ArrowLeft /> 목록으로
         </BackBtn>
       </PageTop>
 
-      <PageTitle $isDark={isDark} style={{ marginBottom: 24 }}>
+      <PageTitle style={{ marginBottom: 24 }}>
         {isEdit ? '프로젝트 수정' : '새 프로젝트'}
       </PageTitle>
 
-      <Card $isDark={isDark}>
+      <Card>
         {/* === Basic Info === */}
-        <FormSection $isDark={isDark}>
-          <SectionTitle $isDark={isDark}>기본 정보</SectionTitle>
+        <FormSection>
+          <SectionTitle>기본 정보</SectionTitle>
           <FormRow>
             <FormGroup>
-              <FormLabel $isDark={isDark}>프로젝트 ID (URL slug)</FormLabel>
+              <FormLabel>프로젝트 ID (URL slug)</FormLabel>
               <FormInput
-                $isDark={isDark}
                 value={form.id}
                 onChange={e => set('id', e.target.value)}
                 onBlur={e => set('id', slugify(e.target.value))}
@@ -418,16 +414,15 @@ export default function ProjectForm() {
               />
             </FormGroup>
             <FormGroup>
-              <FormLabel $isDark={isDark}>연도</FormLabel>
-              <FormInput $isDark={isDark} value={form.year} onChange={e => set('year', e.target.value)} placeholder="2024-2025" />
+              <FormLabel>연도</FormLabel>
+              <FormInput value={form.year} onChange={e => set('year', e.target.value)} placeholder="2024-2025" />
             </FormGroup>
           </FormRow>
 
           <FormRow>
             <FormGroup>
-              <FormLabel $isDark={isDark}>구분 *</FormLabel>
+              <FormLabel>구분 *</FormLabel>
               <FormSelect
-                $isDark={isDark}
                 value={form.project_type ?? 'personal'}
                 onChange={e => set('project_type', e.target.value as 'freelance' | 'personal')}
               >
@@ -437,24 +432,22 @@ export default function ProjectForm() {
             </FormGroup>
           </FormRow>
 
-          <TabRow $isDark={isDark}>
-            <Tab $isDark={isDark} $active={langTab === 'ko'} onClick={() => setLangTab('ko')}>한국어</Tab>
-            <Tab $isDark={isDark} $active={langTab === 'en'} onClick={() => setLangTab('en')}>English</Tab>
+          <TabRow>
+            <Tab $active={langTab === 'ko'} onClick={() => setLangTab('ko')}>한국어</Tab>
+            <Tab $active={langTab === 'en'} onClick={() => setLangTab('en')}>English</Tab>
           </TabRow>
 
           <FormRow>
             <FormGroup>
-              <FormLabel $isDark={isDark}>제목 ({langTab.toUpperCase()})</FormLabel>
+              <FormLabel>제목 ({langTab.toUpperCase()})</FormLabel>
               <FormInput
-                $isDark={isDark}
                 value={langTab === 'ko' ? form.title_ko : form.title_en}
                 onChange={e => set(langTab === 'ko' ? 'title_ko' : 'title_en', e.target.value)}
               />
             </FormGroup>
             <FormGroup>
-              <FormLabel $isDark={isDark}>역할 ({langTab.toUpperCase()})</FormLabel>
+              <FormLabel>역할 ({langTab.toUpperCase()})</FormLabel>
               <FormInput
-                $isDark={isDark}
                 value={langTab === 'ko' ? form.role_ko : form.role_en}
                 onChange={e => set(langTab === 'ko' ? 'role_ko' : 'role_en', e.target.value)}
               />
@@ -462,9 +455,8 @@ export default function ProjectForm() {
           </FormRow>
 
           <FormGroup>
-            <FormLabel $isDark={isDark}>짧은 설명 ({langTab.toUpperCase()})</FormLabel>
+            <FormLabel>짧은 설명 ({langTab.toUpperCase()})</FormLabel>
             <FormTextarea
-              $isDark={isDark}
               value={langTab === 'ko' ? form.description_ko : form.description_en}
               onChange={e => set(langTab === 'ko' ? 'description_ko' : 'description_en', e.target.value)}
               style={{ minHeight: 80 }}
@@ -472,9 +464,8 @@ export default function ProjectForm() {
           </FormGroup>
 
           <FormGroup>
-            <FormLabel $isDark={isDark}>상세 설명 ({langTab.toUpperCase()})</FormLabel>
+            <FormLabel>상세 설명 ({langTab.toUpperCase()})</FormLabel>
             <FormTextarea
-              $isDark={isDark}
               value={langTab === 'ko' ? form.full_description_ko : form.full_description_en}
               onChange={e => set(langTab === 'ko' ? 'full_description_ko' : 'full_description_en', e.target.value)}
               style={{ minHeight: 140 }}
@@ -485,25 +476,24 @@ export default function ProjectForm() {
             <FormGroup>
               <ToggleWrapper onClick={() => set('is_featured', !form.is_featured)}>
                 <ToggleSwitch $on={form.is_featured} />
-                <ToggleLabel $isDark={isDark}>Featured 프로젝트</ToggleLabel>
+                <ToggleLabel>Featured 프로젝트</ToggleLabel>
               </ToggleWrapper>
             </FormGroup>
             <FormGroup>
-              <FormLabel $isDark={isDark}>정렬 순서</FormLabel>
-              <FormInput $isDark={isDark} type="number" value={form.sort_order} onChange={e => set('sort_order', Number(e.target.value))} />
+              <FormLabel>정렬 순서</FormLabel>
+              <FormInput type="number" value={form.sort_order} onChange={e => set('sort_order', Number(e.target.value))} />
             </FormGroup>
           </FormRow>
         </FormSection>
 
         {/* === Challenge / Solution === */}
-        <FormSection $isDark={isDark}>
-          <SectionTitle $isDark={isDark}>Challenge & Solution</SectionTitle>
+        <FormSection>
+          <SectionTitle>Challenge & Solution</SectionTitle>
           <Badge $variant="success">프로젝트에서 어떤 문제를 어떻게 해결했는지</Badge>
 
           <FormGroup>
-            <FormLabel $isDark={isDark}>Challenge ({langTab.toUpperCase()})</FormLabel>
+            <FormLabel>Challenge ({langTab.toUpperCase()})</FormLabel>
             <FormTextarea
-              $isDark={isDark}
               value={(langTab === 'ko' ? form.challenge_ko : form.challenge_en) ?? ''}
               onChange={e => set(langTab === 'ko' ? 'challenge_ko' : 'challenge_en', e.target.value)}
               placeholder="어떤 문제/과제가 있었나요?"
@@ -512,9 +502,8 @@ export default function ProjectForm() {
           </FormGroup>
 
           <FormGroup>
-            <FormLabel $isDark={isDark}>Solution ({langTab.toUpperCase()})</FormLabel>
+            <FormLabel>Solution ({langTab.toUpperCase()})</FormLabel>
             <FormTextarea
-              $isDark={isDark}
               value={(langTab === 'ko' ? form.solution_ko : form.solution_en) ?? ''}
               onChange={e => set(langTab === 'ko' ? 'solution_ko' : 'solution_en', e.target.value)}
               placeholder="어떻게 해결했나요?"
@@ -524,22 +513,21 @@ export default function ProjectForm() {
         </FormSection>
 
         {/* === Tech Stack === */}
-        <FormSection $isDark={isDark}>
-          <SectionTitle $isDark={isDark}>기술 스택</SectionTitle>
-          <TagInput label="Frontend" tags={form.tech_frontend} onChange={v => set('tech_frontend', v)} isDark={isDark} placeholder="React, TypeScript..." />
-          <TagInput label="Backend" tags={form.tech_backend} onChange={v => set('tech_backend', v)} isDark={isDark} placeholder="Node.js, PostgreSQL..." />
-          <TagInput label="Design" tags={form.tech_design} onChange={v => set('tech_design', v)} isDark={isDark} placeholder="Figma, Illustrator..." />
-          <TagInput label="Others" tags={form.tech_others} onChange={v => set('tech_others', v)} isDark={isDark} placeholder="Git, Docker..." />
-          <TagInput label="프로젝트 태그" tags={form.tags} onChange={v => set('tags', v)} isDark={isDark} placeholder="태그 추가" />
+        <FormSection>
+          <SectionTitle>기술 스택</SectionTitle>
+          <TagInput label="Frontend" tags={form.tech_frontend} onChange={v => set('tech_frontend', v)} placeholder="React, TypeScript..." />
+          <TagInput label="Backend" tags={form.tech_backend} onChange={v => set('tech_backend', v)} placeholder="Node.js, PostgreSQL..." />
+          <TagInput label="Design" tags={form.tech_design} onChange={v => set('tech_design', v)} placeholder="Figma, Illustrator..." />
+          <TagInput label="Others" tags={form.tech_others} onChange={v => set('tech_others', v)} placeholder="Git, Docker..." />
+          <TagInput label="프로젝트 태그" tags={form.tags} onChange={v => set('tags', v)} placeholder="태그 추가" />
         </FormSection>
 
         {/* === Highlights === */}
-        <FormSection $isDark={isDark}>
-          <SectionTitle $isDark={isDark}>주요 성과 / Highlights ({langTab.toUpperCase()})</SectionTitle>
+        <FormSection>
+          <SectionTitle>주요 성과 / Highlights ({langTab.toUpperCase()})</SectionTitle>
           {(langTab === 'ko' ? form.highlights_ko : form.highlights_en).map((item, i) => (
             <ListItemRow key={i}>
               <ListItemInput
-                $isDark={isDark}
                 value={item}
                 onChange={e => updateListItem(langTab === 'ko' ? 'highlights_ko' : 'highlights_en', i, e.target.value)}
                 rows={1}
@@ -549,34 +537,34 @@ export default function ProjectForm() {
               </RemoveBtn>
             </ListItemRow>
           ))}
-          <AddItemBtn $isDark={isDark} onClick={() => addListItem(langTab === 'ko' ? 'highlights_ko' : 'highlights_en')}>
+          <AddItemBtn onClick={() => addListItem(langTab === 'ko' ? 'highlights_ko' : 'highlights_en')}>
             + 항목 추가
           </AddItemBtn>
         </FormSection>
 
         {/* === Links === */}
-        <FormSection $isDark={isDark}>
-          <SectionTitle $isDark={isDark}>링크</SectionTitle>
+        <FormSection>
+          <SectionTitle>링크</SectionTitle>
           <FormRow>
             <FormGroup>
-              <FormLabel $isDark={isDark}>GitHub</FormLabel>
-              <FormInput $isDark={isDark} value={form.link_github ?? ''} onChange={e => set('link_github', e.target.value || null)} placeholder="https://github.com/..." />
+              <FormLabel>GitHub</FormLabel>
+              <FormInput value={form.link_github ?? ''} onChange={e => set('link_github', e.target.value || null)} placeholder="https://github.com/..." />
             </FormGroup>
             <FormGroup>
-              <FormLabel $isDark={isDark}>Demo</FormLabel>
-              <FormInput $isDark={isDark} value={form.link_demo ?? ''} onChange={e => set('link_demo', e.target.value || null)} placeholder="https://..." />
+              <FormLabel>Demo</FormLabel>
+              <FormInput value={form.link_demo ?? ''} onChange={e => set('link_demo', e.target.value || null)} placeholder="https://..." />
             </FormGroup>
           </FormRow>
           <FormGroup>
-            <FormLabel $isDark={isDark}>Website</FormLabel>
-            <FormInput $isDark={isDark} value={form.link_website ?? ''} onChange={e => set('link_website', e.target.value || null)} placeholder="https://..." />
+            <FormLabel>Website</FormLabel>
+            <FormInput value={form.link_website ?? ''} onChange={e => set('link_website', e.target.value || null)} placeholder="https://..." />
           </FormGroup>
         </FormSection>
 
         {/* === Cover Image === */}
-        <FormSection $isDark={isDark}>
-          <SectionTitle $isDark={isDark}>커버 이미지</SectionTitle>
-          <FileUploadArea $isDark={isDark} $hasFile={!!coverFile || !!form.cover_image_url}>
+        <FormSection>
+          <SectionTitle>커버 이미지</SectionTitle>
+          <FileUploadArea $hasFile={!!coverFile || !!form.cover_image_url}>
             <Upload />
             <span>{coverFile ? coverFile.name : '이미지를 클릭하거나 드래그하세요'}</span>
             <input type="file" accept="image/*" onChange={e => setCoverFile(e.target.files?.[0] ?? null)} />
@@ -590,26 +578,24 @@ export default function ProjectForm() {
         </FormSection>
 
         {/* === Gallery Images === */}
-        <FormSection $isDark={isDark}>
-          <SectionTitle $isDark={isDark}>상세 이미지</SectionTitle>
+        <FormSection>
+          <SectionTitle>상세 이미지</SectionTitle>
           <Badge $variant="success">프로젝트 상세페이지에 표시되는 설명 이미지 (세로로 길게 표시됩니다)</Badge>
 
           {galleryImages.map((img, idx) => (
-            <GalleryItem key={img.id} $isDark={isDark}>
+            <GalleryItem key={img.id}>
               <GalleryPreview
                 src={img.file ? img.url : img.url}
                 alt={img.caption_ko || `Image ${idx + 1}`}
               />
               <GalleryMeta>
                 <FormInput
-                  $isDark={isDark}
                   value={img.caption_ko}
                   onChange={e => updateGalleryCaption(img.id, 'caption_ko', e.target.value)}
                   placeholder="캡션 (한국어)"
                   style={{ fontSize: 13 }}
                 />
                 <FormInput
-                  $isDark={isDark}
                   value={img.caption_en}
                   onChange={e => updateGalleryCaption(img.id, 'caption_en', e.target.value)}
                   placeholder="Caption (English)"
@@ -617,20 +603,20 @@ export default function ProjectForm() {
                 />
               </GalleryMeta>
               <GalleryBtns>
-                <SmallBtn $isDark={isDark} onClick={() => moveGalleryImage(idx, -1)} disabled={idx === 0}>
+                <SmallBtn onClick={() => moveGalleryImage(idx, -1)} disabled={idx === 0}>
                   <ChevronUp />
                 </SmallBtn>
-                <SmallBtn $isDark={isDark} onClick={() => moveGalleryImage(idx, 1)} disabled={idx === galleryImages.length - 1}>
+                <SmallBtn onClick={() => moveGalleryImage(idx, 1)} disabled={idx === galleryImages.length - 1}>
                   <ChevronDown />
                 </SmallBtn>
-                <SmallBtn $isDark={isDark} $danger onClick={() => removeGalleryImage(img.id, img.isNew)}>
+                <SmallBtn $danger onClick={() => removeGalleryImage(img.id, img.isNew)}>
                   <Trash2 />
                 </SmallBtn>
               </GalleryBtns>
             </GalleryItem>
           ))}
 
-          <FileUploadArea $isDark={isDark} $hasFile={false}>
+          <FileUploadArea $hasFile={false}>
             <Upload />
             <span>이미지를 클릭하거나 드래그하세요 (여러 장 가능)</span>
             <input type="file" accept="image/*" multiple onChange={e => handleGalleryAdd(e.target.files)} />
@@ -639,7 +625,7 @@ export default function ProjectForm() {
 
         {/* === Actions === */}
         <FormActions>
-          <SecondaryButton $isDark={isDark} onClick={() => router.push('/admin/projects')}>
+          <SecondaryButton onClick={() => router.push('/admin/projects')}>
             취소
           </SecondaryButton>
           <PrimaryButton onClick={handleSave} disabled={saving || !form.id || !form.title_ko}>

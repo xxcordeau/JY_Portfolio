@@ -11,19 +11,19 @@ const Wrapper = styled.div`
   gap: 0;
 `;
 
-const Toolbar = styled.div<{ $isDark: boolean }>`
+const Toolbar = styled.div`
   display: flex;
   gap: 2px;
   padding: 8px 12px;
-  background: ${p => p.$isDark ? 'rgba(255,255,255,0.03)' : 'rgba(0,0,0,0.02)'};
-  border: 1px solid ${p => p.$isDark ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.08)'};
+  background: var(--k-bg-sub);
+  border: 1px solid var(--k-line-strong);
   border-bottom: none;
   border-radius: 8px 8px 0 0;
   flex-wrap: wrap;
   align-items: center;
 `;
 
-const ToolBtn = styled.button<{ $isDark: boolean }>`
+const ToolBtn = styled.button`
   display: flex;
   align-items: center;
   justify-content: center;
@@ -32,13 +32,13 @@ const ToolBtn = styled.button<{ $isDark: boolean }>`
   border-radius: 6px;
   border: none;
   background: transparent;
-  color: ${p => p.$isDark ? 'rgba(255,255,255,0.5)' : 'rgba(0,0,0,0.4)'};
+  color: var(--k-text-weak);
   cursor: pointer;
-  transition: all 0.15s ease;
+  transition: background 0.15s var(--k-ease), border-color 0.15s var(--k-ease), color 0.15s var(--k-ease);
 
   &:hover {
-    background: ${p => p.$isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.06)'};
-    color: ${p => p.$isDark ? '#f5f5f7' : '#1d1d1f'};
+    background: var(--k-bg-hover);
+    color: var(--k-text);
   }
 
   &:disabled {
@@ -49,32 +49,32 @@ const ToolBtn = styled.button<{ $isDark: boolean }>`
   svg { width: 16px; height: 16px; }
 `;
 
-const UploadHint = styled.span<{ $isDark: boolean }>`
+const UploadHint = styled.span`
   font-size: 11px;
-  color: ${p => p.$isDark ? 'rgba(255,255,255,0.25)' : 'rgba(0,0,0,0.3)'};
+  color: var(--k-text-disabled);
   margin-left: 4px;
 `;
 
-const Divider = styled.div<{ $isDark: boolean }>`
+const Divider = styled.div`
   width: 1px;
   height: 20px;
   margin: 6px 4px;
-  background: ${p => p.$isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.08)'};
+  background: var(--k-bg-hover);
 `;
 
-const TextArea = styled.textarea<{ $isDark: boolean; $isDragging: boolean }>`
+const TextArea = styled.textarea<{ $isDragging: boolean }>`
   padding: 16px;
   font-size: 14px;
   line-height: 1.8;
   font-family: 'JetBrains Mono', 'Fira Code', 'Consolas', monospace;
-  background: ${p => p.$isDark ? 'rgba(255,255,255,0.05)' : '#f3f3f5'};
+  background: var(--k-bg-sub);
   border: 1px solid ${p =>
     p.$isDragging
-      ? '#0c8ce9'
-      : p.$isDark ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.08)'};
+      ? 'var(--k-accent)'
+      : 'var(--k-line-strong)'};
   border-top: none;
   border-radius: 0 0 8px 8px;
-  color: ${p => p.$isDark ? '#f5f5f7' : '#1d1d1f'};
+  color: var(--k-text);
   resize: vertical;
   min-height: 400px;
   tab-size: 2;
@@ -82,16 +82,15 @@ const TextArea = styled.textarea<{ $isDark: boolean; $isDragging: boolean }>`
 
   &:focus {
     outline: none;
-    border-color: #0c8ce9;
+    border-color: var(--k-accent);
   }
 
-  &::placeholder { color: #86868b; }
+  &::placeholder { color: var(--k-text-weak); }
 `;
 
 interface MarkdownEditorProps {
   value: string;
   onChange: (value: string) => void;
-  isDark: boolean;
   placeholder?: string;
   /** 이미지를 저장할 Supabase Storage 버킷 이름 */
   imageBucket?: string;
@@ -100,7 +99,6 @@ interface MarkdownEditorProps {
 export default function MarkdownEditor({
   value,
   onChange,
-  isDark,
   placeholder,
   imageBucket = 'blog-thumbnails',
 }: MarkdownEditorProps) {
@@ -232,48 +230,46 @@ export default function MarkdownEditor({
         onChange={handleFileChange}
       />
 
-      <Toolbar $isDark={isDark}>
-        <ToolBtn $isDark={isDark} onClick={() => insertLine('# ')} title="Heading 1">
+      <Toolbar>
+        <ToolBtn onClick={() => insertLine('# ')} title="Heading 1">
           <Heading1 />
         </ToolBtn>
-        <ToolBtn $isDark={isDark} onClick={() => insertLine('## ')} title="Heading 2">
+        <ToolBtn onClick={() => insertLine('## ')} title="Heading 2">
           <Heading2 />
         </ToolBtn>
-        <ToolBtn $isDark={isDark} onClick={() => insertLine('### ')} title="Heading 3">
+        <ToolBtn onClick={() => insertLine('### ')} title="Heading 3">
           <Heading3 />
         </ToolBtn>
-        <Divider $isDark={isDark} />
-        <ToolBtn $isDark={isDark} onClick={() => insertAt('**', '**', '텍스트')} title="Bold">
+        <Divider />
+        <ToolBtn onClick={() => insertAt('**', '**', '텍스트')} title="Bold">
           <Bold />
         </ToolBtn>
-        <ToolBtn $isDark={isDark} onClick={() => insertAt('`', '`', 'code')} title="Inline Code">
+        <ToolBtn onClick={() => insertAt('`', '`', 'code')} title="Inline Code">
           <Code />
         </ToolBtn>
-        <Divider $isDark={isDark} />
-        <ToolBtn $isDark={isDark} onClick={() => insertAt('```\n', '\n```', '// code here')} title="Code Block">
+        <Divider />
+        <ToolBtn onClick={() => insertAt('```\n', '\n```', '// code here')} title="Code Block">
           <Code style={{ strokeWidth: 2.5 }} />
         </ToolBtn>
-        <ToolBtn $isDark={isDark} onClick={() => insertLine('- ')} title="Bullet List">
+        <ToolBtn onClick={() => insertLine('- ')} title="Bullet List">
           <List />
         </ToolBtn>
-        <ToolBtn $isDark={isDark} onClick={() => insertAt('[', '](url)', '링크 텍스트')} title="Link">
+        <ToolBtn onClick={() => insertAt('[', '](url)', '링크 텍스트')} title="Link">
           <Link />
         </ToolBtn>
-        <Divider $isDark={isDark} />
+        <Divider />
         <ToolBtn
-          $isDark={isDark}
           onClick={handleImageClick}
           disabled={uploading}
           title="이미지 업로드 (클릭 / 드래그앤드롭 / Ctrl+V)"
         >
           {uploading ? <Loader2 style={{ animation: 'spin 1s linear infinite' }} /> : <ImageIcon />}
         </ToolBtn>
-        <UploadHint $isDark={isDark}>클릭·드래그·붙여넣기</UploadHint>
+        <UploadHint>클릭·드래그·붙여넣기</UploadHint>
       </Toolbar>
 
       <TextArea
         ref={textareaRef}
-        $isDark={isDark}
         $isDragging={isDragging}
         value={value}
         onChange={e => onChange(e.target.value)}

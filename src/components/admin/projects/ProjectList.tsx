@@ -5,7 +5,6 @@ import { useRouter } from 'next/navigation';
 import styled from 'styled-components';
 import { Plus, Pencil, Trash2, Search, Star, GripVertical } from 'lucide-react';
 import { supabase } from '../../../lib/supabase';
-import { useTheme } from '../../../contexts/ThemeContext';
 import type { DbProject } from '../../../lib/types/database';
 import {
   PageHeader, PageTitle, PageSubtitle,
@@ -27,12 +26,12 @@ const FilterBar = styled.div`
 const Thumbnail = styled.img`
   width: 48px;
   height: 48px;
-  border-radius: 8px;
+  border-radius: var(--k-radius);
   object-fit: cover;
-  background: #f3f3f5;
+  background: var(--k-bg-hover);
 `;
 
-const TitleCell = styled.div<{ $isDark: boolean }>`
+const TitleCell = styled.div`
   display: flex;
   flex-direction: column;
   gap: 2px;
@@ -40,12 +39,12 @@ const TitleCell = styled.div<{ $isDark: boolean }>`
   strong {
     font-size: 14px;
     font-weight: 600;
-    color: ${p => p.$isDark ? '#f5f5f7' : '#1d1d1f'};
+    color: var(--k-text);
   }
 
   span {
     font-size: 12px;
-    color: #86868b;
+    color: var(--k-text-weak);
   }
 `;
 
@@ -55,12 +54,12 @@ const TagList = styled.div`
   flex-wrap: wrap;
 `;
 
-const MiniTag = styled.span<{ $isDark: boolean }>`
+const MiniTag = styled.span`
   padding: 2px 8px;
   font-size: 11px;
   font-weight: 500;
-  background: ${p => p.$isDark ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.04)'};
-  color: ${p => p.$isDark ? 'rgba(255,255,255,0.5)' : 'rgba(0,0,0,0.5)'};
+  background: var(--k-bg-sub);
+  color: var(--k-text-weak);
   border-radius: 4px;
 `;
 
@@ -70,53 +69,52 @@ const ActionCell = styled.div`
   justify-content: flex-end;
 `;
 
-const GroupHeader = styled.div<{ $isDark: boolean }>`
+const GroupHeader = styled.div`
   display: flex;
   align-items: center;
   gap: 10px;
   padding: 14px 20px;
-  border-bottom: 1px solid ${p => p.$isDark ? 'rgba(255,255,255,0.04)' : 'rgba(0,0,0,0.04)'};
-  background: ${p => p.$isDark ? 'rgba(255,255,255,0.02)' : 'rgba(0,0,0,0.015)'};
+  border-bottom: 1px solid var(--k-line);
+  background: var(--k-bg-sub);
 `;
 
 const TypeBadge = styled.span<{ $type: 'freelance' | 'personal' }>`
   display: inline-flex;
   align-items: center;
   padding: 3px 10px;
-  border-radius: 99px;
+  border-radius: var(--k-radius-sm);
   font-size: 11px;
   font-weight: 700;
-  letter-spacing: 0.5px;
   ${p => p.$type === 'freelance'
-    ? 'background: rgba(12,140,233,0.12); color: #0c8ce9;'
-    : 'background: rgba(16,185,129,0.12); color: #10b981;'
+    ? 'background: var(--k-bg-hover); color: var(--k-text);'
+    : 'background: var(--k-bg-hover); color: var(--k-text);'
   }
 `;
 
 const GroupCount = styled.span`
   font-size: 12px;
-  color: #86868b;
+  color: var(--k-text-weak);
 `;
 
 const FeaturedStar = styled.span<{ $featured: boolean }>`
-  color: ${p => p.$featured ? '#f59e0b' : 'rgba(128,128,128,0.3)'};
+  color: ${p => p.$featured ? 'var(--k-text)' : 'var(--k-text-disabled)'};
   svg { width: 14px; height: 14px; }
 `;
 
-const DeleteConfirm = styled.div<{ $isDark: boolean }>`
+const DeleteConfirm = styled.div`
   position: fixed;
   inset: 0;
   z-index: 9999;
   display: flex;
   align-items: center;
   justify-content: center;
-  background: rgba(0,0,0,0.5);
+  background: var(--k-dim);
 `;
 
-const DeleteDialog = styled.div<{ $isDark: boolean }>`
-  background: ${p => p.$isDark ? '#1a1a1a' : '#ffffff'};
-  border: 1px solid ${p => p.$isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.08)'};
-  border-radius: 16px;
+const DeleteDialog = styled.div`
+  background: var(--k-bg);
+  border-radius: var(--k-radius-lg);
+  box-shadow: var(--k-shadow-pop);
   padding: 32px;
   max-width: 400px;
   width: 90%;
@@ -126,15 +124,15 @@ const DeleteDialog = styled.div<{ $isDark: boolean }>`
   gap: 16px;
 `;
 
-const DialogTitle = styled.h3<{ $isDark: boolean }>`
+const DialogTitle = styled.h3`
   font-size: 18px;
   font-weight: 600;
-  color: ${p => p.$isDark ? '#f5f5f7' : '#1d1d1f'};
+  color: var(--k-text);
 `;
 
 const DialogText = styled.p`
   font-size: 14px;
-  color: #86868b;
+  color: var(--k-text-weak);
 `;
 
 const DialogActions = styled.div`
@@ -145,7 +143,6 @@ const DialogActions = styled.div`
 `;
 
 export default function ProjectList() {
-  const { isDark } = useTheme();
   const router = useRouter();
   const [projects, setProjects] = useState<DbProject[]>([]);
   const [loading, setLoading] = useState(true);
@@ -173,7 +170,7 @@ export default function ProjectList() {
   const personal  = filtered.filter(p => (p.project_type ?? 'personal') !== 'freelance');
 
   const renderRows = (list: DbProject[]) => (
-    <Table $isDark={isDark}>
+    <Table>
       <thead>
         <tr>
           <th style={{ width: 40 }}></th>
@@ -189,17 +186,17 @@ export default function ProjectList() {
         {list.map(project => (
           <tr key={project.id}>
             <td>
-              <GripVertical size={14} style={{ color: '#86868b', opacity: 0.4 }} />
+              <GripVertical size={14} style={{ color: 'var(--k-text-weak)', opacity: 0.4 }} />
             </td>
             <td>
               {project.cover_image_url ? (
                 <Thumbnail src={project.cover_image_url} alt="" />
               ) : (
-                <Thumbnail as="div" style={{ background: isDark ? '#222' : '#e5e5e7' }} />
+                <Thumbnail as="div" style={{ background: 'var(--k-bg-hover)' }} />
               )}
             </td>
             <td>
-              <TitleCell $isDark={isDark}>
+              <TitleCell>
                 <strong>{project.title_ko}</strong>
                 <span>{project.role_ko}</span>
               </TitleCell>
@@ -207,17 +204,17 @@ export default function ProjectList() {
             <td>
               <TagList>
                 {project.tags.slice(0, 3).map(tag => (
-                  <MiniTag key={tag} $isDark={isDark}>{tag}</MiniTag>
+                  <MiniTag key={tag}>{tag}</MiniTag>
                 ))}
                 {project.tags.length > 3 && (
-                  <MiniTag $isDark={isDark}>+{project.tags.length - 3}</MiniTag>
+                  <MiniTag>+{project.tags.length - 3}</MiniTag>
                 )}
               </TagList>
             </td>
             <td>{project.year}</td>
             <td>
               <FeaturedStar $featured={project.is_featured}>
-                <Star fill={project.is_featured ? '#f59e0b' : 'none'} />
+                <Star fill={project.is_featured ? 'currentColor' : 'none'} />
               </FeaturedStar>
               {project.is_featured && (
                 <Badge $variant="success" style={{ marginLeft: 6 }}>Featured</Badge>
@@ -225,10 +222,10 @@ export default function ProjectList() {
             </td>
             <td>
               <ActionCell>
-                <GhostButton $isDark={isDark} onClick={() => router.push(`/admin/projects/${project.id}`)}>
+                <GhostButton onClick={() => router.push(`/admin/projects/${project.id}`)}>
                   <Pencil />
                 </GhostButton>
-                <GhostButton $isDark={isDark} onClick={() => setDeleteTarget(project.id)} style={{ color: '#d4183d' }}>
+                <GhostButton onClick={() => setDeleteTarget(project.id)} style={{ color: 'var(--k-danger)' }}>
                   <Trash2 />
                 </GhostButton>
               </ActionCell>
@@ -250,7 +247,7 @@ export default function ProjectList() {
     <>
       <PageHeader>
         <HeaderLeft>
-          <PageTitle $isDark={isDark}>프로젝트 관리</PageTitle>
+          <PageTitle>프로젝트 관리</PageTitle>
           <PageSubtitle>총 {projects.length}개의 프로젝트</PageSubtitle>
         </HeaderLeft>
         <PrimaryButton onClick={() => router.push('/admin/projects/new')}>
@@ -258,9 +255,9 @@ export default function ProjectList() {
         </PrimaryButton>
       </PageHeader>
 
-      <Card $isDark={isDark}>
-        <FilterBar style={{ borderColor: isDark ? 'rgba(255,255,255,0.04)' : 'rgba(0,0,0,0.04)' }}>
-          <SearchInput $isDark={isDark} style={{ flex: 1, maxWidth: 320 }}>
+      <Card>
+        <FilterBar style={{ borderColor: 'var(--k-line)' }}>
+          <SearchInput style={{ flex: 1, maxWidth: 320 }}>
             <Search />
             <input
               placeholder="프로젝트 검색..."
@@ -271,16 +268,16 @@ export default function ProjectList() {
         </FilterBar>
 
         {loading ? (
-          <EmptyState $isDark={isDark}>불러오는 중...</EmptyState>
+          <EmptyState>불러오는 중...</EmptyState>
         ) : filtered.length === 0 ? (
-          <EmptyState $isDark={isDark}>
+          <EmptyState>
             {search ? '검색 결과가 없습니다' : '프로젝트가 없습니다'}
           </EmptyState>
         ) : (
           <div style={{ overflowX: 'auto' }}>
             {freelance.length > 0 && (
               <>
-                <GroupHeader $isDark={isDark}>
+                <GroupHeader>
                   <TypeBadge $type="freelance">CLIENT WORK</TypeBadge>
                   <GroupCount>외주 프로젝트 · {freelance.length}개</GroupCount>
                 </GroupHeader>
@@ -289,7 +286,7 @@ export default function ProjectList() {
             )}
             {personal.length > 0 && (
               <>
-                <GroupHeader $isDark={isDark}>
+                <GroupHeader>
                   <TypeBadge $type="personal">PERSONAL</TypeBadge>
                   <GroupCount>개인 프로젝트 · {personal.length}개</GroupCount>
                 </GroupHeader>
@@ -301,9 +298,9 @@ export default function ProjectList() {
       </Card>
 
       {deleteTarget && (
-        <DeleteConfirm $isDark={isDark} onClick={() => setDeleteTarget(null)}>
-          <DeleteDialog $isDark={isDark} onClick={e => e.stopPropagation()}>
-            <DialogTitle $isDark={isDark}>프로젝트 삭제</DialogTitle>
+        <DeleteConfirm onClick={() => setDeleteTarget(null)}>
+          <DeleteDialog onClick={e => e.stopPropagation()}>
+            <DialogTitle>프로젝트 삭제</DialogTitle>
             <DialogText>이 프로젝트를 삭제하시겠습니까? 이 작업은 되돌릴 수 없습니다.</DialogText>
             <DialogActions>
               <DestructiveButton onClick={handleDelete}>삭제</DestructiveButton>

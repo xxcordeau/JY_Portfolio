@@ -2,165 +2,126 @@
 
 import { useState } from 'react';
 import styled from 'styled-components';
-import { Lock, Eye, EyeOff, Mail } from 'lucide-react';
-import { useTheme } from '../../contexts/ThemeContext';
+import { Eye, EyeOff } from 'lucide-react';
 
-const LoginContainer = styled.div<{ $isDark: boolean }>`
-  min-height: 100vh;
+/* 관리자 로그인. PUUS 로그인처럼 가운데 좁은 칸 하나에 입력 두 개와 검은 버튼 */
+
+const Page = styled.div`
   display: flex;
   align-items: center;
   justify-content: center;
-  background: ${props => props.$isDark ? '#000' : '#ffffff'};
-  padding: 20px;
-  transition: background 0.3s ease;
+  min-height: 100vh;
+  padding: var(--k-space-5);
+  background: var(--k-bg);
+  color: var(--k-text);
+  font-family: var(--k-font);
 `;
 
-const LoginCard = styled.div<{ $isDark: boolean }>`
-  background: ${props => props.$isDark
-    ? 'rgba(22, 22, 24, 0.88)'
-    : 'rgba(255, 255, 255, 0.88)'};
-  border: 1px solid ${props => props.$isDark ? 'rgba(255, 255, 255, 0.1)' : 'rgba(0, 0, 0, 0.07)'};
-  border-radius: 24px;
-  padding: 48px;
+const Box = styled.div`
   width: 100%;
-  max-width: 420px;
-  backdrop-filter: blur(28px) saturate(1.6);
-  -webkit-backdrop-filter: blur(28px) saturate(1.6);
-  transition: all 0.3s ease;
-
-  @media (max-width: 768px) {
-    padding: 32px 24px;
-  }
+  max-width: 360px;
 `;
 
-const Title = styled.h1<{ $isDark: boolean }>`
-  font-size: 28px;
-  font-weight: 600;
-  color: ${props => props.$isDark ? '#f5f5f7' : '#1d1d1f'};
-  text-align: center;
-  margin: 0 0 8px 0;
-  letter-spacing: -0.5px;
-  transition: color 0.3s ease;
+const Title = styled.h1`
+  font-size: var(--k-text-2xl);
+  font-weight: 700;
+  line-height: 1.3;
 `;
 
-const Subtitle = styled.p`
-  font-size: 16px;
-  color: #86868b;
-  text-align: center;
-  margin: 0 0 32px 0;
+const Sub = styled.p`
+  margin: var(--k-space-1) 0 var(--k-space-8);
+  font-size: var(--k-text-md);
+  color: var(--k-text-weak);
 `;
 
 const Form = styled.form`
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: var(--k-space-4);
 `;
 
-const InputWrapper = styled.div`
+const Field = styled.label`
+  display: flex;
+  flex-direction: column;
+  gap: var(--k-space-2);
+
+  > span {
+    font-size: var(--k-text-sm);
+    font-weight: 600;
+    color: var(--k-text-sub);
+  }
+`;
+
+const InputWrap = styled.div`
   position: relative;
 `;
 
-const InputIcon = styled.div`
-  position: absolute;
-  left: 16px;
-  top: 50%;
-  transform: translateY(-50%);
-  color: #86868b;
-  display: flex;
-  align-items: center;
-
-  svg {
-    width: 18px;
-    height: 18px;
-  }
-`;
-
-const Input = styled.input<{ $isDark: boolean; $hasLeftIcon?: boolean }>`
+const Input = styled.input<{ $padRight?: boolean }>`
   width: 100%;
-  padding: ${props => props.$hasLeftIcon ? '16px 48px 16px 44px' : '16px 48px 16px 16px'};
-  font-size: 15px;
-  background: ${props => props.$isDark ? 'rgba(255, 255, 255, 0.05)' : 'rgba(0, 0, 0, 0.03)'};
-  border: 1px solid ${props => props.$isDark ? 'rgba(255, 255, 255, 0.1)' : 'rgba(0, 0, 0, 0.08)'};
-  border-radius: 14px;
-  color: ${props => props.$isDark ? '#f5f5f7' : '#1d1d1f'};
-  transition: all 0.3s ease;
-  font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
-  box-sizing: border-box;
+  height: 44px;
+  padding: 0 ${p => (p.$padRight ? '44px' : 'var(--k-space-3)')} 0 var(--k-space-3);
+  border: 1px solid var(--k-line-strong);
+  border-radius: var(--k-radius);
+  background: var(--k-bg);
+  color: var(--k-text);
+  font-family: inherit;
+  font-size: var(--k-text-lg);
+  transition: border-color 0.15s var(--k-ease);
 
-  &:focus {
-    outline: none;
-    border-color: ${props => props.$isDark ? 'rgba(255,255,255,0.3)' : 'rgba(0,0,0,0.3)'};
-    background: ${props => props.$isDark ? 'rgba(255, 255, 255, 0.08)' : 'rgba(0, 0, 0, 0.05)'};
-  }
-
-  &::placeholder {
-    color: #86868b;
-  }
+  &:hover { border-color: var(--k-text-disabled); }
+  &:focus { outline: none; border-color: var(--k-accent); }
+  &:disabled { background: var(--k-bg-sub); color: var(--k-text-weak); }
+  &::placeholder { color: var(--k-text-disabled); }
 `;
 
-const ToggleButton = styled.button<{ $isDark: boolean }>`
+const Peek = styled.button`
   position: absolute;
-  right: 16px;
   top: 50%;
-  transform: translateY(-50%);
-  background: none;
-  border: none;
-  cursor: pointer;
-  padding: 4px;
-  display: flex;
+  right: 6px;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-  color: #86868b;
-  transition: color 0.2s ease;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: none;
+  border-radius: var(--k-radius);
+  background: none;
+  color: var(--k-text-weak);
+  transform: translateY(-50%);
+  cursor: pointer;
 
-  &:hover {
-    color: ${props => props.$isDark ? '#f5f5f7' : '#1d1d1f'};
-  }
+  &:hover { background: var(--k-bg-hover); color: var(--k-text); }
 
-  svg {
-    width: 18px;
-    height: 18px;
-  }
+  svg { width: 18px; height: 18px; }
 `;
 
-const SubmitButton = styled.button<{ $isDark: boolean }>`
-  width: 100%;
-  padding: 16px;
-  font-size: 16px;
-  font-weight: 600;
-  color: ${props => props.$isDark ? '#000' : '#fff'};
-  background: ${props => props.$isDark ? '#f5f5f7' : '#1d1d1f'};
+const Submit = styled.button`
+  height: 48px;
+  margin-top: var(--k-space-2);
   border: none;
-  border-radius: 100px;
+  border-radius: var(--k-radius);
+  background: var(--k-accent);
+  color: var(--k-on-accent);
+  font-family: inherit;
+  font-size: var(--k-text-lg);
+  font-weight: 600;
   cursor: pointer;
-  transition: all 0.25s ease;
-  font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
-  letter-spacing: -0.3px;
-  margin-top: 4px;
+  transition: background 0.15s var(--k-ease);
 
-  &:hover:not(:disabled) {
-    opacity: 0.85;
-    transform: scale(1.01);
-  }
-
-  &:active:not(:disabled) {
-    transform: scale(0.98);
-  }
-
+  &:hover:not(:disabled) { background: var(--k-accent-hover); }
+  &:active:not(:disabled) { transform: scale(0.98); }
   &:disabled {
-    opacity: 0.35;
+    background: var(--k-bg-hover);
+    color: var(--k-text-disabled);
     cursor: not-allowed;
   }
 `;
 
-const ErrorMessage = styled.div`
-  padding: 12px 16px;
-  background: rgba(255, 59, 48, 0.1);
-  border: 1px solid rgba(255, 59, 48, 0.3);
-  border-radius: 8px;
-  color: #ff3b30;
-  font-size: 14px;
-  text-align: center;
+const ErrorText = styled.p`
+  margin: 0;
+  font-size: var(--k-text-sm);
+  color: var(--k-danger);
 `;
 
 interface AdminLoginProps {
@@ -168,7 +129,6 @@ interface AdminLoginProps {
 }
 
 export default function AdminLogin({ onLogin }: AdminLoginProps) {
-  const { isDark } = useTheme();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
@@ -182,69 +142,62 @@ export default function AdminLogin({ onLogin }: AdminLoginProps) {
 
     try {
       const success = await onLogin(email, password);
-      if (!success) {
-        setError('이메일 또는 비밀번호가 올바르지 않습니다.');
-      }
+      if (!success) setError('이메일 또는 비밀번호가 맞지 않아요.');
     } catch {
-      setError('로그인 중 오류가 발생했습니다.');
+      setError('로그인하는 중에 문제가 생겼어요. 잠시 뒤 다시 해 주세요.');
     } finally {
       setLoading(false);
     }
   };
 
   return (
-    <LoginContainer $isDark={isDark}>
-      <LoginCard $isDark={isDark}>
-        <Title $isDark={isDark}>관리자 로그인</Title>
-        <Subtitle>포트폴리오 관리자 페이지에 로그인하세요</Subtitle>
+    <Page>
+      <Box>
+        <Title>관리자 로그인</Title>
+        <Sub>포트폴리오 내용을 고치려면 로그인하세요</Sub>
 
         <Form onSubmit={handleSubmit}>
-          <InputWrapper>
-            <InputIcon><Mail /></InputIcon>
+          <Field>
+            <span>이메일</span>
             <Input
               type="email"
-              placeholder="이메일을 입력하세요"
               value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              $isDark={isDark}
-              $hasLeftIcon
+              onChange={e => setEmail(e.target.value)}
               disabled={loading}
               autoComplete="email"
+              required
             />
-          </InputWrapper>
+          </Field>
 
-          <InputWrapper>
-            <InputIcon><Lock /></InputIcon>
-            <Input
-              type={showPassword ? 'text' : 'password'}
-              placeholder="비밀번호를 입력하세요"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              $isDark={isDark}
-              $hasLeftIcon
-              disabled={loading}
-              autoComplete="current-password"
-            />
-            <ToggleButton
-              type="button"
-              $isDark={isDark}
-              onClick={() => setShowPassword(!showPassword)}
-            >
-              {showPassword ? <EyeOff /> : <Eye />}
-            </ToggleButton>
-          </InputWrapper>
+          <Field>
+            <span>비밀번호</span>
+            <InputWrap>
+              <Input
+                type={showPassword ? 'text' : 'password'}
+                value={password}
+                onChange={e => setPassword(e.target.value)}
+                disabled={loading}
+                autoComplete="current-password"
+                required
+                $padRight
+              />
+              <Peek
+                type="button"
+                onClick={() => setShowPassword(!showPassword)}
+                aria-label={showPassword ? '비밀번호 숨기기' : '비밀번호 보기'}
+              >
+                {showPassword ? <EyeOff /> : <Eye />}
+              </Peek>
+            </InputWrap>
+          </Field>
 
-          {error && <ErrorMessage>{error}</ErrorMessage>}
+          {error && <ErrorText role="alert">{error}</ErrorText>}
 
-          <SubmitButton
-            type="submit"
-            $isDark={isDark}
-            disabled={loading || !email || !password}
-          >
-            {loading ? '로그인 중...' : '로그인'}
-          </SubmitButton>
+          <Submit type="submit" disabled={loading || !email || !password}>
+            {loading ? '로그인 중' : '로그인'}
+          </Submit>
         </Form>
-      </LoginCard>
-    </LoginContainer>
+      </Box>
+    </Page>
   );
 }

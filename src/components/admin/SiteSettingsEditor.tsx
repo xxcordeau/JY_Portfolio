@@ -4,7 +4,6 @@ import { useState, useEffect } from 'react';
 import styled from 'styled-components';
 import { Save, ChevronUp, ChevronDown, GripVertical } from 'lucide-react';
 import { supabase } from '../../lib/supabase';
-import { useTheme } from '../../contexts/ThemeContext';
 import type { DbSiteSetting } from '../../lib/types/database';
 import {
   PageHeader, PageTitle, PageSubtitle,
@@ -19,24 +18,24 @@ const SettingRow = styled.div`
   align-items: center;
   justify-content: space-between;
   padding: 12px 0;
-  border-bottom: 1px solid rgba(128,128,128,0.06);
+  border-bottom: 1px solid var(--k-line);
 
   &:last-child { border-bottom: none; }
 `;
 
-const NavRow = styled.div<{ $isDark: boolean }>`
+const NavRow = styled.div`
   display: flex;
   align-items: center;
   gap: 12px;
   padding: 10px 12px;
-  border: 1px solid ${p => p.$isDark ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.06)'};
-  border-radius: 10px;
+  border: 1px solid var(--k-line);
+  border-radius: var(--k-radius);
   margin-bottom: 6px;
-  background: ${p => p.$isDark ? 'rgba(255,255,255,0.02)' : '#fafafa'};
+  background: var(--k-bg-sub);
 `;
 
 const NavGrip = styled.div`
-  color: #86868b;
+  color: var(--k-text-weak);
   display: flex;
   align-items: center;
   svg { width: 16px; height: 16px; }
@@ -49,15 +48,15 @@ const SettingInfo = styled.div`
   flex: 1;
 `;
 
-const SettingName = styled.span<{ $isDark: boolean }>`
+const SettingName = styled.span`
   font-size: 14px;
   font-weight: 600;
-  color: ${p => p.$isDark ? '#f5f5f7' : '#1d1d1f'};
+  color: var(--k-text);
 `;
 
 const SettingDesc = styled.span`
   font-size: 12px;
-  color: #86868b;
+  color: var(--k-text-weak);
 `;
 
 const OrderBtns = styled.div`
@@ -66,23 +65,23 @@ const OrderBtns = styled.div`
   gap: 2px;
 `;
 
-const OrderBtn = styled.button<{ $isDark: boolean }>`
+const OrderBtn = styled.button`
   display: flex;
   align-items: center;
   justify-content: center;
   width: 26px;
   height: 20px;
-  border: 1px solid ${p => p.$isDark ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.1)'};
+  border: 1px solid var(--k-line-strong);
   border-radius: 4px;
   background: transparent;
-  color: ${p => p.$isDark ? 'rgba(255,255,255,0.5)' : 'rgba(0,0,0,0.4)'};
+  color: var(--k-text-weak);
   cursor: pointer;
   transition: all 0.15s;
 
   &:hover {
-    background: ${p => p.$isDark ? 'rgba(255,255,255,0.05)' : 'rgba(0,0,0,0.04)'};
-    color: #0c8ce9;
-    border-color: #0c8ce9;
+    background: var(--k-bg-sub);
+    color: var(--k-text);
+    border-color: var(--k-accent);
   }
 
   &:disabled {
@@ -118,7 +117,6 @@ const CONTACT_SETTINGS = [
 ];
 
 export default function SiteSettingsEditor() {
-  const { isDark } = useTheme();
   const [settings, setSettings] = useState<Record<string, string>>({});
   const [navOrder, setNavOrder] = useState<string[]>(DEFAULT_NAV_ORDER);
   const [loading, setLoading] = useState(true);
@@ -194,14 +192,14 @@ export default function SiteSettingsEditor() {
   };
 
   if (loading) {
-    return <EmptyState $isDark={isDark}>불러오는 중...</EmptyState>;
+    return <EmptyState>불러오는 중...</EmptyState>;
   }
 
   return (
     <>
       <PageHeader>
         <div>
-          <PageTitle $isDark={isDark}>사이트 설정</PageTitle>
+          <PageTitle>사이트 설정</PageTitle>
           <PageSubtitle>네비게이션 메뉴와 연락처 정보를 관리합니다</PageSubtitle>
         </div>
         <PrimaryButton onClick={handleSave} disabled={saving}>
@@ -209,25 +207,25 @@ export default function SiteSettingsEditor() {
         </PrimaryButton>
       </PageHeader>
 
-      <Card $isDark={isDark}>
-        <FormSection $isDark={isDark}>
-          <SectionTitle $isDark={isDark}>네비게이션 메뉴 (순서 + 표시)</SectionTitle>
+      <Card>
+        <FormSection>
+          <SectionTitle>네비게이션 메뉴 (순서 + 표시)</SectionTitle>
           {navOrder.map((key, i) => {
             const nav = ALL_NAV_ITEMS.find(n => n.key === key);
             if (!nav) return null;
             return (
-              <NavRow key={nav.key} $isDark={isDark}>
+              <NavRow key={nav.key}>
                 <NavGrip><GripVertical /></NavGrip>
                 <OrderBtns>
-                  <OrderBtn $isDark={isDark} disabled={i === 0} onClick={() => moveNav(i, -1)}>
+                  <OrderBtn disabled={i === 0} onClick={() => moveNav(i, -1)}>
                     <ChevronUp />
                   </OrderBtn>
-                  <OrderBtn $isDark={isDark} disabled={i === navOrder.length - 1} onClick={() => moveNav(i, 1)}>
+                  <OrderBtn disabled={i === navOrder.length - 1} onClick={() => moveNav(i, 1)}>
                     <ChevronDown />
                   </OrderBtn>
                 </OrderBtns>
                 <SettingInfo>
-                  <SettingName $isDark={isDark}>{nav.label}</SettingName>
+                  <SettingName>{nav.label}</SettingName>
                   <SettingDesc>{nav.desc}</SettingDesc>
                 </SettingInfo>
                 <ToggleWrapper onClick={() => toggleNav(nav.key)}>
@@ -238,11 +236,11 @@ export default function SiteSettingsEditor() {
           })}
         </FormSection>
 
-        <FormSection $isDark={isDark}>
-          <SectionTitle $isDark={isDark}>Open to Work</SectionTitle>
+        <FormSection>
+          <SectionTitle>Open to Work</SectionTitle>
           <SettingRow>
             <SettingInfo>
-              <SettingName $isDark={isDark}>구직 중 표시</SettingName>
+              <SettingName>구직 중 표시</SettingName>
               <SettingDesc>포트폴리오에 "Open to Work" 뱃지 표시</SettingDesc>
             </SettingInfo>
             <ToggleWrapper onClick={() => toggleNav('open_to_work')}>
@@ -251,12 +249,12 @@ export default function SiteSettingsEditor() {
           </SettingRow>
         </FormSection>
 
-        <FormSection $isDark={isDark}>
-          <SectionTitle $isDark={isDark}>연락처 정보</SectionTitle>
+        <FormSection>
+          <SectionTitle>연락처 정보</SectionTitle>
           {CONTACT_SETTINGS.map(item => (
             <FormGroup key={item.key}>
-              <FormLabel $isDark={isDark}>{item.label}</FormLabel>
-              <FormInput $isDark={isDark}
+              <FormLabel>{item.label}</FormLabel>
+              <FormInput
                 value={settings[item.key] ?? ''}
                 onChange={e => setVal(item.key, e.target.value)}
               />

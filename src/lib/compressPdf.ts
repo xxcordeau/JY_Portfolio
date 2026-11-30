@@ -1,10 +1,19 @@
-import * as pdfjsLib from 'pdfjs-dist';
-import { jsPDF } from 'jspdf';
+import type { jsPDF } from 'jspdf';
 
-// pdfjs worker — public/ 에 복사된 파일을 절대 경로로 참조.
-// (Vite의 new URL(..., import.meta.url) 패턴은 Next 정적 빌드에서 동작하지 않음.
-//  worker 파일은 postinstall/prebuild 스크립트가 node_modules에서 public/으로 복사한다.)
-pdfjsLib.GlobalWorkerOptions.workerSrc = '/pdf.worker.min.mjs';
+// pdf.js와 jsPDF는 압축 버튼을 눌렀을 때만 불러온다.
+// 파일 맨 위에서 불러오면 PT 자료 관리 화면을 여는 순간 pdf.js가 평가되면서
+// 개발 서버에서 "Object.defineProperty called on non-object"로 화면 전체가 멈춘다.
+// worker 파일은 postinstall/prebuild 스크립트가 node_modules에서 public/으로 복사한다.
+let pdfjsPromise: Promise<typeof import('pdfjs-dist')> | null = null;
+const loadPdfjs = () => {
+  if (!pdfjsPromise) {
+    pdfjsPromise = import('pdfjs-dist').then(m => {
+      m.GlobalWorkerOptions.workerSrc = '/pdf.worker.min.mjs';
+      return m;
+    });
+  }
+  return pdfjsPromise;
+};
 
 /**
  * PDF 파일을 각 페이지를 JPEG로 변환해 용량을 줄인 새 PDF로 반환
@@ -17,6 +26,7 @@ export async function compressPdf(
   scale = 1.5,
   quality = 0.85
 ): Promise<File> {
+  const [pdfjsLib, { jsPDF }] = await Promise.all([loadPdfjs(), import('jspdf')]);
   const arrayBuffer = await file.arrayBuffer();
   const loadingTask = pdfjsLib.getDocument({ data: arrayBuffer });
   const pdf = await loadingTask.promise;

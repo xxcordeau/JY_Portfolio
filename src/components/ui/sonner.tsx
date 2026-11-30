@@ -1,20 +1,23 @@
 "use client";
 
-import { useTheme } from "next-themes";
 import { Toaster as Sonner, ToasterProps } from "sonner";
+import { useTheme } from "../../contexts/ThemeContext";
 
+/* PUUS 토스트처럼 진한 회색 바탕에 흰 글자 한 줄. 종류는 아이콘으로만 구분한다 */
 const Toaster = ({ ...props }: ToasterProps) => {
-  const { theme = "system" } = useTheme();
+  const { isDark } = useTheme();
 
   return (
     <Sonner
-      theme={theme as ToasterProps["theme"]}
+      theme={isDark ? "dark" : "light"}
       className="toaster group"
       style={
         {
-          "--normal-bg": "var(--popover)",
-          "--normal-text": "var(--popover-foreground)",
-          "--normal-border": "var(--border)",
+          "--normal-bg": isDark ? "#2a2a2a" : "var(--k-gray-900)",
+          "--normal-text": "#ffffff",
+          "--normal-border": "transparent",
+          "--border-radius": "var(--k-radius)",
+          fontFamily: "var(--k-font)",
         } as React.CSSProperties
       }
       {...props}
