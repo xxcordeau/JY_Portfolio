@@ -20,6 +20,6 @@ export const dynamicStaticImport: BlogPost = {
     en: '6 min'
   },
   tags: ['React', 'Vite', 'Code Splitting', 'Bundling'],
-  thumbnail: '/blog-thumbs/dynamic-static-import.png',
+  thumbnail: 'https://images.unsplash.com/photo-1551033406-611cf9a28f67?w=800&q=80',
   component: 'DynamicStaticImportPost'
 };

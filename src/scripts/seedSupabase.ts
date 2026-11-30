@@ -269,7 +269,7 @@ const blogPosts = [
     read_time_ko: '6분',
     read_time_en: '6 min',
     tags: ['React', 'Vite', 'Code Splitting', 'Bundling'],
-    thumbnail_url: '/blog-thumbs/dynamic-static-import.png',
+    thumbnail_url: 'https://images.unsplash.com/photo-1551033406-611cf9a28f67?w=800&q=80',
     status: 'published',
     date: '2026-04-07',
     content_ko: '',

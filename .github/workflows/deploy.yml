@@ -17,7 +17,7 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: github-pages
-      url: ${{ steps.ghpages.outputs.page_url }}
+      url: ${{ steps.ghpages_retry.outputs.page_url || steps.ghpages.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
 
@@ -31,6 +31,7 @@ jobs:
       # Next.js 정적 빌드 (SSG) + portfolio.txt / sitemap.xml / robots.txt 생성
       # 타입 검사가 Node 기본 힙(약 2GB)을 넘겨 죽는 일이 있어 한도를 4GB로 올린다.
       - name: Build
+        id: build
         run: npm run build
         env:
           NODE_OPTIONS: --max-old-space-size=4096
@@ -48,12 +49,26 @@ jobs:
       - name: Wait for Pages artifact
         run: sleep 30
 
+      # 그래도 GitHub 쪽에서 결과물을 늦게 보여 주면 첫 시도가 실패한다. 실패하면 30초 뒤 한 번 더 시도한다.
+      # (실행 전체를 Re-run 하면 결과물이 여러 개 쌓여 다른 오류가 나므로, 같은 실행 안에서 다시 시도한다)
       - name: Deploy to GitHub Pages
         id: ghpages
+        continue-on-error: true
+        uses: actions/deploy-pages@v4
+
+      - name: Wait before retrying Pages deploy
+        if: steps.ghpages.outcome == 'failure'
+        run: sleep 30
+
+      - name: Deploy to GitHub Pages (retry)
+        id: ghpages_retry
+        if: steps.ghpages.outcome == 'failure'
         uses: actions/deploy-pages@v4
 
       # ── Vercel 배포 ──
+      # GitHub Pages가 실패해도 빌드만 됐으면 Vercel에는 올린다
       - name: Prepare Vercel output
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
         run: |
           mkdir -p .vercel/output/static
           cp -r out/* .vercel/output/static/
@@ -68,6 +83,7 @@ jobs:
           EOF
 
       - name: Deploy to Vercel
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
         run: npx vercel deploy --prebuilt --prod --yes --token ${{ secrets.VERCEL_TOKEN }}
         env:
           VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
