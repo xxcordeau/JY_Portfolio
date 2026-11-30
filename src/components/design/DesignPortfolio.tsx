@@ -79,8 +79,8 @@ const CAREERS: Career[] = [
   },
   {
     company: 'SnapClub',
-    period: '2026.04 – 진행 중',
-    months: '7개월',
+    period: '2026.04 – 2026.06',
+    months: '3개월',
     type: '프리랜서 (본업 병행)',
     position: '키오스크 UI 설계 및 제작',
     about: '호주 멜버른 셀프 포토부스 브랜드.',
@@ -88,7 +88,7 @@ const CAREERS: Career[] = [
     projects: [
       {
         name: '셀프 포토부스 키오스크 리뉴얼',
-        period: '2026.04 – 현재',
+        period: '2026.04 – 2026.06',
         role: 'UI/UX 디자인 및 구현, 운영',
         background: '손님이 직원 도움 없이 결제부터 촬영, 꾸미기, 저장까지 혼자 진행해야 했습니다.',
         tasks: [
@@ -131,7 +131,7 @@ const CAREERS: Career[] = [
   },
   {
     company: '통인익스프레스',
-    period: '2025.03 – 2025.08',
+    period: '2024.03 – 2024.08',
     months: '6개월',
     type: '프리랜서',
     position: 'UI/UX 디자인 및 구현',
@@ -140,7 +140,7 @@ const CAREERS: Career[] = [
     projects: [
       {
         name: '태블릿 전자계약 웹앱',
-        period: '2025.03 – 2025.08',
+        period: '2024.03 – 2024.08',
         role: 'UI/UX 디자인 및 구현 (1인 담당)',
         team: '백엔드 1, 디자인 · 프론트엔드 1 (본인), 기획 1',
         background: '종이 계약서 한 건 처리에 25분이 걸렸고, 서명까지 완료하는 고객이 절반 정도였습니다.',
@@ -159,7 +159,7 @@ const CAREERS: Career[] = [
   {
     company: '통인익스프레스',
     period: '2022.05 – 2022.11',
-    months: '7개월',
+    months: '3개월',
     type: '정규직',
     position: '디자인팀 / 웹 퍼블리셔',
     about: '이사 전문 브랜드.',

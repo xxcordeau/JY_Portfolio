@@ -119,7 +119,8 @@ export default function AppShell({ children }: { children: ReactNode }) {
 
   const isAdminPage = pathname.startsWith('/admin');
   // 직무별 단독 페이지 — 공통 헤더·챗봇·복사 방지 없이 children만 렌더
-  const isStandalonePage = pathname.startsWith('/infra') || pathname.startsWith('/design');
+  // 이력서도 여기에 둔다. 공통 헤더 없이 인쇄해야 하고, 복사 방지가 Ctrl+P를 막으면 안 된다
+  const isStandalonePage = pathname.startsWith('/infra') || pathname.startsWith('/design') || pathname.startsWith('/resume');
 
   // body 클래스로 CSS 보호 토글
   useEffect(() => {

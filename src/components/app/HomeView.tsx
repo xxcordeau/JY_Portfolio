@@ -311,6 +311,7 @@ const T = {
       </>
     ),
     contact: '연락하기',
+    resume: '이력서',
     can: '할 수 있는 일',
     abilities: [
       {
@@ -348,6 +349,7 @@ const T = {
       </>
     ),
     contact: 'Contact',
+    resume: 'Resume',
     can: 'What I can do',
     abilities: [
       {
@@ -435,6 +437,7 @@ export default function HomeView() {
         <p>{t.p2}</p>
         <IntroLinks>
           <button onClick={openContact}>{t.contact}</button>
+          <Link href="/resume">{t.resume}</Link>
           <a href={GITHUB_URL} target="_blank" rel="noopener noreferrer">
             GitHub <ArrowUpRight />
           </a>
