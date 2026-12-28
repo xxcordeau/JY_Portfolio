@@ -1,6 +1,6 @@
 'use client';
 
-import styled from 'styled-components';
+import styled, { css } from 'styled-components';
 import Link from 'next/link';
 import { useState, useEffect, type MouseEvent } from 'react';
 import { usePathname } from 'next/navigation';
@@ -26,13 +26,9 @@ const Inner = styled.div`
   padding: 0 var(--k-space-6);
   display: flex;
   align-items: center;
-  gap: var(--k-space-12);
+  gap: var(--k-space-8);
 
-  @media (max-width: 1040px) {
-    gap: var(--k-space-8);
-  }
-
-  @media (max-width: 768px) {
+  @media (max-width: 900px) {
     height: 56px;
     padding: 0 var(--k-space-4);
     gap: var(--k-space-3);
@@ -54,6 +50,11 @@ const Brand = styled(Link)`
     font-weight: 500;
     color: var(--k-text-weak);
   }
+
+  /* 메뉴가 다 보이는 좁은 화면에서는 이름만 */
+  @media (min-width: 901px) and (max-width: 1040px) {
+    span { display: none; }
+  }
 `;
 
 const Nav = styled.nav`
@@ -62,7 +63,9 @@ const Nav = styled.nav`
   height: 100%;
   gap: var(--k-space-6);
 
-  @media (max-width: 768px) {
+  @media (max-width: 1040px) { gap: var(--k-space-4); }
+
+  @media (max-width: 900px) {
     display: none;
   }
 `;
@@ -105,8 +108,16 @@ const Right = styled.div`
   }
 `;
 
-/* PUUS .search-btn: 테두리 없는 회색 칸 + 단축키 표시, 좁아지면 아이콘만 */
-const SearchButton = styled.button`
+const searchIconOnly = css`
+  width: 34px;
+  padding: 0;
+  justify-content: center;
+  background: none;
+  .text, kbd { display: none; }
+`;
+
+/* PUUS .search-btn: 테두리 없는 회색 칸 + 단축키 표시, 좁거나 메뉴 글자가 긴 영어에서는 아이콘만 */
+const SearchButton = styled.button<{ $iconOnly: boolean }>`
   display: inline-flex;
   align-items: center;
   gap: var(--k-space-2);
@@ -136,13 +147,8 @@ const SearchButton = styled.button`
 
   &:hover { background: var(--k-bg-hover); }
 
-  @media (max-width: 1040px) {
-    width: 34px;
-    padding: 0;
-    justify-content: center;
-    background: none;
-    .text, kbd { display: none; }
-  }
+  ${p => p.$iconOnly && searchIconOnly}
+  @media (max-width: 1040px) { ${searchIconOnly} }
 `;
 
 /* PUUS .lang-btn */
@@ -162,7 +168,7 @@ const LangButton = styled.button`
   svg { width: 15px; height: 15px; }
   &:hover { background: var(--k-bg-hover); color: var(--k-text); }
 
-  @media (max-width: 768px) {
+  @media (max-width: 900px) {
     .text { display: none; }
     padding: 6px;
   }
@@ -209,7 +215,7 @@ const ContactButton = styled.button`
 
   &:hover { background: var(--k-accent-hover); }
 
-  @media (max-width: 768px) {
+  @media (max-width: 900px) {
     display: none;
   }
 `;
@@ -217,7 +223,7 @@ const ContactButton = styled.button`
 const MenuButton = styled(IconButton)`
   display: none;
 
-  @media (max-width: 768px) {
+  @media (max-width: 900px) {
     display: flex;
   }
 `;
@@ -226,7 +232,7 @@ const MenuButton = styled(IconButton)`
 const MobilePanel = styled.div<{ $open: boolean }>`
   display: none;
 
-  @media (max-width: 768px) {
+  @media (max-width: 900px) {
     display: ${p => (p.$open ? 'block' : 'none')};
     position: absolute;
     top: 100%;
@@ -250,7 +256,7 @@ const MobileItem = styled(Link)<{ $active: boolean }>`
 `;
 
 const MobileContact = styled(ContactButton)`
-  @media (max-width: 768px) {
+  @media (max-width: 900px) {
     display: block;
     width: 100%;
     height: var(--k-control-md);
@@ -265,12 +271,12 @@ interface HeaderProps {
 
 const LABELS = {
   ko: {
-    home: '요약', nav_projects: '프로젝트', nav_opensource: '오픈소스',
+    home: '요약', career: '기술경력', nav_projects: '프로젝트', nav_opensource: '오픈소스',
     nav_blog: '블로그', nav_presentations: 'PT 자료',
     contact: '연락하기', search: '검색', sub: '프론트엔드',
   },
   en: {
-    home: 'Overview', nav_projects: 'Projects', nav_opensource: 'Open source',
+    home: 'Overview', career: 'Career', nav_projects: 'Projects', nav_opensource: 'Open source',
     nav_blog: 'Blog', nav_presentations: 'Talks',
     contact: 'Contact', search: 'Search', sub: 'Frontend',
   },
@@ -302,6 +308,7 @@ export default function Header({ onContactClick, onSearchClick }: HeaderProps) {
   // 관리자에서 끈 메뉴는 숨기고, 순서도 관리자 설정을 따른다
   const items = [
     { key: 'home', href: '/', label: t.home },
+    { key: 'career', href: '/career', label: t.career },
     ...navOrder
       .filter(key => ROUTES[key] && isNavVisible(key))
       .map(key => ({ key, href: ROUTES[key], label: t[key as keyof typeof t] })),
@@ -311,7 +318,7 @@ export default function Header({ onContactClick, onSearchClick }: HeaderProps) {
     href === '/' ? pathname === '/' : pathname.startsWith(href);
 
   return (
-    <Bar>
+    <Bar className="no-print">
       <Inner>
         <Brand href="/" aria-label="허정연 포트폴리오 홈">
           {language === 'ko' ? '허정연' : 'Heo JeongYeon'}
@@ -327,7 +334,7 @@ export default function Header({ onContactClick, onSearchClick }: HeaderProps) {
         </Nav>
 
         <Right>
-          <SearchButton onClick={onSearchClick} aria-label={t.search}>
+          <SearchButton $iconOnly={language === 'en'} onClick={onSearchClick} aria-label={t.search}>
             <Search />
             <span className="text">{t.search}</span>
             <kbd>Ctrl K</kbd>

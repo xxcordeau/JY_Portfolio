@@ -244,6 +244,21 @@ const Card = styled.li`
     display: block;
   }
 
+  .shot .blank {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    padding: var(--k-space-4);
+    font-size: var(--k-text-xl);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--k-text-weak);
+    text-align: center;
+    word-break: keep-all;
+  }
+
   .title {
     margin-top: var(--k-space-3);
     font-size: var(--k-text-lg);
@@ -311,6 +326,7 @@ const T = {
       </>
     ),
     contact: '연락하기',
+    career: '기술경력',
     resume: '이력서',
     can: '할 수 있는 일',
     abilities: [
@@ -349,6 +365,7 @@ const T = {
       </>
     ),
     contact: 'Contact',
+    career: 'Technical experience',
     resume: 'Resume',
     can: 'What I can do',
     abilities: [
@@ -380,20 +397,36 @@ const WORK: Record<string, { ko: { role: string; did: string }; en: { role: stri
     ko: { role: '프론트엔드 · 5인 팀', did: '보안 자산관리 플랫폼의 화면 설계와 개발을 맡고 있어요. 공통 컴포넌트 62종을 만들었고, 현대모비스, 현대오토에버, 현대케피코에서 운영 중이에요.' },
     en: { role: 'Frontend · team of 5', did: 'I design and build the screens of this security asset management platform. I built 62 shared components, and it runs in production at Hyundai Mobis, Hyundai AutoEver and Hyundai Kefico.' },
   },
+  puus: {
+    ko: { role: '프론트엔드 단독 · 진행 중', did: '통신사 보안팀이 쓰는 URL 차단 목록 관리 시스템이에요. 서버가 나오기 전에 가짜 서버로 화면을 먼저 만들고, 준비되는 대로 실제 서버에 연결하고 있어요.' },
+    en: { role: 'Sole frontend · in progress', did: 'A URL block list manager for a telecom security team. I built the screens against a mock API before the server existed and connect them to the real server as it lands.' },
+  },
+  hillmaru: {
+    ko: { role: '요구사항, 디자인, 프론트엔드 · 진행 중', did: '골프장 본사와 지점이 운영 제안과 매출을 함께 보는 시스템이에요. 현장에서 요구사항을 듣고 디자인, 개발, 시연까지 맡았고 실제 운영에 채택됐어요.' },
+    en: { role: 'Requirements, design, frontend · in progress', did: 'A system where golf course headquarters and branches review proposals and sales together. I gathered requirements on site, designed, built and demoed it, and it was adopted for real operations.' },
+  },
+  'auth-console': {
+    ko: { role: '프론트엔드 단독 · 진행 중', did: '보험사에서 쓰는 인증 서버의 관리자 콘솔을 Next.js로 다시 만들고 있어요. 버튼, 표, 폼 같은 공용 컴포넌트도 직접 만들었어요.' },
+    en: { role: 'Sole frontend · in progress', did: 'I am rebuilding the admin console of an authentication server used by an insurance company with Next.js, including my own shared buttons, tables and forms.' },
+  },
+  'dh-homepage': {
+    ko: { role: '기획안, 디자인, 프론트엔드 · 진행 중', did: '회사 홈페이지를 새로 만들고 있어요. 시안 다섯 개를 만들어 비교했고, 개발자가 아니어도 내용을 고칠 수 있게 관리자 화면도 만들었어요.' },
+    en: { role: 'Proposal, design, frontend · in progress', did: 'I am rebuilding the company website. I made five drafts to compare and built an admin so non-developers can edit the content.' },
+  },
   snapclub: {
     ko: { role: '풀스택 · 2인 팀', did: '실행 파일과 로그만 남은 WPF 키오스크를 분석해 Electron과 NestJS로 다시 만들었어요. 부스 앱, 관리자 화면, 서버를 맡았어요.' },
     en: { role: 'Fullstack · team of 2', did: 'I reverse engineered a legacy WPF kiosk from its binaries and logs, then rebuilt it with Electron and NestJS. I owned the booth app, the admin screens and the server.' },
   },
   winnticket: {
-    ko: { role: '풀스택 · 3인 팀', did: '쇼핑몰, 관리자, 현장관리자 세 시스템을 React 앱 하나로 만들고 Spring Boot API까지 짰어요. 코드 스플리팅으로 초기 번들을 580KB에서 336KB로 줄였어요.' },
-    en: { role: 'Fullstack · team of 3', did: 'I built the shop, admin and on-site manager systems as one React app, plus the Spring Boot API. Code splitting cut the initial bundle from 580KB to 336KB.' },
+    ko: { role: '풀스택 · 3인 팀', did: '쇼핑몰, 관리자, 현장관리자 세 시스템을 React 앱 하나로 만들고 Spring Boot 서버 일부도 맡았어요. 코드를 나눠 첫 로딩 파일을 2,648KB에서 562KB로 줄였어요.' },
+    en: { role: 'Fullstack · team of 3', did: 'I built the shop, admin and on-site manager systems as one React app, plus part of the Spring Boot server. Code splitting cut the initial bundle from 2,648KB to 562KB.' },
   },
   'tongin-express': {
     ko: { role: '프론트엔드 단독 · 3인 팀', did: '종이 계약서를 태블릿 웹앱으로 바꿨어요. 고객이 문자로 받은 링크에서 서명하면 영업사원 화면에 바로 반영되게 만들었어요.' },
     en: { role: 'Sole frontend · team of 3', did: 'I moved paper contracts to a tablet web app. When a customer signs from the SMS link, the sales rep sees it on screen right away.' },
   },
 };
-const WORK_ORDER = ['keyrke', 'snapclub', 'winnticket', 'tongin-express'];
+const WORK_ORDER = ['keyrke', 'puus', 'hillmaru', 'snapclub', 'winnticket', 'auth-console', 'dh-homepage', 'tongin-express'];
 
 // 홈에는 개발 글 중 문제를 풀어 간 글을 먼저 보여 준다
 const FEATURED_POSTS = ['api-mismatch-usememo-crash', 'css-print-layer-conflict', 'react-page-refactoring'];
@@ -437,6 +470,7 @@ export default function HomeView() {
         <p>{t.p2}</p>
         <IntroLinks>
           <button onClick={openContact}>{t.contact}</button>
+          <Link href="/career">{t.career}</Link>
           <Link href="/resume">{t.resume}</Link>
           <a href={GITHUB_URL} target="_blank" rel="noopener noreferrer">
             GitHub <ArrowUpRight />
@@ -475,7 +509,9 @@ export default function HomeView() {
               <Card key={p.id} style={{ animationDelay: `${i * 40}ms` }}>
                 <Link href={`/projects/${p.id}`}>
                   <div className="shot">
-                    {p.image && <img src={p.image} alt="" loading="lazy" />}
+                    {p.image
+                      ? <img src={p.image} alt="" loading="lazy" />
+                      : <span className="blank" aria-hidden="true">{shortName(p.title[language])}</span>}
                   </div>
                   <div className="title">{shortName(p.title[language])}</div>
                   <div className="meta">

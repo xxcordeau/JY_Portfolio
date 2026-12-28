@@ -155,7 +155,7 @@ const T = {
     pages: '페이지', actions: '바로 하기', projects: '프로젝트', posts: '블로그', libs: '오픈소스',
     empty: '맞는 결과가 없어요',
     move: '이동', open: '열기', close: '닫기',
-    home: '요약', projectsPage: '프로젝트', opensource: '오픈소스', blog: '블로그', talks: 'PT 자료',
+    home: '요약', career: '기술경력', resume: '이력서', projectsPage: '프로젝트', opensource: '오픈소스', blog: '블로그', talks: 'PT 자료',
     contact: '연락하기', theme: '테마 바꾸기', lang: 'English로 보기', github: 'GitHub 열기',
     work: '실무', personal: '개인',
   },
@@ -164,7 +164,7 @@ const T = {
     pages: 'Pages', actions: 'Actions', projects: 'Projects', posts: 'Blog', libs: 'Open source',
     empty: 'No results',
     move: 'Move', open: 'Open', close: 'Close',
-    home: 'Overview', projectsPage: 'Projects', opensource: 'Open source', blog: 'Blog', talks: 'Talks',
+    home: 'Overview', career: 'Technical experience', resume: 'Resume', projectsPage: 'Projects', opensource: 'Open source', blog: 'Blog', talks: 'Talks',
     contact: 'Contact', theme: 'Toggle theme', lang: '한국어로 보기', github: 'Open GitHub',
     work: 'Work', personal: 'Personal',
   },
@@ -186,6 +186,8 @@ function PaletteBody({ onClose, onContact }: { onClose: () => void; onContact: (
 
   const entries = useMemo<Entry[]>(() => [
     { id: 'p-home', group: t.pages, title: t.home, keywords: 'home summary 요약 홈', run: go('/') },
+    { id: 'p-career', group: t.pages, title: t.career, keywords: 'career experience 기술경력 경력기술서 문제 해결', run: go('/career') },
+    { id: 'p-resume', group: t.pages, title: t.resume, keywords: 'resume cv 이력서', run: go('/resume') },
     { id: 'p-projects', group: t.pages, title: t.projectsPage, keywords: 'projects 프로젝트', run: go('/projects') },
     { id: 'p-os', group: t.pages, title: t.opensource, keywords: 'open source library 오픈소스 라이브러리', run: go('/opensource') },
     { id: 'p-blog', group: t.pages, title: t.blog, keywords: 'blog posts 블로그 글', run: go('/blog') },

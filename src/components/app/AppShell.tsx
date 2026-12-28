@@ -113,7 +113,11 @@ export default function AppShell({ children }: { children: ReactNode }) {
       return () => { clearTimeout(t1); clearTimeout(t2); clearTimeout(t3); clearTimeout(t4); };
     } else {
       setPopNav(false);
-      window.scrollTo(0, 0);
+      // 주소에 #자리가 있으면 맨 위 대신 그 자리로 간다 (예: 글에서 "← 기술경력"으로 돌아올 때)
+      const hash = decodeURIComponent(window.location.hash.slice(1));
+      const el = hash ? document.getElementById(hash) : null;
+      if (el) el.scrollIntoView({ behavior: 'instant' as ScrollBehavior, block: 'start' });
+      else window.scrollTo(0, 0);
     }
   }, [pathname]);
 
@@ -190,7 +194,7 @@ export default function AppShell({ children }: { children: ReactNode }) {
             isOpen={contactModalOpen}
             onOpenChange={setContactModalOpen}
           />
-          <Chatbot onContactClick={() => setContactModalOpen(true)} />
+          <div className="no-print"><Chatbot onContactClick={() => setContactModalOpen(true)} /></div>
         </>
       )}
     </ContactModalContext.Provider>

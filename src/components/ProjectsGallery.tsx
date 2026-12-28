@@ -122,6 +122,21 @@ const Card = styled.li`
     display: block;
   }
 
+  .shot .blank {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    padding: var(--k-space-4);
+    font-size: var(--k-text-xl);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--k-text-weak);
+    text-align: center;
+    word-break: keep-all;
+  }
+
   .title {
     margin-top: var(--k-space-3);
     font-size: var(--k-text-lg);
@@ -285,7 +300,9 @@ export default function ProjectsGallery({ onProjectClick }: ProjectsGalleryProps
               <Card key={p.id} style={{ animationDelay: `${Math.min(i, 8) * 40}ms` }}>
                 <a href={`/projects/${p.id}`} onClick={handleClick(p.id)} title={clean(title)}>
                   <div className="shot">
-                    {p.image && <ImageWithFallback src={p.image} alt="" loading="lazy" />}
+                    {p.image
+                      ? <ImageWithFallback src={p.image} alt="" loading="lazy" />
+                      : <span className="blank" aria-hidden="true">{shortName(title)}</span>}
                   </div>
                   <div className="title">{shortName(title)}</div>
                   {meta && <div className="meta">{meta}</div>}

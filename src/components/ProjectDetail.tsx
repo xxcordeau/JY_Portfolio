@@ -7,6 +7,7 @@ import { useTheme } from '../contexts/ThemeContext';
 import { useLanguage } from '../contexts/LanguageContext';
 import { useProjects } from '../hooks/useProjects';
 import { useDocumentMeta } from '../hooks/useDocumentMeta';
+import { useCareerOrigin } from '../hooks/useCareerOrigin';
 import { supabase } from '../lib/supabase';
 import type { DbProjectImage } from '../lib/types/database';
 import { ExternalLink, Github } from 'lucide-react';
@@ -238,6 +239,7 @@ interface ProjectDetailProps {
 const translations = {
   ko: {
     back: '← 프로젝트',
+    backCareer: '← 기술경력',
     role: '역할',
     period: '기간',
     overview: '개요',
@@ -256,6 +258,7 @@ const translations = {
   },
   en: {
     back: '← Projects',
+    backCareer: '← Career',
     role: 'Role',
     period: 'Period',
     overview: 'Overview',
@@ -294,6 +297,7 @@ export default function ProjectDetail({ projectId }: ProjectDetailProps) {
   const project = projects.find(p => p.id === projectId);
   const t = translations[language];
   const ct = categoryTranslations[language];
+  const careerHref = useCareerOrigin();
 
   const [projectImages, setProjectImages] = useState<DbProjectImage[]>([]);
 
@@ -313,8 +317,8 @@ export default function ProjectDetail({ projectId }: ProjectDetailProps) {
       });
   }, [projectId]);
 
-  // 뒤로가기는 직접 들어온 경우에도 목록으로 가도록 경로 링크로 둔다
-  const back = <BackLink href="/projects">{t.back}</BackLink>;
+  // 뒤로가기는 직접 들어온 경우에도 목록으로 가도록 경로 링크로 둔다. 기술경력에서 왔으면 그 자리로 돌아간다
+  const back = <BackLink href={careerHref ?? '/projects'}>{careerHref ? t.backCareer : t.back}</BackLink>;
 
   if (projectsLoading) {
     return (

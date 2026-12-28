@@ -6,6 +6,7 @@ import { useTheme } from '../contexts/ThemeContext';
 import { useLanguage } from '../contexts/LanguageContext';
 import { useBlogPosts, useBlogPost, type BlogPost } from '../hooks/useBlogPosts';
 import { useDocumentMeta } from '../hooks/useDocumentMeta';
+import { useCareerOrigin } from '../hooks/useCareerOrigin';
 import Footer from './Footer';
 import { useState } from 'react';
 
@@ -314,6 +315,7 @@ interface BlogDetailProps {
 const translations = {
   ko: {
     back: '← 블로그',
+    backCareer: '← 기술경력',
     copy: '복사',
     copied: '복사했어요',
     notFound: '글을 찾을 수 없어요.',
@@ -321,6 +323,7 @@ const translations = {
   },
   en: {
     back: '← Blog',
+    backCareer: '← Career',
     copy: 'Copy',
     copied: 'Copied',
     notFound: 'Post not found.',
@@ -409,6 +412,7 @@ export default function BlogDetail({ blogId }: BlogDetailProps) {
   const { posts: blogPosts, loading: listLoading } = useBlogPosts();
   const { post: dbPost, loading: postLoading } = useBlogPost(blogId); // DB에서 full content 가져오기
   const t = translations[language];
+  const careerHref = useCareerOrigin();
   const [copiedIndex, setCopiedIndex] = useState<number | null>(null);
   const [failedCover, setFailedCover] = useState<string | null>(null);
 
@@ -431,7 +435,7 @@ export default function BlogDetail({ blogId }: BlogDetailProps) {
       <>
         <Page>
           <Column>
-            <BackLink href="/blog">{t.back}</BackLink>
+            <BackLink href={careerHref ?? '/blog'}>{careerHref ? t.backCareer : t.back}</BackLink>
             {stillLoading ? (
               <div aria-busy="true">
                 <SkeletonLine $w="30%" $h={13} />
@@ -522,7 +526,7 @@ export default function BlogDetail({ blogId }: BlogDetailProps) {
     <>
       <Page>
         <Column>
-          <BackLink href="/blog">{t.back}</BackLink>
+          <BackLink href={careerHref ?? '/blog'}>{careerHref ? t.backCareer : t.back}</BackLink>
 
           <Meta>{meta}</Meta>
           <Title>{undash(post.title[language])}</Title>

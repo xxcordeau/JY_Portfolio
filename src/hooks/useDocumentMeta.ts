@@ -14,18 +14,12 @@ const BASE_TITLE = 'JY Portfolio — Frontend Developer';
 
 /**
  * Tiny vanilla alternative to react-helmet-async.
- * Updates document.title + selected meta tags on mount, restores on unmount.
+ * Updates document.title + selected meta tags on mount.
+ * 나갈 때 되돌리지 않는다. 다음 페이지의 제목은 Next가 먼저 넣는데, 여기서 되돌리면
+ * 그 제목을 이전 페이지 제목으로 덮어쓴다.
  */
 export function useDocumentMeta(opts: MetaOptions) {
   useEffect(() => {
-    const prev = {
-      title: document.title,
-      description: getMeta('name', 'description'),
-      ogTitle: getMeta('property', 'og:title'),
-      ogDescription: getMeta('property', 'og:description'),
-      ogImage: getMeta('property', 'og:image'),
-    };
-
     if (opts.title) {
       document.title = opts.title === BASE_TITLE ? BASE_TITLE : `${opts.title} · JY Portfolio`;
     }
@@ -35,20 +29,7 @@ export function useDocumentMeta(opts: MetaOptions) {
       setMeta('property', 'og:description', opts.ogDescription ?? opts.description!);
     }
     if (opts.ogImage) setMeta('property', 'og:image', opts.ogImage);
-
-    return () => {
-      document.title = prev.title;
-      if (prev.description !== null) setMeta('name', 'description', prev.description);
-      if (prev.ogTitle !== null) setMeta('property', 'og:title', prev.ogTitle);
-      if (prev.ogDescription !== null) setMeta('property', 'og:description', prev.ogDescription);
-      if (prev.ogImage !== null) setMeta('property', 'og:image', prev.ogImage);
-    };
   }, [opts.title, opts.description, opts.ogTitle, opts.ogDescription, opts.ogImage]);
-}
-
-function getMeta(attr: 'name' | 'property', key: string): string | null {
-  const el = document.querySelector(`meta[${attr}="${key}"]`);
-  return el?.getAttribute('content') ?? null;
 }
 
 function setMeta(attr: 'name' | 'property', key: string, value: string) {

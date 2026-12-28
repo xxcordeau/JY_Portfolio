@@ -61,11 +61,11 @@ const T = {
     role: 'Frontend Developer',
     email: 'Email',
     portfolio: 'Portfolio',
-    total: 'Experience',
+    total: 'Total experience',
     summary: [
-      'I studied visual design and started out as a web publisher. Now I am a frontend developer who designs and builds screens.',
-      'At Donghun I-Tech I have handled the Keyrke frontend on my own for over three years.',
-      'On freelance projects I also built servers and connected devices such as cameras, payment terminals, and printers.',
+      'Frontend developer with a visual design degree who started out as a web publisher. Designs and builds the UI end to end.',
+      'Sole frontend developer on Keyrke, a security product at Donghun I-Tech, for over three years.',
+      'On freelance projects, also built backends and integrated hardware such as cameras, payment terminals, and printers.',
     ],
     back: 'Portfolio',
     save: 'Save as PDF',
@@ -90,9 +90,15 @@ const tidy = (s: string) => s.replace(/\s*[—–]\s*/g, ' · ').replace(/\s{2,}
 /* 직무 뒤 괄호(정규직, 프리랜서 같은 구분)는 칸이 따로 있어서 뺀다 */
 const bare = (s: string) => tidy(s.replace(/\s*\([^)]*\)\s*$/, ''));
 
+/* 한국어는 "2023.08 ~ 현재", 영어는 영문 이력서 관례대로 "Aug 2023 - Present" */
+const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 const period = (s: string, lang: 'ko' | 'en') => {
-  const out = s.replace(/\s*[-–—]\s*/g, ' ~ ').trim();
-  return lang === 'en' ? out.replace('현재', 'Present') : out;
+  if (lang === 'ko') return s.replace(/\s*[-–—]\s*/g, ' ~ ').trim();
+  return s
+    .replace(/(\d{4})\.(\d{1,2})/g, (_, y, m) => `${MON[+m - 1] ?? m} ${y}`)
+    .replace('현재', 'Present')
+    .replace(/\s*[-–—~]\s*/g, ' - ')
+    .trim();
 };
 
 /* "2023.08 - 현재" 같은 기간을 개월 수로. 못 읽으면 null.
