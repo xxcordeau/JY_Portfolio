@@ -17,7 +17,7 @@ export const AWARDS: Award[] = [
   },
   {
     when: '2026.07',
-    title: { ko: '기술부문 우수성과자', en: 'Top Performer, Technology Division' },
+    title: { ko: '기술부문 우수성과자 (단독 수상)', en: 'Top Performer, Technology Division (sole recipient)' },
     by: { ko: '동훈아이텍', en: 'Donghun I-Tech' },
   },
 ];
