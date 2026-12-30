@@ -26,7 +26,7 @@ const T = {
     problem: '문제', cause: '원인', solution: '해결', result: '결과',
     project: '프로젝트 보기', post: '자세히 쓴 글', file: '허정연_기술경력서',
     name: '허정연 · 프론트엔드 개발자',
-    ai: 'AI와 일하는 방식', aiSub: '맡기는 일과 직접 확인하는 일',
+    ai: 'AI와 일하는 방식', aiSub: '맡기는 일과 직접 확인하는 일', aiMore: '자세히 보기',
     overview: '한눈에 보기', stage: '지금 단계', before: '전', after: '후',
     ongoing: '진행 중인 다른 일', ongoingSub: '지금 만들고 있어 짧게 적었습니다',
     team: '같이 일하는 방식', teamSub: '문서, PR, 테스트로 맞추는 일',
@@ -39,7 +39,7 @@ const T = {
     problem: 'Problem', cause: 'Cause', solution: 'Solution', result: 'Result',
     project: 'View project', post: 'Read the full post', file: 'HeoJeongYeon_Technical_Experience',
     name: 'Heo JeongYeon · Frontend Developer',
-    ai: 'How I work with AI', aiSub: 'What I delegate and what I check myself',
+    ai: 'How I work with AI', aiSub: 'What I delegate and what I check myself', aiMore: 'Read more',
     overview: 'At a glance', stage: 'Status', before: 'Before', after: 'After',
     ongoing: 'Other work in progress', ongoingSub: 'Still being built, so kept short',
     team: 'How I work with a team', teamSub: 'Aligning through documents, PRs, and tests',
@@ -47,7 +47,7 @@ const T = {
 };
 
 /* 인쇄할 때는 헤더, 챗봇, 버튼을 빼고 다크 모드여도 흰 종이로 */
-const PrintStyle = createGlobalStyle`
+export const PrintStyle = createGlobalStyle`
   @media print {
     @page { size: A4; margin: 12mm 14mm; }
 
@@ -64,7 +64,7 @@ const PrintStyle = createGlobalStyle`
   }
 `;
 
-const Page = styled.main`
+export const Page = styled.main`
   max-width: var(--k-page-max);
   margin: 0 auto;
   padding: var(--k-space-10) var(--k-space-6) 96px;
@@ -76,7 +76,7 @@ const Page = styled.main`
   @media print { max-width: none; padding: 0; }
 `;
 
-const Top = styled.header`
+export const Top = styled.header`
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
@@ -104,7 +104,7 @@ const Top = styled.header`
   }
 `;
 
-const Actions = styled.div`
+export const Actions = styled.div`
   display: flex;
   gap: var(--k-space-2);
 
@@ -357,7 +357,7 @@ const Brief = styled.ul`
   }
 `;
 
-const Work = styled.section`
+export const Work = styled.section`
   display: grid;
   grid-template-columns: 220px minmax(0, 1fr);
   gap: var(--k-space-10);
@@ -378,7 +378,7 @@ const Work = styled.section`
   }
 `;
 
-const Side = styled.div`
+export const Side = styled.div`
   h2 {
     font-size: var(--k-text-xl);
     font-weight: 700;
@@ -469,7 +469,7 @@ const Case = styled.article`
   }
 `;
 
-const Notes = styled.ul`
+export const Notes = styled.ul`
   list-style: none;
   max-width: 720px;
 
@@ -535,7 +535,7 @@ function Bars({ f, lang, t }: { f: CareerFigure; lang: 'ko' | 'en'; t: { before:
   );
 }
 
-function Flow({ d, lang }: { d: CareerDiagram; lang: 'ko' | 'en' }) {
+export function Flow({ d, lang }: { d: CareerDiagram; lang: 'ko' | 'en' }) {
   return (
     <Diagram>
       <figcaption>{d.caption[lang]}</figcaption>
@@ -699,6 +699,7 @@ export default function Career() {
           <Side>
             <h2>{t.ai}</h2>
             <p>{t.aiSub}</p>
+            <p className="no-print"><Link href="/ai">{t.aiMore}</Link></p>
           </Side>
           <NoteList notes={AI_NOTES} lang={lang} at="ai" more={t.project} />
         </Work>

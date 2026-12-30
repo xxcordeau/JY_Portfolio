@@ -156,6 +156,10 @@ export default function Model3D({ src, distance = 2.15, square = true, className
       const io = new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; });
       io.observe(box);
 
+      // 혼자 돌 때의 빠르기(초당 라디안). 정면에서 가장 느리고 뒤에서 가장 빠르다
+      const SPIN_SLOW = 0.22;
+      const SPIN_FAST = 1.5;
+
       let raf = 0;
       let last = performance.now();
       const tick = (now: number) => {
@@ -163,8 +167,11 @@ export default function Model3D({ src, distance = 2.15, square = true, className
         const dt = Math.min((now - last) / 1000, 0.05);
         last = now;
         if (!visible || document.hidden) return;
-        // 마우스가 없는 기기에서는 천천히 혼자 돈다
-        if (moves && !canHover) targetY += dt * 0.4;
+        // 마우스가 없는 기기에서는 혼자 돈다. 얼굴이 보일 때는 천천히, 옆모습과 뒷모습은 빨리 지나간다
+        if (moves && !canHover) {
+          const facing = Math.pow((1 + Math.cos(pivot.rotation.y)) / 2, 2); // 정면 1, 옆 0.25, 뒤 0
+          targetY += dt * (SPIN_FAST - (SPIN_FAST - SPIN_SLOW) * facing);
+        }
         const k = 1 - Math.pow(0.2, dt); // 느긋하게 따라간다. 프레임 속도와 무관
         pivot.rotation.y += (targetY - pivot.rotation.y) * k;
         pivot.rotation.x += (targetX - pivot.rotation.x) * k;

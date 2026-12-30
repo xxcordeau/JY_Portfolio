@@ -271,12 +271,12 @@ interface HeaderProps {
 
 const LABELS = {
   ko: {
-    home: '요약', career: '기술경력', nav_projects: '프로젝트', nav_opensource: '오픈소스',
+    home: '요약', career: '기술경력', ai: 'AI 활용', nav_projects: '프로젝트', nav_opensource: '오픈소스',
     nav_blog: '블로그', nav_presentations: 'PT 자료',
     contact: '연락하기', search: '검색', sub: '프론트엔드',
   },
   en: {
-    home: 'Overview', career: 'Career', nav_projects: 'Projects', nav_opensource: 'Open source',
+    home: 'Overview', career: 'Career', ai: 'AI', nav_projects: 'Projects', nav_opensource: 'Open source',
     nav_blog: 'Blog', nav_presentations: 'Talks',
     contact: 'Contact', search: 'Search', sub: 'Frontend',
   },
@@ -309,6 +309,7 @@ export default function Header({ onContactClick, onSearchClick }: HeaderProps) {
   const items = [
     { key: 'home', href: '/', label: t.home },
     { key: 'career', href: '/career', label: t.career },
+    { key: 'ai', href: '/ai', label: t.ai },
     ...navOrder
       .filter(key => ROUTES[key] && isNavVisible(key))
       .map(key => ({ key, href: ROUTES[key], label: t[key as keyof typeof t] })),

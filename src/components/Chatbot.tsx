@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import styled from 'styled-components';
+import { usePathname } from 'next/navigation';
 import { ChevronLeft } from 'lucide-react';
 import { useChatbot } from '../hooks/useChatbot';
 import type { ChatCategory, ChatQuestion } from '../data/chatbotData';
@@ -16,7 +17,9 @@ const ClickAway = styled.div`
   z-index: 9998;
 `;
 
-const Dock = styled.div`
+/* 상자 자체는 누를 수 없게 하고 안의 버튼과 패널만 누를 수 있게 한다.
+   좁은 화면에서는 상자가 화면 폭만큼 넓어서, 그대로 두면 아래쪽 글을 누를 수 없다 */
+const Dock = styled.div<{ $tucked: boolean }>`
   position: fixed;
   right: var(--k-space-6);
   bottom: var(--k-space-6);
@@ -25,14 +28,25 @@ const Dock = styled.div`
   flex-direction: column;
   align-items: flex-end;
   gap: 14px;
+  pointer-events: none;
+
+  & > * { pointer-events: auto; }
 
   @media (max-width: 768px) {
     left: var(--k-space-4);
     right: var(--k-space-4);
     bottom: var(--k-space-4);
     align-items: stretch;
+    transition: opacity 0.2s var(--k-ease), transform 0.2s var(--k-ease), visibility 0.2s;
 
     & > button { align-self: flex-end; }
+
+    /* 좁은 화면의 첫 화면에서는 얼굴이 글을 가린다. 조금 내려간 뒤에 보여 준다 */
+    ${p => p.$tucked && `
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(12px);
+    `}
   }
 `;
 
@@ -74,6 +88,10 @@ const Speech = styled.div`
     border-bottom: 1px solid var(--k-line);
     border-bottom-right-radius: 3px;
     transform: rotate(45deg);
+  }
+
+  @media (max-width: 768px) {
+    &::after { right: 18px; } /* 좁은 화면의 얼굴(52px) 가운데 */
   }
 `;
 
@@ -207,6 +225,11 @@ const Launcher = styled.button`
 
   &:hover { transform: scale(1.06); }
   &:active { transform: scale(0.96); }
+
+  @media (max-width: 768px) {
+    width: 52px;
+    height: 52px;
+  }
 `;
 
 /* 버튼 속 얼굴. 움직이지 않으니 3D 대신 같은 조명으로 찍어 둔 이미지를 쓴다(7KB).
@@ -237,6 +260,27 @@ export default function Chatbot({ onContactClick }: ChatbotProps) {
   const [selectedCategory, setSelectedCategory] = useState<ChatCategory | null>(null);
   const [selectedQuestion, setSelectedQuestion] = useState<ChatQuestion | null>(null);
   const threadRef = useRef<HTMLDivElement>(null);
+  const pathname = usePathname();
+  // 좁은 화면에서만 쓰인다. 맨 위에서는 숨기고, 내려가면 보여 준다
+  const [atTop, setAtTop] = useState(true);
+
+  useEffect(() => {
+    const check = () => {
+      // 내려갈 곳이 거의 없는 짧은 페이지에서는 처음부터 보여 준다
+      const room = document.documentElement.scrollHeight - window.innerHeight;
+      setAtTop(room > 160 && window.scrollY < 120);
+    };
+    check();
+    // 내용이 늦게 채워져 페이지 길이가 바뀌는 경우
+    const later = window.setTimeout(check, 800);
+    window.addEventListener('scroll', check, { passive: true });
+    window.addEventListener('resize', check);
+    return () => {
+      window.clearTimeout(later);
+      window.removeEventListener('scroll', check);
+      window.removeEventListener('resize', check);
+    };
+  }, [pathname]);
 
   const translations = {
     ko: {
@@ -379,7 +423,7 @@ export default function Chatbot({ onContactClick }: ChatbotProps) {
   return (
     <>
       {isOpen && <ClickAway onClick={handleClose} />}
-      <Dock>
+      <Dock $tucked={atTop && !isOpen}>
         {isOpen && (
           <Speech>
           <Panel role="dialog" aria-label={getHeaderTitle()}>

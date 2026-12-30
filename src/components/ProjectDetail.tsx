@@ -154,10 +154,12 @@ const Body = styled.p`
   }
 `;
 
-/* 주요 작업: 점 대신 가는 선으로 항목을 나눈다 */
-const Highlights = styled.ul`
+/* 주요 작업: 점 대신 가는 선으로 항목을 나눈다.
+   항목이 많으면 앞의 몇 줄만 진하게 하고 나머지는 한 단계 흐리게 해서 먼저 읽을 곳을 정해 준다 */
+const Highlights = styled.ul<{ $lead: number }>`
   list-style: none;
   border-top: 1px solid var(--k-line);
+  counter-reset: lead;
 
   li {
     padding: var(--k-space-3) 0;
@@ -168,6 +170,27 @@ const Highlights = styled.ul`
     word-break: keep-all;
     text-wrap: pretty;
   }
+
+  ${p => p.$lead > 0 && `
+    li { color: var(--k-text-sub); }
+
+    li:nth-child(-n+${p.$lead}) {
+      display: grid;
+      grid-template-columns: 28px 1fr;
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--k-text);
+    }
+
+    li:nth-child(-n+${p.$lead})::before {
+      content: counter(lead, decimal-leading-zero);
+      counter-increment: lead;
+      font-size: 12px;
+      line-height: 27px;
+      color: var(--k-text-sub);
+      font-variant-numeric: tabular-nums;
+    }
+  `}
 `;
 
 const SubBlock = styled.div`
@@ -448,7 +471,7 @@ export default function ProjectDetail({ projectId }: ProjectDetailProps) {
         {highlights.length > 0 && (
           <Section>
             <h2>{t.highlights}</h2>
-            <Highlights>
+            <Highlights $lead={highlights.length > 4 ? 3 : 0}>
               {highlights.map((h, i) => (
                 <li key={i}>{clean(h)}</li>
               ))}

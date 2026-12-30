@@ -95,7 +95,8 @@ const Intro = styled.section`
 
 const IntroLinks = styled.div`
   display: flex;
-  gap: var(--k-space-5);
+  flex-wrap: wrap;
+  gap: var(--k-space-3) var(--k-space-5);
   margin-top: var(--k-space-6);
 
   a, button {
@@ -103,6 +104,7 @@ const IntroLinks = styled.div`
     align-items: center;
     gap: 2px;
     padding: 0;
+    white-space: nowrap;
     border: none;
     background: none;
     font: inherit;
@@ -356,6 +358,7 @@ const T = {
     ),
     contact: '연락하기',
     career: '기술경력',
+    ai: 'AI 활용',
     resume: '이력서',
     can: '할 수 있는 일',
     abilities: [
@@ -395,6 +398,7 @@ const T = {
     ),
     contact: 'Contact',
     career: 'Technical experience',
+    ai: 'Working with AI',
     resume: 'Resume',
     can: 'What I can do',
     abilities: [
@@ -503,6 +507,7 @@ export default function HomeView() {
         <IntroLinks>
           <button onClick={openContact}>{t.contact}</button>
           <Link href="/career">{t.career}</Link>
+          <Link href="/ai">{t.ai}</Link>
           <Link href="/resume">{t.resume}</Link>
           <a href={GITHUB_URL} target="_blank" rel="noopener noreferrer">
             GitHub <ArrowUpRight />
