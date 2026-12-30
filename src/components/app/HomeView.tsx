@@ -351,7 +351,7 @@ const T = {
       <>
         올해는 골프장 운영 시스템 <strong>GOOS</strong>를 현장 요구사항 수집부터 시연까지 맡았고,
         시연 후 실제 운영에 채택됐어요. 호주 멜버른 포토부스 <strong>SnapClub</strong>의 키오스크도
-        다시 만들어 지금 매장에서 운영 중이에요.
+        다시 만들었고, 지금 3호점까지 열어 운영 중이에요.
       </>
     ),
     contact: '연락하기',
@@ -390,7 +390,7 @@ const T = {
       <>
         This year I took the golf course operations system <strong>GOOS</strong> from on-site requirements to a
         live demo, and it was adopted for real operations. I also rebuilt the kiosk for <strong>SnapClub</strong>,
-        a self photo booth brand in Melbourne, and it runs in their stores today.
+        a self photo booth brand in Melbourne, and it now runs in three stores.
       </>
     ),
     contact: 'Contact',

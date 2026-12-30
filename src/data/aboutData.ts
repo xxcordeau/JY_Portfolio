@@ -50,7 +50,7 @@ export const skills: Skill[] = [
   { name: "TypeScript", category: "frontend" },
   { name: "Electron", category: "frontend" },
   { name: "Tailwind CSS / styled-components", category: "frontend" },
-  { name: "Zustand / Redux", category: "frontend" },
+  { name: "Zustand", category: "frontend" },
 
   // Backend
   { name: "Spring Boot / Java", category: "backend" },
