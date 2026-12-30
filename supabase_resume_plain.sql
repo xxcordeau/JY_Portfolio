@@ -52,7 +52,7 @@ UPDATE experiences SET
   achievements_ko = ARRAY[
     '쇼핑몰, 관리자, 현장 관리 화면 3개를 하나의 React 앱으로 개발 (팀: 풀스택 1명, 백엔드 2명)',
     '코드 분할로 첫 로딩 파일 크기 42% 감소 (580KB에서 336KB, gzip 기준)',
-    'Spring Boot, MyBatis, PostgreSQL로 API 50개 이상 설계와 개발',
+    'Spring Boot, MyBatis, PostgreSQL로 서버 API 설계와 개발',
     'KCP 결제와 포인트 전액 결제 연동',
     'QR·바코드로 현장에서 티켓을 확인하는 기능 개발 (입장 처리 3초 이내)',
     '관리자, 현장 관리자, 파트너 3단계로 권한을 나누고 화면과 API 양쪽에서 확인'
@@ -60,7 +60,7 @@ UPDATE experiences SET
   achievements_en = ARRAY[
     'Built the storefront, admin, and on-site screens as one React app (team: 1 fullstack, 2 backend)',
     'Cut the initial download by 42% with code splitting (580KB to 336KB gzip)',
-    'Designed and built 50+ APIs with Spring Boot, MyBatis, and PostgreSQL',
+    'Designed and built server APIs with Spring Boot, MyBatis, and PostgreSQL',
     'KCP payments and full point payments',
     'On-site ticket check by QR and barcode (entry processed within 3 seconds)',
     'Three permission levels (admin, on-site staff, partner), checked on both screens and APIs'

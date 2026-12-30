@@ -181,7 +181,7 @@ export const experiences: Experience[] = [
         "KCP PG 결제 연동 + 전액 포인트 결제 → 주문 완료 전환율 개선",
         "QR/바코드 기반 실시간 티켓 검증 — 현장 입장 처리 3초 이내",
         "RBAC 3단계 권한 분리 (관리자/현장관리자/파트너) + 라우트·API 이중 가드",
-        "Spring Boot + MyBatis + PostgreSQL RESTful API 50+ 엔드포인트 설계·구현",
+        "Spring Boot + MyBatis + PostgreSQL RESTful API 설계·구현",
       ],
       en: [
         "Fullstack development (team of 3: 1 fullstack, 2 backend) — 3 systems as unified React app",
@@ -189,7 +189,7 @@ export const experiences: Experience[] = [
         "KCP payment gateway + full point payment → improved order completion conversion",
         "QR/barcode real-time ticket verification — on-site entry processing under 3 seconds",
         "RBAC 3-tier permissions (admin/field/partner) + route & API dual guards",
-        "Spring Boot + MyBatis + PostgreSQL RESTful API 50+ endpoints designed & implemented",
+        "Spring Boot + MyBatis + PostgreSQL RESTful APIs designed & implemented",
       ],
     },
   },

@@ -169,7 +169,7 @@ const EXPERIENCE = [
     role: '티켓 커머스 · 프리랜서',
     period: '2025.11 – 2026.03',
     items: [
-      'Spring Boot, MyBatis, PostgreSQL로 API 50개 이상을 만들었습니다.',
+      'Spring Boot, MyBatis, PostgreSQL로 서버 API를 만들었습니다.',
       '공연장 입구 QR·바코드 검증을 1건당 3초 안에 처리하게 했습니다.',
       'KCP 결제와 3단계 권한 관리를 붙였습니다.',
     ],

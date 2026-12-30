@@ -13,7 +13,7 @@ UPDATE projects SET
     'KCP PG 결제 연동 + 전액 포인트 결제 → 결제 수단 다양화로 주문 전환율 개선',
     'QR/바코드 기반 실시간 티켓 검증 — 현장 입장 처리 3초 이내 완료',
     'RBAC 3단계 권한 (관리자/현장관리자/파트너) — 라우트 가드 + API 가드 이중 보호',
-    'Spring Boot + MyBatis + PostgreSQL 기반 RESTful API 50+ 엔드포인트 설계·구현',
+    'Spring Boot + MyBatis + PostgreSQL 기반 RESTful API 설계·구현',
     'JWT + Spring Security + Redis 세션 기반 인증/인가 + 토큰 자동 갱신',
     '멀티채널 가격 정책 엔진 — 채널별 독립 할인율·시즌별 요금·파트너사 할인 동시 관리',
     'AWS S3 파일 업로드, Excel 데이터 내보내기, 배너/팝업 스케줄링 구현'
@@ -24,7 +24,7 @@ UPDATE projects SET
     'KCP payment gateway + full point payment → improved order conversion with diverse payment options',
     'QR/barcode real-time ticket verification — on-site entry processing completed within 3 seconds',
     '3-tier RBAC (admin/field manager/partner) — route guard + API guard dual protection',
-    'Spring Boot + MyBatis + PostgreSQL RESTful API — 50+ endpoints designed and implemented',
+    'Spring Boot + MyBatis + PostgreSQL RESTful APIs designed and implemented',
     'JWT + Spring Security + Redis session auth — automatic token refresh',
     'Multi-channel pricing engine — independent channel discounts, seasonal rates, partner discounts',
     'AWS S3 file uploads, Excel data export, banner/popup scheduling'

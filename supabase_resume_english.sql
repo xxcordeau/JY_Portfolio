@@ -32,7 +32,7 @@ UPDATE experiences SET
   achievements_en = ARRAY[
     'Built the storefront, admin console, and on-site entry tool in a single React codebase (team: 1 fullstack, 2 backend)',
     'Cut the initial bundle size by 42% with code splitting (580KB to 336KB gzipped)',
-    'Designed and built 50+ APIs with Spring Boot, MyBatis, and PostgreSQL',
+    'Designed and built server APIs with Spring Boot, MyBatis, and PostgreSQL',
     'Integrated KCP payments and full point payments',
     'Built on-site ticket checks by QR and barcode, with entry processed within 3 seconds',
     'Split permissions into three roles (admin, on-site staff, partner), enforced on both the UI and the API'

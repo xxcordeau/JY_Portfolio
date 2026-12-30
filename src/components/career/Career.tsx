@@ -6,11 +6,16 @@ import styled, { createGlobalStyle } from 'styled-components';
 import { Download } from 'lucide-react';
 import { useLanguage } from '../../contexts/LanguageContext';
 import Footer from '../Footer';
-import { AI_NOTES, CAREER, type CareerCase } from './careerData';
+import { useProjects } from '../../hooks/useProjects';
+import { AI_NOTES, CAREER, ONGOING, TEAM_NOTES, type AiNote, type CareerCase, type CareerFigure } from './careerData';
 
 /* 기술경력: /career/
    이력서가 "무엇을 했나"라면 여기는 "왜 그렇게 했나"를 적는다.
-   왼쪽에 프로젝트 정보, 오른쪽에 문제 · 원인 · 해결 · 결과. 인쇄하면 A4 문서가 된다. */
+   맨 위에 한눈에 보는 표, 그 아래 왼쪽에 프로젝트 정보, 오른쪽에 문제 · 원인 · 해결 · 결과.
+   인쇄하면 A4 문서가 된다. */
+
+// 표지 그림이 있는 프로젝트. 자리를 미리 잡아 두어 그림이 늦게 떠도 글이 밀리지 않는다
+const SHOTS = new Set(['keyrke', 'snapclub', 'winnticket', 'tongin-express']);
 
 const T = {
   ko: {
@@ -22,6 +27,9 @@ const T = {
     project: '프로젝트 보기', post: '자세히 쓴 글', file: '허정연_기술경력서',
     name: '허정연 · 프론트엔드 개발자',
     ai: 'AI와 일하는 방식', aiSub: '맡기는 일과 직접 확인하는 일',
+    overview: '한눈에 보기', stage: '지금 단계', before: '전', after: '후',
+    ongoing: '진행 중인 다른 일', ongoingSub: '사례는 끝난 뒤에 정리합니다',
+    team: '같이 일하는 방식', teamSub: '문서, PR, 테스트로 맞추는 일',
   },
   en: {
     title: 'Technical experience',
@@ -32,13 +40,16 @@ const T = {
     project: 'View project', post: 'Read the full post', file: 'HeoJeongYeon_Technical_Experience',
     name: 'Heo JeongYeon · Frontend Developer',
     ai: 'How I work with AI', aiSub: 'What I delegate and what I check myself',
+    overview: 'At a glance', stage: 'Status', before: 'Before', after: 'After',
+    ongoing: 'Other work in progress', ongoingSub: 'Case notes will follow once they ship',
+    team: 'How I work with a team', teamSub: 'Aligning through documents, PRs, and tests',
   },
 };
 
 /* 인쇄할 때는 헤더, 챗봇, 버튼을 빼고 다크 모드여도 흰 종이로 */
 const PrintStyle = createGlobalStyle`
   @media print {
-    @page { size: A4; margin: 14mm 15mm; }
+    @page { size: A4; margin: 12mm 14mm; }
 
     html:root[data-theme] {
       --k-text: #111111;
@@ -119,6 +130,174 @@ const Actions = styled.div`
   svg { width: 14px; height: 14px; }
 `;
 
+const Overview = styled.nav`
+  margin-top: var(--k-space-8);
+
+  h2 {
+    font-size: var(--k-text-sm);
+    font-weight: 600;
+    color: var(--k-text-weak);
+  }
+  ul {
+    list-style: none;
+    margin-top: var(--k-space-2);
+    border-top: 1px solid var(--k-line);
+  }
+  a {
+    display: grid;
+    grid-template-columns: 200px minmax(0, 1fr) auto;
+    gap: var(--k-space-4);
+    align-items: baseline;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--k-line);
+    color: inherit;
+    text-decoration: none;
+    font-size: 15px;
+    line-height: 1.5;
+  }
+  b { font-weight: 700; word-break: keep-all; }
+  .line { color: var(--k-text-sub); word-break: keep-all; }
+  .when {
+    font-size: var(--k-text-sm);
+    color: var(--k-text-weak);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  a:hover b { text-decoration: underline; text-underline-offset: 4px; }
+
+  @media (max-width: 768px) {
+    a { grid-template-columns: 1fr; gap: 0; }
+    .when { margin-top: 2px; }
+  }
+  @media print {
+    margin-top: 12pt;
+    h2 { font-size: 8.5pt; }
+    a { grid-template-columns: 110pt minmax(0, 1fr) auto; gap: 8pt; padding: 2.5pt 0; font-size: 8.6pt; }
+    .when { font-size: 8pt; }
+  }
+`;
+
+const Shot = styled(Link)`
+  display: block;
+  max-width: 560px;
+  aspect-ratio: 16 / 10;
+  margin-top: var(--k-space-5);
+  border: 1px solid var(--k-line);
+  border-radius: var(--k-radius-lg);
+  background: var(--k-bg-sub);
+  overflow: hidden;
+
+  img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+`;
+
+/* 전과 후를 같은 눈금의 막대 두 개로. 값은 막대 옆에 글자로 적는다 */
+const Figures = styled.div`
+  display: grid;
+  gap: var(--k-space-4);
+  margin: var(--k-space-4) 0 0 calc(64px + var(--k-space-3));
+  max-width: 420px;
+
+  p {
+    font-size: var(--k-text-sm);
+    color: var(--k-text-weak);
+  }
+  .row {
+    display: grid;
+    grid-template-columns: 2.5em minmax(0, 1fr);
+    gap: var(--k-space-2);
+    align-items: center;
+    margin-top: 4px;
+    font-size: var(--k-text-sm);
+    color: var(--k-text-sub);
+  }
+  .track { display: flex; align-items: center; gap: var(--k-space-2); }
+  .bar {
+    flex: none;
+    height: 10px;
+    min-width: 4px;
+    border-radius: 0 4px 4px 0;
+    background: var(--k-line-strong);
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+  .after .bar { background: var(--k-text); }
+  .after .value { font-weight: 700; color: var(--k-text); }
+  .value { font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+  @media (max-width: 480px) { margin-left: 0; }
+  @media print {
+    gap: 5pt;
+    margin: 3pt 0 0 40pt;
+    max-width: 240pt;
+    grid-template-columns: 1fr 1fr;
+    break-inside: avoid;
+    p, .row { font-size: 8pt; }
+    .bar { height: 6pt; }
+  }
+`;
+
+const Brief = styled.ul`
+  list-style: none;
+  max-width: 720px;
+
+  li { scroll-margin-top: 80px; }
+  li + li {
+    margin-top: var(--k-space-5);
+    padding-top: var(--k-space-5);
+    border-top: 1px solid var(--k-line);
+  }
+  h3 {
+    font-size: var(--k-text-lg);
+    font-weight: 700;
+    line-height: 1.5;
+    word-break: keep-all;
+  }
+  .meta {
+    margin-top: 2px;
+    font-size: var(--k-text-sm);
+    color: var(--k-text-weak);
+    word-break: keep-all;
+  }
+  .body {
+    margin-top: var(--k-space-2);
+    font-size: 15px;
+    line-height: 1.7;
+    color: var(--k-text-sub);
+    word-break: keep-all;
+    text-wrap: pretty;
+  }
+  .stage {
+    margin-top: var(--k-space-2);
+    font-size: 15px;
+    font-weight: 600;
+    word-break: keep-all;
+  }
+  .stage span { font-weight: 400; color: var(--k-text-weak); margin-right: var(--k-space-2); }
+  a {
+    display: inline-block;
+    margin-top: var(--k-space-2);
+    font-size: var(--k-text-sm);
+    color: var(--k-text-sub);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  a:hover { color: var(--k-text); }
+
+  @media print {
+    max-width: none;
+    li { break-inside: avoid; }
+    li + li { margin-top: 5pt; padding-top: 5pt; }
+    h3 { font-size: 10pt; }
+    .meta { font-size: 8pt; }
+    .body, .stage { font-size: 8.6pt; line-height: 1.48; margin-top: 1pt; }
+  }
+`;
+
 const Work = styled.section`
   display: grid;
   grid-template-columns: 220px minmax(0, 1fr);
@@ -134,9 +313,9 @@ const Work = styled.section`
   }
   @media print {
     grid-template-columns: 118pt minmax(0, 1fr);
-    gap: 14pt;
-    margin-top: 16pt;
-    padding-top: 10pt;
+    gap: 12pt;
+    margin-top: 11pt;
+    padding-top: 8pt;
   }
 `;
 
@@ -182,7 +361,7 @@ const Summary = styled.p`
   text-wrap: pretty;
 
   @media (max-width: 768px) { font-size: 15px; }
-  @media print { max-width: none; font-size: 9.5pt; line-height: 1.6; break-after: avoid; }
+  @media print { max-width: none; font-size: 9pt; line-height: 1.5; break-after: avoid; }
 `;
 
 const Case = styled.article`
@@ -223,11 +402,11 @@ const Case = styled.article`
   }
   @media print {
     max-width: none;
-    margin-top: 9pt;
-    padding-top: 9pt;
+    margin-top: 6pt;
+    padding-top: 6pt;
     break-inside: avoid;
-    h3 { font-size: 10.5pt; }
-    dl > div { grid-template-columns: 38pt minmax(0, 1fr); gap: 6pt; margin-top: 3pt; font-size: 9pt; line-height: 1.55; }
+    h3 { font-size: 10pt; }
+    dl > div { grid-template-columns: 34pt minmax(0, 1fr); gap: 6pt; margin-top: 2pt; font-size: 8.6pt; line-height: 1.48; }
   }
 `;
 
@@ -267,17 +446,55 @@ const Notes = styled.ul`
   @media print {
     max-width: none;
     li { break-inside: avoid; }
-    li + li { margin-top: 8pt; padding-top: 8pt; }
-    h3 { font-size: 10.5pt; }
-    p { font-size: 9pt; line-height: 1.55; }
+    li + li { margin-top: 5pt; padding-top: 5pt; }
+    h3 { font-size: 10pt; }
+    p { font-size: 8.6pt; line-height: 1.48; }
   }
 `;
 
 const ROWS = ['problem', 'cause', 'solution', 'result'] as const satisfies readonly (keyof CareerCase)[];
 
+function Bars({ f, lang, t }: { f: CareerFigure; lang: 'ko' | 'en'; t: { before: string; after: string } }) {
+  const max = Math.max(f.before, f.after);
+  const rows = [
+    { key: 'before', label: t.before, value: f.before },
+    { key: 'after', label: t.after, value: f.after },
+  ];
+  return (
+    <div>
+      <p>{f.label[lang]}</p>
+      {rows.map(r => (
+        <div key={r.key} className={`row ${r.key}`}>
+          <span>{r.label}</span>
+          <span className="track">
+            <span className="bar" style={{ width: `${Math.round((r.value / max) * 72)}%` }} />
+            <span className="value">{r.value.toLocaleString('en-US')}{f.unit[lang]}</span>
+          </span>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+function NoteList({ notes, lang, at, more }: { notes: AiNote[]; lang: 'ko' | 'en'; at: string; more: string }) {
+  return (
+    <Notes>
+      {notes.map(n => (
+        <li key={n.title.ko}>
+          <h3>{n.title[lang]}</h3>
+          <p>{n.body[lang]}</p>
+          {n.project && <Link className="no-print" href={`/projects/${n.project}?from=career&at=${at}`}>{more}</Link>}
+        </li>
+      ))}
+    </Notes>
+  );
+}
+
 export default function Career() {
   const { language: lang } = useLanguage();
   const t = T[lang];
+  const { projects } = useProjects();
+  const cover = (id?: string) => projects.find(p => p.id === id)?.image;
 
   // PDF 파일 이름이 페이지 제목을 따라가서 인쇄하는 동안만 바꾼다
   useEffect(() => {
@@ -308,6 +525,21 @@ export default function Career() {
           </Actions>
         </Top>
 
+        <Overview aria-label={t.overview}>
+          <h2>{t.overview}</h2>
+          <ul>
+            {[...CAREER, ...ONGOING].map(w => (
+              <li key={w.id}>
+                <a href={`#${w.id}`}>
+                  <b>{w.name[lang]}</b>
+                  <span className="line">{w.headline[lang]}</span>
+                  <span className="when">{w.period[lang]}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </Overview>
+
         {CAREER.map(w => (
           <Work key={w.id} id={w.id}>
             <Side>
@@ -317,11 +549,17 @@ export default function Career() {
                 <dt>{t.period}</dt><dd>{w.period[lang]}</dd>
                 <dt>{t.role}</dt><dd>{w.role[lang]}</dd>
                 <dt>{t.tech}</dt><dd>{w.tech}</dd>
+                {w.stage && <><dt>{t.stage}</dt><dd>{w.stage[lang]}</dd></>}
               </dl>
               {w.project && <Link className="no-print" href={`/projects/${w.project}?from=career&at=${w.id}`}>{t.project}</Link>}
             </Side>
             <div>
               <Summary>{w.summary[lang]}</Summary>
+              {w.project && SHOTS.has(w.project) && (
+                <Shot className="no-print" href={`/projects/${w.project}?from=career&at=${w.id}`} aria-label={`${w.name[lang]} · ${t.project}`}>
+                  {cover(w.project) && <img src={cover(w.project)} alt="" loading="lazy" />}
+                </Shot>
+              )}
               {w.cases.map(c => (
                 <Case key={c.title.ko}>
                   <h3>{c.title[lang]}</h3>
@@ -336,6 +574,11 @@ export default function Career() {
                       );
                     })}
                   </dl>
+                  {c.figures && (
+                    <Figures>
+                      {c.figures.map(f => <Bars key={f.label.ko} f={f} lang={lang} t={t} />)}
+                    </Figures>
+                  )}
                   {c.post && <Link className="no-print" href={`/blog/${c.post}?from=career&at=${w.id}`}>{t.post}</Link>}
                 </Case>
               ))}
@@ -343,20 +586,38 @@ export default function Career() {
           </Work>
         ))}
 
+        <Work id="ongoing">
+          <Side>
+            <h2>{t.ongoing}</h2>
+            <p>{t.ongoingSub}</p>
+          </Side>
+          <Brief>
+            {ONGOING.map(w => (
+              <li key={w.id} id={w.id}>
+                <h3>{w.name[lang]}</h3>
+                <p className="meta">{w.company[lang]} · {w.period[lang]} · {w.role[lang]} · {w.tech}</p>
+                <p className="body">{w.summary[lang]}</p>
+                {w.stage && <p className="stage"><span>{t.stage}</span>{w.stage[lang]}</p>}
+                {w.project && <Link className="no-print" href={`/projects/${w.project}?from=career&at=${w.id}`}>{t.project}</Link>}
+              </li>
+            ))}
+          </Brief>
+        </Work>
+
+        <Work id="team">
+          <Side>
+            <h2>{t.team}</h2>
+            <p>{t.teamSub}</p>
+          </Side>
+          <NoteList notes={TEAM_NOTES} lang={lang} at="team" more={t.project} />
+        </Work>
+
         <Work id="ai">
           <Side>
             <h2>{t.ai}</h2>
             <p>{t.aiSub}</p>
           </Side>
-          <Notes>
-            {AI_NOTES.map(n => (
-              <li key={n.title.ko}>
-                <h3>{n.title[lang]}</h3>
-                <p>{n.body[lang]}</p>
-                {n.project && <Link className="no-print" href={`/projects/${n.project}?from=career&at=ai`}>{t.project}</Link>}
-              </li>
-            ))}
-          </Notes>
+          <NoteList notes={AI_NOTES} lang={lang} at="ai" more={t.project} />
         </Work>
       </Page>
       <div className="no-print"><Footer /></div>

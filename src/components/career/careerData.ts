@@ -3,12 +3,21 @@
 
 type Text = { ko: string; en: string };
 
+/* 전과 후를 막대로 보여 줄 숫자. 직접 잰 값만 넣는다. */
+export interface CareerFigure {
+  label: Text;
+  before: number;
+  after: number;
+  unit: Text;
+}
+
 export interface CareerCase {
   title: Text;
   problem: Text;
   cause?: Text;
   solution: Text;
   result: Text;
+  figures?: CareerFigure[];
   post?: string; // 자세히 쓴 블로그 글 id
 }
 
@@ -19,6 +28,8 @@ export interface CareerWork {
   period: Text;
   role: Text;
   tech: string;
+  headline: Text; // 맨 위 요약 표에 쓰는 한 줄
+  stage?: Text; // 진행 중인 일이 지금 어디까지 왔는지
   summary: Text;
   project?: string; // 프로젝트 상세 id
   cases: CareerCase[];
@@ -30,11 +41,12 @@ export const CAREER: CareerWork[] = [
     name: { ko: 'Keyrke', en: 'Keyrke' },
     company: { ko: '동훈아이텍 · 정규직', en: 'Donghun I-Tech · Full-time' },
     period: { ko: '2023.08 ~ 현재', en: 'Aug 2023 - Present' },
-    role: { ko: '프론트엔드 단독 · 5인 팀', en: 'Sole frontend · team of 5' },
+    role: { ko: '프론트엔드 1명 · 5인 팀 (백엔드 3, PM 1)', en: 'The one frontend developer · team of 5 (3 backend, 1 PM)' },
     tech: 'Vue 3, Nuxt 3, TypeScript, Ant Design Vue',
+    headline: { ko: '공통 컴포넌트 62종을 만들어 납품, 현대모비스 등 3곳에서 운영 중', en: '62 shared components, delivered and running at three Hyundai companies' },
     summary: {
-      ko: '기업의 단말기와 보안 정책을 관리하는 솔루션입니다. 처음 설계부터 납품까지 프론트엔드를 혼자 맡았고, 공통 컴포넌트 62종을 만들어 모든 화면에 썼습니다. 현대모비스, 현대오토에버, 현대케피코에서 운영 중입니다.',
-      en: 'A product for managing company devices and security policies. I built the frontend alone from first design to delivery, with 62 shared components used on every screen. It runs in production at Hyundai Mobis, Hyundai AutoEver, and Hyundai Kefico.',
+      ko: '기업의 단말기와 보안 정책을 관리하는 솔루션입니다. 백엔드 3명, PM 1명과 일하는 5인 팀에서 처음 설계부터 납품까지 프론트엔드를 맡았고, 공통 컴포넌트 62종을 만들어 모든 화면에 썼습니다. 현대모비스, 현대오토에버, 현대케피코에서 운영 중입니다.',
+      en: 'A product for managing company devices and security policies. On a team of five (3 backend, 1 PM) I owned the frontend from first design to delivery, with 62 shared components used on every screen. It runs in production at Hyundai Mobis, Hyundai AutoEver, and Hyundai Kefico.',
     },
     project: 'keyrke',
     cases: [
@@ -105,11 +117,13 @@ export const CAREER: CareerWork[] = [
     name: { ko: 'PUUS', en: 'PUUS' },
     company: { ko: '동훈아이텍 · 정규직 · 고객사 통신사', en: 'Donghun I-Tech · Full-time · telecom client' },
     period: { ko: '2026.11 ~ 진행 중', en: 'Nov 2026 - In progress' },
-    role: { ko: '프론트엔드 단독', en: 'Sole frontend' },
+    role: { ko: '프론트엔드 1명 · 4인 팀', en: 'The one frontend developer · team of 4' },
     tech: 'React, TypeScript, Vite, TanStack Query, Radix UI',
+    headline: { ko: '서버보다 먼저 화면을 만들고, 기능별로 실제 서버에 연결', en: 'Screens built ahead of the server, then connected feature by feature' },
+    stage: { ko: '1차 화면을 고객사 환경에 설치했고, 2차 화면을 실제 서버에 연결하는 중', en: 'Phase 1 is installed at the client. Phase 2 screens are being connected to the real server' },
     summary: {
-      ko: '통신사 보안팀이 보안 장비에 내려보낼 URL 차단 목록을 관리하는 시스템입니다. 기존 시스템을 새로 만드는 일이고, 프론트엔드를 혼자 맡았습니다. URL 관리, 변경 기록, 사용자 관리, 2단계 인증, 접속 IP 제한 화면을 한국어와 영어로 만들고 있습니다.',
-      en: 'A system a telecom security team uses to manage the URL block lists sent to its security devices. It replaces an existing system, and I am the only frontend developer. I am building URL management, change history, user management, two-factor sign-in, and IP allowlist screens in Korean and English.',
+      ko: '통신사 보안팀이 보안 장비에 내려보낼 URL 차단 목록을 관리하는 시스템입니다. 기존 시스템을 새로 만드는 일이고, 네 명이 한 저장소에서 일하며 저는 프론트엔드를 맡았습니다. URL 관리, 변경 기록, 사용자 관리, 2단계 인증, 접속 IP 제한 화면을 한국어와 영어로 만들고 있습니다.',
+      en: 'A system a telecom security team uses to manage the URL block lists sent to its security devices. It replaces an existing system. Four of us work in one repository, and I own the frontend. I am building URL management, change history, user management, two-factor sign-in, and IP allowlist screens in Korean and English.',
     },
     project: 'puus',
     cases: [
@@ -124,8 +138,8 @@ export const CAREER: CareerWork[] = [
           en: 'We agreed on the data shapes in documents first. Screens call a single api object, with a mock API and the real API behind it in the same shape. The mock can also produce failures such as a lost connection or a locked account.',
         },
         result: {
-          ko: '서버 기능이 준비되면 화면 코드는 그대로 두고 메뉴 표시 하나만 바꿔 실제 서버에 연결합니다. 실패 화면도 서버 없이 미리 확인했습니다.',
-          en: 'When a server feature is ready, the screen code stays the same and one menu flag switches it to the real server. Failure screens were checked ahead of time without a server.',
+          ko: '11월 30일에 가짜 서버로 1차와 2차 화면을 만들었고, 12월 4일부터 준비된 기능 순서대로 실제 서버에 연결했습니다. 연결할 때는 화면 코드를 그대로 두고 메뉴 표시만 바꿉니다. 실패 화면도 서버 없이 미리 확인했습니다.',
+          en: 'The phase 1 and 2 screens were built on the mock by November 30, and from December 4 they were connected to the real server as each feature landed. Connecting keeps the screen code and flips one menu flag. Failure screens were checked ahead of time without a server.',
         },
       },
       {
@@ -146,54 +160,13 @@ export const CAREER: CareerWork[] = [
     ],
   },
   {
-    id: 'hillmaru',
-    name: { ko: 'HILLMARU', en: 'HILLMARU' },
-    company: { ko: '동훈아이텍 · 정규직', en: 'Donghun I-Tech · Full-time' },
-    period: { ko: '2026 ~ 진행 중', en: '2026 - In progress' },
-    role: { ko: '요구사항 수집, 디자인, 프론트엔드', en: 'Requirements, design, frontend' },
-    tech: 'React, TypeScript, Figma',
-    summary: {
-      ko: '골프장 본사, 운영팀, 지점이 운영 제안과 매출을 함께 보고 결정하는 시스템입니다. 현장에 가서 요구사항을 듣고 화면 디자인, 개발, 시연까지 맡았고, 시연 후 실제 운영에 채택됐습니다. 결재 단계와 조직에 따라 보이는 지점과 할 수 있는 일이 달라지는 화면을 만들고 있습니다.',
-      en: 'A system where golf course headquarters, operations, and branches review proposals and sales together. I gathered requirements on site, then designed, built, and demoed it, and it was adopted for real operations. I am building screens where visible branches and allowed actions change by approval step and organization.',
-    },
-    project: 'hillmaru',
-    cases: [],
-  },
-  {
-    id: 'auth-console',
-    name: { ko: '인증 관리자 콘솔', en: 'Auth admin console' },
-    company: { ko: '동훈아이텍 · 정규직 · 고객사 보험사', en: 'Donghun I-Tech · Full-time · insurance client' },
-    period: { ko: '2026.09 ~ 진행 중', en: 'Sep 2026 - In progress' },
-    role: { ko: '프론트엔드 단독', en: 'Sole frontend' },
-    tech: 'Next.js, React, TypeScript, styled-components',
-    summary: {
-      ko: '보험사에서 쓰는 인증 서버의 관리자 콘솔을 Next.js로 다시 만들고 있습니다. 사용자, 관리자, 감사 기록, 라이선스 화면을 맡았습니다. 외부 UI 라이브러리 없이 버튼, 표, 폼, 알림 같은 공용 컴포넌트를 직접 만들어 모든 화면에 씁니다.',
-      en: 'I am rebuilding the admin console of an authentication server used by an insurance company with Next.js. I own the user, admin, audit log, and license screens. Buttons, tables, forms, and alerts are my own shared components, with no external UI library.',
-    },
-    project: 'auth-console',
-    cases: [],
-  },
-  {
-    id: 'dh-homepage',
-    name: { ko: '회사 홈페이지 개편', en: 'Company website redesign' },
-    company: { ko: '동훈아이텍 · 정규직', en: 'Donghun I-Tech · Full-time' },
-    period: { ko: '2026.12 ~ 진행 중', en: 'Dec 2026 - In progress' },
-    role: { ko: '기획안, 디자인, 프론트엔드, 관리자 화면', en: 'Proposal, design, frontend, admin' },
-    tech: 'HTML, CSS, JavaScript',
-    summary: {
-      ko: '회사 홈페이지를 새로 만들고 있습니다. 시안 다섯 개를 만들어 비교했고, 지금은 다섯 번째 시안을 기준으로 다듬고 있습니다. 개발자가 아니어도 글, 메뉴, 메인 화면 구성을 고칠 수 있게 관리자 화면도 함께 만들었습니다. 관리자 화면은 사용성 점검표를 만들어 넓은 화면과 휴대폰에서 하나씩 확인했습니다.',
-      en: 'I am rebuilding the company website. I made five design drafts to compare and am now refining the fifth. I also built an admin so non-developers can edit posts, menus, and the main page layout, and checked it against a usability checklist on desktop and phone.',
-    },
-    project: 'dh-homepage',
-    cases: [],
-  },
-  {
     id: 'snapclub',
     name: { ko: 'SnapClub', en: 'SnapClub' },
     company: { ko: '호주 포토부스 브랜드 · 외주', en: 'Australian photo booth brand · Freelance' },
     period: { ko: '2026.04 ~ 2026.06, 이후 유지보수', en: 'Apr - Jun 2026, then maintenance' },
     role: { ko: '부스 앱, 관리자, 서버, 장비 연동, 서버 운영 · 2인 팀', en: 'Booth app, admin, server, devices, operations · team of 2' },
     tech: 'Electron, React, TypeScript, NestJS, PostgreSQL, C#, AWS EC2',
+    headline: { ko: '키오스크, 관리자, 서버를 다시 만들어 매장에서 운영 중', en: 'Kiosk, admin, and server rebuilt and running in stores' },
     summary: {
       ko: '실행 파일과 로그만 남은 기존 키오스크를 분석해 새로 만들었습니다. 카메라, 결제기, 프린터는 C# 프로그램이 제어하고 부스 앱과 통신합니다. 서버 운영과 매장 장애 대응까지 직접 했습니다.',
       en: 'I analyzed an old kiosk from its binaries and logs and rebuilt it. C# programs control the camera, payment terminal, and printer and talk to the booth app. I also ran the server and handled incidents in the stores.',
@@ -285,6 +258,7 @@ export const CAREER: CareerWork[] = [
     period: { ko: '2025.11 ~ 2026.03, 이후 유지보수', en: 'Nov 2025 - Mar 2026, then maintenance' },
     role: { ko: '프론트엔드 전체, 서버 일부 · 3인 팀', en: 'All frontend, part of the server · team of 3' },
     tech: 'React, TypeScript, Tailwind CSS, Spring Boot, MyBatis, PostgreSQL',
+    headline: { ko: '첫 로딩 파일 79% 감소, 결제 문제 2건 해결', en: 'Initial bundle cut by 79%, two payment bugs fixed' },
     summary: {
       ko: '공연, 레저, 숙박 티켓을 파는 서비스입니다. 쇼핑몰, 관리자, 현장 확인 화면을 React 앱 하나로 만들었습니다. 서버에서는 배너와 채널 관리, 현장 주문 관리 API와 결제 로직 일부를 맡았습니다.',
       en: 'A service selling event, leisure, and lodging tickets. I built the shop, admin, and on-site screens as one React app. On the server I worked on banner and channel management, on-site order APIs, and parts of the payment logic.',
@@ -309,6 +283,9 @@ export const CAREER: CareerWork[] = [
           ko: '첫 로딩 자바스크립트가 79% 줄었습니다 (2,648KB에서 562KB, gzip 기준 687KB에서 170KB).',
           en: 'Initial JavaScript dropped by 79% (2,648KB to 562KB, or 687KB to 170KB gzipped).',
         },
+        figures: [
+          { label: { ko: '첫 로딩 자바스크립트', en: 'Initial JavaScript' }, before: 2648, after: 562, unit: { ko: 'KB', en: 'KB' } },
+        ],
         post: 'react-page-refactoring',
       },
       {
@@ -356,8 +333,9 @@ export const CAREER: CareerWork[] = [
     name: { ko: '통인익스프레스 전자계약', en: 'Tongin Express e-contracts' },
     company: { ko: '이사 전문 브랜드 · 외주', en: 'Moving company · Freelance' },
     period: { ko: '2024.03 ~ 2024.08', en: 'Mar - Aug 2024' },
-    role: { ko: '프론트엔드 단독 · 3인 팀', en: 'Sole frontend · team of 3' },
+    role: { ko: '프론트엔드 1명 · 3인 팀 (백엔드 1, PM 1)', en: 'The one frontend developer · team of 3 (1 backend, 1 PM)' },
     tech: 'React, TypeScript, WebSocket',
+    headline: { ko: '계약 처리 25분에서 10분, 서명 완료율 52%에서 87%', en: 'Contract time 25 to 10 minutes, completion 52% to 87%' },
     summary: {
       ko: '영업사원이 현장에서 쓰던 종이 계약서를 태블릿 웹앱으로 바꿨습니다.',
       en: 'I replaced the paper contracts sales staff used on site with a tablet web app.',
@@ -378,8 +356,90 @@ export const CAREER: CareerWork[] = [
           ko: '처리 시간은 평균 10분으로 줄고, 서명 완료율은 87%로 올랐습니다.',
           en: 'Average time fell to 10 minutes, and completion rose to 87%.',
         },
+        figures: [
+          { label: { ko: '계약 한 건 처리 시간', en: 'Time per contract' }, before: 25, after: 10, unit: { ko: '분', en: ' min' } },
+          { label: { ko: '서명 완료율', en: 'Signing completion' }, before: 52, after: 87, unit: { ko: '%', en: '%' } },
+        ],
       },
     ],
+  },
+];
+
+/* 진행 중이고 아직 풀어 쓴 사례가 없는 일. 한 칸에 짧게 묶어 보여 준다. */
+export const ONGOING: CareerWork[] = [
+  {
+    id: 'hillmaru',
+    name: { ko: 'HILLMARU', en: 'HILLMARU' },
+    company: { ko: '동훈아이텍 · 정규직', en: 'Donghun I-Tech · Full-time' },
+    period: { ko: '2026 ~ 진행 중', en: '2026 - In progress' },
+    role: { ko: '요구사항 수집, 디자인, 프론트엔드', en: 'Requirements, design, frontend' },
+    tech: 'React, TypeScript, Figma',
+    headline: { ko: '현장 요구사항부터 시연까지 맡아 운영에 채택', en: 'From on-site requirements to the demo that got it adopted' },
+    stage: { ko: '시연 후 운영에 채택됐고, 이어서 개발하는 중', en: 'Adopted after the demo, development continues' },
+    summary: {
+      ko: '골프장 본사, 운영팀, 지점이 운영 제안과 매출을 함께 보고 결정하는 시스템입니다. 현장에 가서 요구사항을 듣고 화면 디자인, 개발, 시연까지 맡았고, 시연 후 실제 운영에 채택됐습니다. 결재 단계와 조직에 따라 보이는 지점과 할 수 있는 일이 달라지는 화면을 만들고 있습니다.',
+      en: 'A system where golf course headquarters, operations, and branches review proposals and sales together. I gathered requirements on site, then designed, built, and demoed it, and it was adopted for real operations. I am building screens where visible branches and allowed actions change by approval step and organization.',
+    },
+    project: 'hillmaru',
+    cases: [],
+  },
+  {
+    id: 'auth-console',
+    name: { ko: '인증 관리자 콘솔', en: 'Auth admin console' },
+    company: { ko: '동훈아이텍 · 정규직 · 고객사 보험사', en: 'Donghun I-Tech · Full-time · insurance client' },
+    period: { ko: '2026.09 ~ 진행 중', en: 'Sep 2026 - In progress' },
+    role: { ko: '프론트엔드', en: 'Frontend' },
+    tech: 'Next.js, React, TypeScript, styled-components',
+    headline: { ko: '관리자 콘솔을 Next.js로 다시 만드는 중', en: 'Rebuilding an admin console with Next.js' },
+    stage: { ko: '공용 컴포넌트와 주요 화면을 먼저 만든 단계', en: 'Shared components and the main screens are built first' },
+    summary: {
+      ko: '보험사에서 쓰는 인증 서버의 관리자 콘솔을 Next.js로 다시 만들고 있습니다. 사용자, 관리자, 감사 기록, 라이선스 화면을 맡았습니다. 외부 UI 라이브러리 없이 버튼, 표, 폼, 알림 같은 공용 컴포넌트를 직접 만들어 모든 화면에 씁니다.',
+      en: 'I am rebuilding the admin console of an authentication server used by an insurance company with Next.js. I own the user, admin, audit log, and license screens. Buttons, tables, forms, and alerts are my own shared components, with no external UI library.',
+    },
+    project: 'auth-console',
+    cases: [],
+  },
+  {
+    id: 'dh-homepage',
+    name: { ko: '회사 홈페이지 개편', en: 'Company website redesign' },
+    company: { ko: '동훈아이텍 · 정규직', en: 'Donghun I-Tech · Full-time' },
+    period: { ko: '2026.12 ~ 진행 중', en: 'Dec 2026 - In progress' },
+    role: { ko: '기획안, 디자인, 프론트엔드, 관리자 화면', en: 'Proposal, design, frontend, admin' },
+    tech: 'HTML, CSS, JavaScript',
+    headline: { ko: '시안 다섯 개와 관리자 화면까지 직접 제작', en: 'Five design drafts plus an admin, all built myself' },
+    stage: { ko: '다섯 번째 시안을 기준으로 다듬는 중', en: 'Refining the fifth draft' },
+    summary: {
+      ko: '회사 홈페이지를 새로 만들고 있습니다. 시안 다섯 개를 만들어 비교했고, 지금은 다섯 번째 시안을 기준으로 다듬고 있습니다. 개발자가 아니어도 글, 메뉴, 메인 화면 구성을 고칠 수 있게 관리자 화면도 함께 만들었습니다. 관리자 화면은 사용성 점검표를 만들어 넓은 화면과 휴대폰에서 하나씩 확인했습니다.',
+      en: 'I am rebuilding the company website. I made five design drafts to compare and am now refining the fifth. I also built an admin so non-developers can edit posts, menus, and the main page layout, and checked it against a usability checklist on desktop and phone.',
+    },
+    project: 'dh-homepage',
+    cases: [],
+  },
+];
+
+/* 같이 일하는 방식. 저장소의 문서, PR, 테스트에서 확인되는 것만 적는다. */
+export const TEAM_NOTES: AiNote[] = [
+  {
+    title: { ko: '기능마다 API 약속을 문서로 먼저 정합니다', en: 'We agree on each API in a document first' },
+    body: {
+      ko: 'PUUS는 네 명이 한 저장소에서 기능별 브랜치로 일합니다. 기능마다 API 모양을 적은 문서를 먼저 확정하고, 저는 그 문서대로 화면과 가짜 서버를 만듭니다. 서버가 완성되면 문서와 화면을 대조한 요청서를 받아 다른 부분을 고칩니다.',
+      en: 'On PUUS, four of us work in one repository on feature branches. Each feature starts with a document that fixes the API shape, and I build the screen and the mock from it. When the server is done, I get a review that compares the screen with the document and fix what differs.',
+    },
+  },
+  {
+    title: { ko: '고객 요청은 화면으로 만들어 확인받습니다', en: 'I turn client requests into screens to confirm them' },
+    body: {
+      ko: 'PUUS는 12월 고객사 방문 때 받은 요청 세 건(국가 표시, 긴 주소 보기와 복사, 화면 안 설명 문구)을 먼저 화면으로 만들어 검토받고 반영했습니다. HILLMARU는 현장에서 요구사항을 직접 듣고 시연했고, 시연 후 운영에 채택됐습니다.',
+      en: 'On PUUS, three requests from a client visit in December (country display, viewing and copying long addresses, in-screen help text) were built as screens first, reviewed, then shipped. On HILLMARU I gathered requirements on site and ran the demo that led to its adoption.',
+    },
+  },
+  {
+    title: { ko: 'PR로 합치고, 합치기 전에 자동으로 검사합니다', en: 'Changes merge through PRs with automatic checks' },
+    body: {
+      ko: 'SnapClub은 두 명이 PR로 코드를 합쳤습니다. PR을 올리면 서버 테스트, 관리자 화면 테스트, 부스 앱 타입 검사가 자동으로 돕니다. 테스트 파일은 50개이고 결제, 가격 계산, 프린터, 업로드 같은 부분을 확인합니다.',
+      en: 'On SnapClub, two of us merged through pull requests. Each PR runs the server tests, the admin tests, and a type check of the booth app. There are 50 test files covering payment, pricing, the printer, uploads, and more.',
+    },
+    project: 'snapclub',
   },
 ];
 

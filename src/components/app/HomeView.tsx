@@ -244,21 +244,6 @@ const Card = styled.li`
     display: block;
   }
 
-  .shot .blank {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 100%;
-    height: 100%;
-    padding: var(--k-space-4);
-    font-size: var(--k-text-xl);
-    font-weight: 700;
-    letter-spacing: -0.02em;
-    color: var(--k-text-weak);
-    text-align: center;
-    word-break: keep-all;
-  }
-
   .title {
     margin-top: var(--k-space-3);
     font-size: var(--k-text-lg);
@@ -288,6 +273,50 @@ const Card = styled.li`
   a:hover .title {
     text-decoration: underline;
     text-underline-offset: 4px;
+  }
+`;
+
+/* 표지가 아직 없는 진행 중인 일은 빈 카드 대신 글 목록으로 보여 준다 */
+const Ongoing = styled.div`
+  margin-top: var(--k-space-10);
+
+  h3 {
+    font-size: var(--k-text-sm);
+    font-weight: 600;
+    color: var(--k-text-weak);
+  }
+  ul {
+    list-style: none;
+    margin-top: var(--k-space-2);
+    border-top: 1px solid var(--k-line);
+  }
+  a {
+    display: grid;
+    grid-template-columns: 220px minmax(0, 1fr);
+    gap: var(--k-space-6);
+    padding: var(--k-space-4) 0;
+    border-bottom: 1px solid var(--k-line);
+    color: inherit;
+    text-decoration: none;
+  }
+  .title { font-size: 15px; font-weight: 700; word-break: keep-all; }
+  .meta {
+    margin-top: 2px;
+    font-size: var(--k-text-sm);
+    color: var(--k-text-weak);
+    word-break: keep-all;
+  }
+  .desc {
+    font-size: var(--k-text-md);
+    line-height: 1.65;
+    color: var(--k-text-sub);
+    word-break: keep-all;
+    text-wrap: pretty;
+  }
+  a:hover .title { text-decoration: underline; text-underline-offset: 4px; }
+
+  @media (max-width: 640px) {
+    a { grid-template-columns: 1fr; gap: var(--k-space-2); }
   }
 `;
 
@@ -346,7 +375,7 @@ const T = {
         tech: 'Spring Boot · NestJS · PostgreSQL',
       },
     ],
-    work: '실무 프로젝트', workNote: '커버 이미지도 직접 디자인했어요', moreWork: '개인 작업까지 보기',
+    work: '실무 프로젝트', workNote: '커버 이미지도 직접 디자인했어요', moreWork: '개인 작업까지 보기', ongoing: '진행 중',
     writing: '기술 글', moreWriting: '디자인 글까지 전체 보기',
   },
   en: {
@@ -385,7 +414,7 @@ const T = {
         tech: 'Spring Boot · NestJS · PostgreSQL',
       },
     ],
-    work: 'Client work', workNote: 'I designed the cover images too', moreWork: 'See personal work too',
+    work: 'Client work', workNote: 'I designed the cover images too', moreWork: 'See personal work too', ongoing: 'In progress',
     writing: 'Technical writing', moreWriting: 'All posts, including design',
   },
 };
@@ -398,20 +427,20 @@ const WORK: Record<string, { ko: { role: string; did: string }; en: { role: stri
     en: { role: 'Frontend · team of 5', did: 'I design and build the screens of this security asset management platform. I built 62 shared components, and it runs in production at Hyundai Mobis, Hyundai AutoEver and Hyundai Kefico.' },
   },
   puus: {
-    ko: { role: '프론트엔드 단독 · 진행 중', did: '통신사 보안팀이 쓰는 URL 차단 목록 관리 시스템이에요. 서버가 나오기 전에 가짜 서버로 화면을 먼저 만들고, 준비되는 대로 실제 서버에 연결하고 있어요.' },
-    en: { role: 'Sole frontend · in progress', did: 'A URL block list manager for a telecom security team. I built the screens against a mock API before the server existed and connect them to the real server as it lands.' },
+    ko: { role: '프론트엔드 · 4인 팀', did: '통신사 보안팀이 쓰는 URL 차단 목록 관리 시스템이에요. 기능마다 API를 문서로 먼저 정하고, 서버가 나오기 전에 가짜 서버로 화면을 먼저 만들고, 준비되는 대로 실제 서버에 연결하고 있어요.' },
+    en: { role: 'Frontend · team of 4', did: 'A URL block list manager for a telecom security team. We fix each API in a document first, and I built the screens against a mock API before the server existed and connect them to the real server as it lands.' },
   },
   hillmaru: {
-    ko: { role: '요구사항, 디자인, 프론트엔드 · 진행 중', did: '골프장 본사와 지점이 운영 제안과 매출을 함께 보는 시스템이에요. 현장에서 요구사항을 듣고 디자인, 개발, 시연까지 맡았고 실제 운영에 채택됐어요.' },
-    en: { role: 'Requirements, design, frontend · in progress', did: 'A system where golf course headquarters and branches review proposals and sales together. I gathered requirements on site, designed, built and demoed it, and it was adopted for real operations.' },
+    ko: { role: '요구사항, 디자인, 프론트엔드', did: '골프장 본사와 지점이 운영 제안과 매출을 함께 보는 시스템이에요. 현장에서 요구사항을 듣고 디자인, 개발, 시연까지 맡았고 실제 운영에 채택됐어요.' },
+    en: { role: 'Requirements, design, frontend', did: 'A system where golf course headquarters and branches review proposals and sales together. I gathered requirements on site, designed, built and demoed it, and it was adopted for real operations.' },
   },
   'auth-console': {
-    ko: { role: '프론트엔드 단독 · 진행 중', did: '보험사에서 쓰는 인증 서버의 관리자 콘솔을 Next.js로 다시 만들고 있어요. 버튼, 표, 폼 같은 공용 컴포넌트도 직접 만들었어요.' },
-    en: { role: 'Sole frontend · in progress', did: 'I am rebuilding the admin console of an authentication server used by an insurance company with Next.js, including my own shared buttons, tables and forms.' },
+    ko: { role: '프론트엔드', did: '보험사에서 쓰는 인증 서버의 관리자 콘솔을 Next.js로 다시 만들고 있어요. 버튼, 표, 폼 같은 공용 컴포넌트도 직접 만들었어요.' },
+    en: { role: 'Frontend', did: 'I am rebuilding the admin console of an authentication server used by an insurance company with Next.js, including my own shared buttons, tables and forms.' },
   },
   'dh-homepage': {
-    ko: { role: '기획안, 디자인, 프론트엔드 · 진행 중', did: '회사 홈페이지를 새로 만들고 있어요. 시안 다섯 개를 만들어 비교했고, 개발자가 아니어도 내용을 고칠 수 있게 관리자 화면도 만들었어요.' },
-    en: { role: 'Proposal, design, frontend · in progress', did: 'I am rebuilding the company website. I made five drafts to compare and built an admin so non-developers can edit the content.' },
+    ko: { role: '기획안, 디자인, 프론트엔드', did: '회사 홈페이지를 새로 만들고 있어요. 시안 다섯 개를 만들어 비교했고, 개발자가 아니어도 내용을 고칠 수 있게 관리자 화면도 만들었어요.' },
+    en: { role: 'Proposal, design, frontend', did: 'I am rebuilding the company website. I made five drafts to compare and built an admin so non-developers can edit the content.' },
   },
   snapclub: {
     ko: { role: '풀스택 · 2인 팀', did: '실행 파일과 로그만 남은 WPF 키오스크를 분석해 Electron과 NestJS로 다시 만들었어요. 부스 앱, 관리자 화면, 서버를 맡았어요.' },
@@ -422,11 +451,11 @@ const WORK: Record<string, { ko: { role: string; did: string }; en: { role: stri
     en: { role: 'Fullstack · team of 3', did: 'I built the shop, admin and on-site manager systems as one React app, plus part of the Spring Boot server. Code splitting cut the initial bundle from 2,648KB to 562KB.' },
   },
   'tongin-express': {
-    ko: { role: '프론트엔드 단독 · 3인 팀', did: '종이 계약서를 태블릿 웹앱으로 바꿨어요. 고객이 문자로 받은 링크에서 서명하면 영업사원 화면에 바로 반영되게 만들었어요.' },
-    en: { role: 'Sole frontend · team of 3', did: 'I moved paper contracts to a tablet web app. When a customer signs from the SMS link, the sales rep sees it on screen right away.' },
+    ko: { role: '프론트엔드 · 3인 팀', did: '종이 계약서를 태블릿 웹앱으로 바꿨어요. 고객이 문자로 받은 링크에서 서명하면 영업사원 화면에 바로 반영되게 만들었어요.' },
+    en: { role: 'Frontend · team of 3', did: 'I moved paper contracts to a tablet web app. When a customer signs from the SMS link, the sales rep sees it on screen right away.' },
   },
 };
-const WORK_ORDER = ['keyrke', 'puus', 'hillmaru', 'snapclub', 'winnticket', 'auth-console', 'dh-homepage', 'tongin-express'];
+const WORK_ORDER = ['keyrke', 'snapclub', 'winnticket', 'tongin-express', 'puus', 'hillmaru', 'auth-console', 'dh-homepage'];
 
 // 홈에는 개발 글 중 문제를 풀어 간 글을 먼저 보여 준다
 const FEATURED_POSTS = ['api-mismatch-usememo-crash', 'css-print-layer-conflict', 'react-page-refactoring'];
@@ -449,6 +478,9 @@ export default function HomeView() {
       const ib = WORK_ORDER.indexOf(b.id);
       return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib);
     });
+  // 표지가 있으면 카드로, 아직 없으면 아래 "진행 중" 목록으로
+  const shipped = work.filter(p => p.image);
+  const ongoing = work.filter(p => !p.image);
 
   // 고른 글 3개에 최신 개발 글을 더해 6개. 3열이든 2열이든 빈칸 없이 채워진다
   const featured = FEATURED_POSTS
@@ -503,15 +535,13 @@ export default function HomeView() {
           <Link href="/projects">{t.moreWork}</Link>
         </Head>
         <WorkGrid>
-          {work.map((p, i) => {
+          {shipped.map((p, i) => {
             const copy = WORK[p.id]?.[language];
             return (
               <Card key={p.id} style={{ animationDelay: `${i * 40}ms` }}>
                 <Link href={`/projects/${p.id}`}>
                   <div className="shot">
-                    {p.image
-                      ? <img src={p.image} alt="" loading="lazy" />
-                      : <span className="blank" aria-hidden="true">{shortName(p.title[language])}</span>}
+                    <img src={p.image} alt="" loading="lazy" />
                   </div>
                   <div className="title">{shortName(p.title[language])}</div>
                   <div className="meta">
@@ -523,6 +553,27 @@ export default function HomeView() {
             );
           })}
         </WorkGrid>
+        {ongoing.length > 0 && (
+          <Ongoing>
+            <h3>{t.ongoing}</h3>
+            <ul>
+              {ongoing.map(p => {
+                const copy = WORK[p.id]?.[language];
+                return (
+                  <li key={p.id}>
+                    <Link href={`/projects/${p.id}`}>
+                      <div>
+                        <div className="title">{shortName(p.title[language])}</div>
+                        {copy && <div className="meta">{copy.role}</div>}
+                      </div>
+                      <div className="desc">{copy ? copy.did : p.description[language]}</div>
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
+          </Ongoing>
+        )}
       </Section>
 
       <Section>
