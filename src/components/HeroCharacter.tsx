@@ -13,7 +13,7 @@ const LINES = {
   ko: [
     '안녕하세요!',
     '허정연입니다',
-    '프론트엔드 개발자예요',
+    '4년 차 프론트엔드예요',
     '디자인도 해요',
     '커버도 제가 만들었어요',
     '천천히 둘러보세요',
@@ -23,7 +23,7 @@ const LINES = {
   en: [
     'Hello!',
     "I'm JeongYeon",
-    "I'm a frontend developer",
+    'Frontend dev, 4th year',
     'I design too',
     'I made the covers',
     'Take your time',

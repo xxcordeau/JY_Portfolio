@@ -77,7 +77,7 @@ const Intro = styled.section`
     line-height: 1.75;
     color: var(--k-text-sub);
     word-break: keep-all;
-    text-wrap: balance;
+    text-wrap: pretty;
   }
 
   p + p { margin-top: var(--k-space-3); }
@@ -345,15 +345,16 @@ const T = {
     name: '허정연',
     p1: (
       <>
-        동훈아이텍에서 <strong>보안 자산관리 플랫폼 Keyrke</strong>의 프론트엔드를 맡고 있어요.
-        시각디자인을 전공하고 웹 퍼블리셔로 일을 시작해서, 화면을 만드는 일과 디자인하는 일을 같이 해요.
+        4년 차 프론트엔드 개발자예요.<br />
+        동훈아이텍에서 <strong>보안 자산관리 플랫폼 Keyrke</strong>의 화면을
+        처음 설계부터 납품까지 혼자 맡았고, 지금 현대모비스를 비롯한 세 곳에서 쓰이고 있어요.
+        시각디자인을 전공해서 화면 디자인도 직접 해요.
       </>
     ),
     p2: (
       <>
-        올해는 골프장 운영 시스템 <strong>GOOS</strong>를 현장 요구사항 수집부터 시연까지 맡았고,
-        시연 후 실제 운영에 채택됐어요. 호주 멜버른 포토부스 <strong>SnapClub</strong>의 키오스크도
-        다시 만들었고, 지금 3호점까지 열어 운영 중이에요.
+        골프장 운영 시스템 <strong>GOOS</strong>는 현장 요구사항 수집부터 시연까지 맡아 실제 운영에 채택됐어요.
+        호주 멜버른 포토부스 <strong>SnapClub</strong>의 키오스크는 새로 만들어 지금 3호점까지 운영 중이에요.
       </>
     ),
     contact: '연락하기',
@@ -385,13 +386,15 @@ const T = {
     name: 'Heo JeongYeon',
     p1: (
       <>
-        I build the frontend of <strong>Keyrke</strong>, a security asset management platform at Donghun ITech.
-        I studied visual design and started out as a web publisher, so I design screens as well as build them.
+        I am a frontend developer in my fourth year.<br />
+        At Donghun ITech I built the frontend of <strong>Keyrke</strong>,
+        a security asset management platform, on my own from first design to delivery. It now runs at three
+        companies including Hyundai Mobis. I studied visual design, so I design the screens too.
       </>
     ),
     p2: (
       <>
-        This year I took the golf course operations system <strong>GOOS</strong> from on-site requirements to a
+        I took the golf course operations system <strong>GOOS</strong> from on-site requirements to a
         live demo, and it was adopted for real operations. I also rebuilt the kiosk for <strong>SnapClub</strong>,
         a self photo booth brand in Melbourne, and it now runs in three stores.
       </>
