@@ -131,13 +131,13 @@ export const experiences: Experience[] = [
       en: "SnapClub (Australia)",
     },
     position: {
-      ko: "풀스택 엔지니어 (프리랜서 · 야간/주말)",
-      en: "Fullstack Engineer (Freelance · nights & weekends)",
+      ko: "풀스택 엔지니어 (프리랜서)",
+      en: "Fullstack Engineer (Freelance)",
     },
     period: "2026.04 - 2026.06",
     description: {
-      ko: "호주 멜버른 포토부스 브랜드의 레거시 WPF 시스템을 Electron + React + NestJS로 다시 만들었습니다. 현재 호주 매장 부스에서 실제 운영 중입니다. 동훈아이텍 재직과 병행해 야간·주말 시간에 진행했습니다.",
-      en: "Rebuilt an Australian photo booth brand's legacy WPF system with Electron + React + NestJS. Now running in their stores. Worked nights and weekends alongside my full-time role at Donghun I-Tech.",
+      ko: "호주 멜버른 포토부스 브랜드의 레거시 WPF 시스템을 Electron + React + NestJS로 다시 만들었습니다. 현재 호주 매장 부스에서 실제 운영 중입니다.",
+      en: "Rebuilt an Australian photo booth brand's legacy WPF system with Electron + React + NestJS. Now running in their stores.",
     },
     achievements: {
       ko: [
@@ -166,13 +166,13 @@ export const experiences: Experience[] = [
       en: "WinnTicket Co., Ltd.",
     },
     position: {
-      ko: "풀스택 엔지니어 (프리랜서 · 야간/주말)",
-      en: "Fullstack Engineer (Freelance · nights & weekends)",
+      ko: "풀스택 엔지니어 (프리랜서)",
+      en: "Fullstack Engineer (Freelance)",
     },
     period: "2025.11 - 2026.03",
     description: {
-      ko: "공연·레저·숙박 티켓을 파는 커머스 플랫폼을 풀스택으로 개발했습니다. 쇼핑몰, 관리자 대시보드, 현장 검증 시스템까지 3개를 단일 React 앱으로 만들었습니다. 동훈아이텍 재직과 병행해 야간·주말 시간에 진행했습니다.",
-      en: "Built a ticket commerce platform end to end — storefront, admin dashboard, and on-site verification as one React app. Worked nights and weekends alongside my full-time role at Donghun I-Tech.",
+      ko: "공연·레저·숙박 티켓을 파는 커머스 플랫폼을 풀스택으로 개발했습니다. 쇼핑몰, 관리자 대시보드, 현장 검증 시스템까지 3개를 단일 React 앱으로 만들었습니다.",
+      en: "Built a ticket commerce platform end to end — storefront, admin dashboard, and on-site verification as one React app.",
     },
     achievements: {
       ko: [
@@ -199,13 +199,13 @@ export const experiences: Experience[] = [
       en: "Tongin Express",
     },
     position: {
-      ko: "프론트엔드 개발자 (프리랜서 · 야간/주말)",
-      en: "Frontend Developer (Freelance · nights & weekends)",
+      ko: "프론트엔드 개발자 (프리랜서)",
+      en: "Frontend Developer (Freelance)",
     },
     period: "2025.03 - 2025.08",
     description: {
-      ko: "이전에 근무했던 통인익스프레스에서 다시 의뢰를 받아, 오프라인 종이 계약을 아이패드 웹앱으로 옮기는 프로젝트를 단독으로 개발했습니다. 동훈아이텍 재직과 병행해 야간·주말 시간에 진행했습니다.",
-      en: "Came back to Tongin Express as a contractor to move their paper contract process onto an iPad web app, building the frontend solo. Worked nights and weekends alongside my full-time role at Donghun I-Tech.",
+      ko: "이전에 근무했던 통인익스프레스에서 다시 의뢰를 받아, 오프라인 종이 계약을 아이패드 웹앱으로 옮기는 프로젝트를 단독으로 개발했습니다.",
+      en: "Came back to Tongin Express as a contractor to move their paper contract process onto an iPad web app, building the frontend solo.",
     },
     achievements: {
       ko: [

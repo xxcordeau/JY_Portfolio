@@ -1,6 +1,6 @@
 'use client';
 
-import { createContext, useContext, useState, type ReactNode } from 'react';
+import { createContext, useContext, useEffect, useState, type ReactNode } from 'react';
 
 interface LanguageContextType {
   language: 'ko' | 'en';
@@ -11,6 +11,11 @@ const LanguageContext = createContext<LanguageContextType | null>(null);
 
 export function LanguageProvider({ children }: { children: ReactNode }) {
   const [language, setLanguage] = useState<'ko' | 'en'>('ko');
+
+  // 주소 끝에 ?lang=en 을 붙이면 영어로 연다. 영어 이력서 링크를 바로 보낼 수 있다
+  useEffect(() => {
+    if (new URLSearchParams(window.location.search).get('lang') === 'en') setLanguage('en');
+  }, []);
 
   const toggleLanguage = () => setLanguage(prev => prev === 'ko' ? 'en' : 'ko');
 
