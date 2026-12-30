@@ -7,6 +7,7 @@ import { ArrowRight, Download } from 'lucide-react';
 import { useLanguage } from '../../contexts/LanguageContext';
 import Footer from '../Footer';
 import { useProjects } from '../../hooks/useProjects';
+import { AWARDS } from '../../data/awards';
 import { AI_NOTES, CAREER, ONGOING, TEAM_NOTES, type AiNote, type CareerCase, type CareerDiagram, type CareerFigure } from './careerData';
 
 /* 기술경력: /career/
@@ -30,6 +31,7 @@ const T = {
     overview: '한눈에 보기', stage: '지금 단계', before: '전', after: '후',
     ongoing: '진행 중인 다른 일', ongoingSub: '지금 만들고 있어 짧게 적었습니다',
     team: '같이 일하는 방식', teamSub: '문서, PR, 테스트로 맞추는 일',
+    awards: '수상', awardsSub: '회사에서 받은 평가',
   },
   en: {
     title: 'Technical experience',
@@ -43,6 +45,7 @@ const T = {
     overview: 'At a glance', stage: 'Status', before: 'Before', after: 'After',
     ongoing: 'Other work in progress', ongoingSub: 'Still being built, so kept short',
     team: 'How I work with a team', teamSub: 'Aligning through documents, PRs, and tests',
+    awards: 'Awards', awardsSub: 'Recognition at work',
   },
 };
 
@@ -685,6 +688,21 @@ export default function Career() {
               </li>
             ))}
           </Brief>
+        </Work>
+
+        <Work id="awards">
+          <Side>
+            <h2>{t.awards}</h2>
+            <p>{t.awardsSub}</p>
+          </Side>
+          <Notes>
+            {AWARDS.map(a => (
+              <li key={a.when}>
+                <h3>{a.title[lang]}</h3>
+                <p>{a.by[lang]} · {a.when}</p>
+              </li>
+            ))}
+          </Notes>
         </Work>
 
         <Work id="team">

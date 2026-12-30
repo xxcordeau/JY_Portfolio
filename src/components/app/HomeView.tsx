@@ -355,6 +355,7 @@ const T = {
       <>
         골프장 운영 시스템 <strong>GOOS</strong>는 현장 요구사항 수집부터 시연까지 맡아 실제 운영에 채택됐어요.
         호주 멜버른 포토부스 <strong>SnapClub</strong>의 키오스크는 새로 만들어 지금 3호점까지 운영 중이에요.
+        2026년에는 회사에서 기술부문 우수성과자와 미래인재상에 뽑혔어요.
       </>
     ),
     contact: '연락하기',
@@ -387,7 +388,7 @@ const T = {
     p1: (
       <>
         I am a frontend developer in my fourth year.<br />
-        At Donghun ITech I built the frontend of <strong>Keyrke</strong>,
+        At Donghun I-Tech I built the frontend of <strong>Keyrke</strong>,
         a security asset management platform, on my own from first design to delivery. It now runs at three
         companies including Hyundai Mobis. I studied visual design, so I design the screens too.
       </>
@@ -396,7 +397,8 @@ const T = {
       <>
         I took the golf course operations system <strong>GOOS</strong> from on-site requirements to a
         live demo, and it was adopted for real operations. I also rebuilt the kiosk for <strong>SnapClub</strong>,
-        a self photo booth brand in Melbourne, and it now runs in three stores.
+        a self photo booth brand in Melbourne, and it now runs in three stores. In 2026 my company named me
+        a top performer in technology and gave me its Future Talent Award.
       </>
     ),
     contact: 'Contact',

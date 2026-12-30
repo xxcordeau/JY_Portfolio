@@ -9,9 +9,10 @@ import { useAbout } from '../../hooks/useAbout';
 import { useProjects } from '../../hooks/useProjects';
 import { useSiteSettings } from '../../hooks/useSiteSettings';
 import type { Skill, Experience } from '../../data/aboutData';
+import { AWARDS } from '../../data/awards';
 
 /* 이력서: /resume/
-   처음 몇 초 안에 읽히는 순서로 둔다: 이름과 연락처, 소개, 경력, 외주, AI 활용, 기술, 개인 프로젝트, 학력.
+   처음 몇 초 안에 읽히는 순서로 둔다: 이름과 연락처, 소개, 경력, 수상, 외주, AI 활용, 기술, 개인 프로젝트, 학력.
    프로젝트를 길게 설명하는 일은 기술경력(/career)과 프로젝트 페이지가 맡는다.
    경력, 학력, 기술, 프로젝트는 관리자에서 고치는 데이터를 그대로 읽어서, 고치면 이력서도 같이 바뀐다.
    "PDF로 저장"은 브라우저 인쇄 창을 열고, 인쇄용 스타일이 A4 두 쪽에 맞춰 준다. */
@@ -62,6 +63,7 @@ const T = {
     experience: '경력',
     experienceNote: '문제와 해결 과정은',
     ongoing: '진행 중',
+    awards: '수상',
     freelance: '외주 프로젝트',
     ai: 'AI 활용',
     aiNote: '자세한 내용은',
@@ -89,6 +91,7 @@ const T = {
     experience: 'Experience',
     experienceNote: 'Problems and how I solved them:',
     ongoing: 'In progress',
+    awards: 'Awards',
     freelance: 'Freelance',
     ai: 'Working with AI',
     aiNote: 'More at',
@@ -657,6 +660,21 @@ export default function Resume() {
                 {entries(jobs)}
               </Section>
             )}
+
+            <Section className="keep">
+              <h2>{t.awards}</h2>
+              <Rows>
+                {AWARDS.map(a => (
+                  <Row key={a.when}>
+                    <div className="key">{period(a.when, lang)}</div>
+                    <div className="val">
+                      <b>{a.title[lang]}</b>
+                      <em>{a.by[lang]}</em>
+                    </div>
+                  </Row>
+                ))}
+              </Rows>
+            </Section>
 
             {gigs.length > 0 && (
               <Section>
