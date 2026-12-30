@@ -1,13 +1,13 @@
 'use client';
 
-import { useEffect } from 'react';
+import { Fragment, useEffect } from 'react';
 import Link from 'next/link';
 import styled, { createGlobalStyle } from 'styled-components';
-import { Download } from 'lucide-react';
+import { ArrowRight, Download } from 'lucide-react';
 import { useLanguage } from '../../contexts/LanguageContext';
 import Footer from '../Footer';
 import { useProjects } from '../../hooks/useProjects';
-import { AI_NOTES, CAREER, ONGOING, TEAM_NOTES, type AiNote, type CareerCase, type CareerFigure } from './careerData';
+import { AI_NOTES, CAREER, ONGOING, TEAM_NOTES, type AiNote, type CareerCase, type CareerDiagram, type CareerFigure } from './careerData';
 
 /* 기술경력: /career/
    이력서가 "무엇을 했나"라면 여기는 "왜 그렇게 했나"를 적는다.
@@ -28,7 +28,7 @@ const T = {
     name: '허정연 · 프론트엔드 개발자',
     ai: 'AI와 일하는 방식', aiSub: '맡기는 일과 직접 확인하는 일',
     overview: '한눈에 보기', stage: '지금 단계', before: '전', after: '후',
-    ongoing: '진행 중인 다른 일', ongoingSub: '사례는 끝난 뒤에 정리합니다',
+    ongoing: '진행 중인 다른 일', ongoingSub: '지금 만들고 있어 짧게 적었습니다',
     team: '같이 일하는 방식', teamSub: '문서, PR, 테스트로 맞추는 일',
   },
   en: {
@@ -41,7 +41,7 @@ const T = {
     name: 'Heo JeongYeon · Frontend Developer',
     ai: 'How I work with AI', aiSub: 'What I delegate and what I check myself',
     overview: 'At a glance', stage: 'Status', before: 'Before', after: 'After',
-    ongoing: 'Other work in progress', ongoingSub: 'Case notes will follow once they ship',
+    ongoing: 'Other work in progress', ongoingSub: 'Still being built, so kept short',
     team: 'How I work with a team', teamSub: 'Aligning through documents, PRs, and tests',
   },
 };
@@ -238,6 +238,65 @@ const Figures = styled.div`
     break-inside: avoid;
     p, .row { font-size: 8pt; }
     .bar { height: 6pt; }
+  }
+`;
+
+/* 구조 그림: 선 하나짜리 상자와 화살표만 쓴다. 좁은 화면에서는 위에서 아래로 */
+const Diagram = styled.figure`
+  margin: var(--k-space-4) 0 0 calc(64px + var(--k-space-3));
+
+  figcaption {
+    font-size: var(--k-text-sm);
+    color: var(--k-text-weak);
+  }
+  .flow {
+    display: flex;
+    align-items: stretch;
+    gap: var(--k-space-2);
+    margin-top: var(--k-space-2);
+  }
+  .col {
+    flex: 1 1 0;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: var(--k-space-2);
+  }
+  .node {
+    padding: 10px var(--k-space-3);
+    border: 1px solid var(--k-line-strong);
+    border-radius: var(--k-radius);
+    background: var(--k-bg);
+    line-height: 1.45;
+    word-break: keep-all;
+  }
+  .node.strong { border-color: var(--k-text); }
+  .node b { display: block; font-size: var(--k-text-md); font-weight: 700; }
+  .node span { display: block; margin-top: 1px; font-size: var(--k-text-sm); color: var(--k-text-sub); }
+  .arrow {
+    flex: none;
+    align-self: center;
+    width: 16px;
+    height: 16px;
+    color: var(--k-text-weak);
+  }
+
+  @media (max-width: 640px) {
+    margin-left: 0;
+    .flow { flex-direction: column; }
+    .arrow { transform: rotate(90deg); }
+  }
+  @media print {
+    margin: 4pt 0 0 40pt;
+    break-inside: avoid;
+    figcaption { font-size: 8pt; }
+    .flow { gap: 4pt; margin-top: 3pt; }
+    .col { gap: 3pt; }
+    .node { padding: 3pt 6pt; line-height: 1.35; }
+    .node b { font-size: 8.6pt; }
+    .node span { font-size: 7.8pt; }
+    .arrow { width: 9pt; height: 9pt; }
   }
 `;
 
@@ -476,6 +535,29 @@ function Bars({ f, lang, t }: { f: CareerFigure; lang: 'ko' | 'en'; t: { before:
   );
 }
 
+function Flow({ d, lang }: { d: CareerDiagram; lang: 'ko' | 'en' }) {
+  return (
+    <Diagram>
+      <figcaption>{d.caption[lang]}</figcaption>
+      <div className="flow">
+        {d.steps.map((col, i) => (
+          <Fragment key={i}>
+            {i > 0 && <ArrowRight className="arrow" aria-hidden="true" />}
+            <div className="col">
+              {col.map(n => (
+                <div key={n.label.ko} className={n.strong ? 'node strong' : 'node'}>
+                  <b>{n.label[lang]}</b>
+                  {n.note && <span>{n.note[lang]}</span>}
+                </div>
+              ))}
+            </div>
+          </Fragment>
+        ))}
+      </div>
+    </Diagram>
+  );
+}
+
 function NoteList({ notes, lang, at, more }: { notes: AiNote[]; lang: 'ko' | 'en'; at: string; more: string }) {
   return (
     <Notes>
@@ -579,6 +661,7 @@ export default function Career() {
                       {c.figures.map(f => <Bars key={f.label.ko} f={f} lang={lang} t={t} />)}
                     </Figures>
                   )}
+                  {c.diagram && <Flow d={c.diagram} lang={lang} />}
                   {c.post && <Link className="no-print" href={`/blog/${c.post}?from=career&at=${w.id}`}>{t.post}</Link>}
                 </Case>
               ))}

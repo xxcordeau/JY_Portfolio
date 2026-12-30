@@ -349,7 +349,7 @@ const T = {
     ),
     p2: (
       <>
-        올해는 골프장 운영 시스템 <strong>HILLMARU</strong>를 현장 요구사항 수집부터 시연까지 맡았고,
+        올해는 골프장 운영 시스템 <strong>GOOS</strong>를 현장 요구사항 수집부터 시연까지 맡았고,
         시연 후 실제 운영에 채택됐어요. 호주 멜버른 포토부스 <strong>SnapClub</strong>의 키오스크도
         다시 만들어 지금 매장에서 운영 중이에요.
       </>
@@ -366,7 +366,7 @@ const T = {
       },
       {
         title: '복잡한 관리 화면',
-        desc: '노드가 500개 넘는 조직도 트리(Keyrke), 결재 단계에 따라 보이는 지점과 권한이 달라지는 운영 화면(HILLMARU)처럼 관리 화면에서 까다로운 부분을 만들어 왔어요.',
+        desc: '노드가 500개 넘는 조직도 트리(Keyrke), 결재 단계에 따라 보이는 지점과 권한이 달라지는 운영 화면(GOOS)처럼 관리 화면에서 까다로운 부분을 만들어 왔어요.',
         tech: 'Vue 3 · Nuxt 3 · React',
       },
       {
@@ -388,7 +388,7 @@ const T = {
     ),
     p2: (
       <>
-        This year I took the golf course operations system <strong>HILLMARU</strong> from on-site requirements to a
+        This year I took the golf course operations system <strong>GOOS</strong> from on-site requirements to a
         live demo, and it was adopted for real operations. I also rebuilt the kiosk for <strong>SnapClub</strong>,
         a self photo booth brand in Melbourne, and it runs in their stores today.
       </>
@@ -405,7 +405,7 @@ const T = {
       },
       {
         title: 'Complex admin screens',
-        desc: 'Org-chart trees with 500+ nodes (Keyrke) and operations screens where visible branches and permissions change by approval step (HILLMARU): the hard parts of admin screens.',
+        desc: 'Org-chart trees with 500+ nodes (Keyrke) and operations screens where visible branches and permissions change by approval step (GOOS): the hard parts of admin screens.',
         tech: 'Vue 3 · Nuxt 3 · React',
       },
       {

@@ -11,6 +11,18 @@ export interface CareerFigure {
   unit: Text;
 }
 
+/* 구조 그림. 왼쪽에서 오른쪽으로 읽는 칸들이고, 한 칸에 상자가 여러 개 들어갈 수 있다.
+   회사 화면을 싣지 못하는 사례에서 화면 대신 구조를 보여 준다. */
+export interface DiagramNode {
+  label: Text;
+  note?: Text;
+  strong?: boolean; // 이 사례의 핵심 상자
+}
+export interface CareerDiagram {
+  caption: Text;
+  steps: DiagramNode[][];
+}
+
 export interface CareerCase {
   title: Text;
   problem: Text;
@@ -18,6 +30,7 @@ export interface CareerCase {
   solution: Text;
   result: Text;
   figures?: CareerFigure[];
+  diagram?: CareerDiagram;
   post?: string; // 자세히 쓴 블로그 글 id
 }
 
@@ -43,7 +56,7 @@ export const CAREER: CareerWork[] = [
     period: { ko: '2023.08 ~ 현재', en: 'Aug 2023 - Present' },
     role: { ko: '프론트엔드 1명 · 5인 팀 (백엔드 3, PM 1)', en: 'The one frontend developer · team of 5 (3 backend, 1 PM)' },
     tech: 'Vue 3, Nuxt 3, TypeScript, Ant Design Vue',
-    headline: { ko: '공통 컴포넌트 62종을 만들어 납품, 현대모비스 등 3곳에서 운영 중', en: '62 shared components, delivered and running at three Hyundai companies' },
+    headline: { ko: '기업 보안 관리 솔루션입니다. 현대모비스 등 3곳에 납품했습니다.', en: 'A security management product for companies. Delivered to three Hyundai companies.' },
     summary: {
       ko: '기업의 단말기와 보안 정책을 관리하는 솔루션입니다. 백엔드 3명, PM 1명과 일하는 5인 팀에서 처음 설계부터 납품까지 프론트엔드를 맡았고, 공통 컴포넌트 62종을 만들어 모든 화면에 썼습니다. 현대모비스, 현대오토에버, 현대케피코에서 운영 중입니다.',
       en: 'A product for managing company devices and security policies. On a team of five (3 backend, 1 PM) I owned the frontend from first design to delivery, with 62 shared components used on every screen. It runs in production at Hyundai Mobis, Hyundai AutoEver, and Hyundai Kefico.',
@@ -113,63 +126,16 @@ export const CAREER: CareerWork[] = [
     ],
   },
   {
-    id: 'puus',
-    name: { ko: 'PUUS', en: 'PUUS' },
-    company: { ko: '동훈아이텍 · 정규직 · 고객사 통신사', en: 'Donghun I-Tech · Full-time · telecom client' },
-    period: { ko: '2026.11 ~ 진행 중', en: 'Nov 2026 - In progress' },
-    role: { ko: '프론트엔드 1명 · 4인 팀', en: 'The one frontend developer · team of 4' },
-    tech: 'React, TypeScript, Vite, TanStack Query, Radix UI',
-    headline: { ko: '서버보다 먼저 화면을 만들고, 기능별로 실제 서버에 연결', en: 'Screens built ahead of the server, then connected feature by feature' },
-    stage: { ko: '1차 화면을 고객사 환경에 설치했고, 2차 화면을 실제 서버에 연결하는 중', en: 'Phase 1 is installed at the client. Phase 2 screens are being connected to the real server' },
-    summary: {
-      ko: '통신사 보안팀이 보안 장비에 내려보낼 URL 차단 목록을 관리하는 시스템입니다. 기존 시스템을 새로 만드는 일이고, 네 명이 한 저장소에서 일하며 저는 프론트엔드를 맡았습니다. URL 관리, 변경 기록, 사용자 관리, 2단계 인증, 접속 IP 제한 화면을 한국어와 영어로 만들고 있습니다.',
-      en: 'A system a telecom security team uses to manage the URL block lists sent to its security devices. It replaces an existing system. Four of us work in one repository, and I own the frontend. I am building URL management, change history, user management, two-factor sign-in, and IP allowlist screens in Korean and English.',
-    },
-    project: 'puus',
-    cases: [
-      {
-        title: { ko: '서버가 나오기 전에 화면을 먼저 만든 방법', en: 'Building screens before the server existed' },
-        problem: {
-          ko: '서버와 화면 개발이 같은 날 시작했습니다. 화면을 만들 때 부를 API가 없었습니다.',
-          en: 'Server and frontend work started on the same day, so there was no API to call while building screens.',
-        },
-        solution: {
-          ko: '데이터 모양을 문서로 먼저 정했습니다. 화면은 api 객체 하나만 부르게 하고, 그 뒤에 가짜 서버(목 API)와 실제 서버를 같은 모양으로 두었습니다. 연결 실패나 잠긴 계정 같은 상황도 가짜 서버에서 만들어 볼 수 있게 했습니다.',
-          en: 'We agreed on the data shapes in documents first. Screens call a single api object, with a mock API and the real API behind it in the same shape. The mock can also produce failures such as a lost connection or a locked account.',
-        },
-        result: {
-          ko: '11월 30일에 가짜 서버로 1차와 2차 화면을 만들었고, 12월 4일부터 준비된 기능 순서대로 실제 서버에 연결했습니다. 연결할 때는 화면 코드를 그대로 두고 메뉴 표시만 바꿉니다. 실패 화면도 서버 없이 미리 확인했습니다.',
-          en: 'The phase 1 and 2 screens were built on the mock by November 30, and from December 4 they were connected to the real server as each feature landed. Connecting keeps the screen code and flips one menu flag. Failure screens were checked ahead of time without a server.',
-        },
-      },
-      {
-        title: { ko: '1차와 2차 배포를 같은 코드로 내보내기', en: 'Shipping phase 1 and phase 2 from one codebase' },
-        problem: {
-          ko: '1차는 기존 시스템과 함께 돌리는 읽기 전용이고, 2차에서 등록과 수정이 열립니다. 같은 화면이 두 가지 모습으로 나가야 했습니다.',
-          en: 'Phase 1 is read-only and runs next to the old system. Phase 2 opens create and edit. The same screens had to ship in two forms.',
-        },
-        solution: {
-          ko: '배포 차수를 빌드 설정 한 곳에서 정하게 했습니다. 아직 서버가 없는 화면은 메뉴와 주소에서 함께 빠집니다. 버튼을 보여줄지는 역할과 운영 모드를 보는 권한 함수 한 곳에서 판단합니다.',
-          en: 'The phase is set in one build setting. Screens without a server yet are removed from both the menu and the routes. Whether a button shows is decided in one permission function that reads the role and the operating mode.',
-        },
-        result: {
-          ko: '코드 하나에서 1차 빌드, 2차 빌드, 시연용 빌드를 만듭니다. 화면마다 조건문을 따로 넣지 않습니다.',
-          en: 'One codebase produces the phase 1 build, the phase 2 build, and a demo build, with no per-screen conditions.',
-        },
-      },
-    ],
-  },
-  {
     id: 'snapclub',
     name: { ko: 'SnapClub', en: 'SnapClub' },
     company: { ko: '호주 포토부스 브랜드 · 외주', en: 'Australian photo booth brand · Freelance' },
     period: { ko: '2026.04 ~ 2026.06, 이후 유지보수', en: 'Apr - Jun 2026, then maintenance' },
     role: { ko: '부스 앱, 관리자, 서버, 장비 연동, 서버 운영 · 2인 팀', en: 'Booth app, admin, server, devices, operations · team of 2' },
     tech: 'Electron, React, TypeScript, NestJS, PostgreSQL, C#, AWS EC2',
-    headline: { ko: '키오스크, 관리자, 서버를 다시 만들어 매장에서 운영 중', en: 'Kiosk, admin, and server rebuilt and running in stores' },
+    headline: { ko: '포토부스 키오스크입니다. 새로 만들었고 지금 3호점까지 열었습니다.', en: 'A photo booth kiosk. I rebuilt it, and the third store is now open.' },
     summary: {
-      ko: '실행 파일과 로그만 남은 기존 키오스크를 분석해 새로 만들었습니다. 카메라, 결제기, 프린터는 C# 프로그램이 제어하고 부스 앱과 통신합니다. 서버 운영과 매장 장애 대응까지 직접 했습니다.',
-      en: 'I analyzed an old kiosk from its binaries and logs and rebuilt it. C# programs control the camera, payment terminal, and printer and talk to the booth app. I also ran the server and handled incidents in the stores.',
+      ko: '실행 파일과 로그만 남은 기존 키오스크를 분석해 새로 만들었습니다. 카메라, 결제기, 프린터는 C# 프로그램이 제어하고 부스 앱과 통신합니다. 서버 운영과 매장 장애 대응까지 직접 했습니다. 지금은 3호점까지 열었고, 팝업 매장도 세 번 넘게 운영했습니다.',
+      en: 'I analyzed an old kiosk from its binaries and logs and rebuilt it. C# programs control the camera, payment terminal, and printer and talk to the booth app. I also ran the server and handled incidents in the stores. The third store is now open, and it has run at more than three pop-ups.',
     },
     project: 'snapclub',
     cases: [
@@ -252,13 +218,130 @@ export const CAREER: CareerWork[] = [
     ],
   },
   {
+    id: 'puus',
+    name: { ko: 'PUUS', en: 'PUUS' },
+    company: { ko: '동훈아이텍 · 정규직 · 고객사 통신사', en: 'Donghun I-Tech · Full-time · telecom client' },
+    period: { ko: '2026.11 ~ 진행 중', en: 'Nov 2026 - In progress' },
+    role: { ko: '프론트엔드 1명 · 4인 팀', en: 'The one frontend developer · team of 4' },
+    tech: 'React, TypeScript, Vite, TanStack Query, Radix UI',
+    headline: { ko: '통신사의 URL 차단 목록 관리 시스템입니다. 서버보다 화면을 먼저 만들었습니다.', en: 'A URL block list manager for a telecom. I built the screens before the server.' },
+    stage: { ko: '1차 화면을 고객사 환경에 설치했고, 2차 화면을 실제 서버에 연결하는 중', en: 'Phase 1 is installed at the client. Phase 2 screens are being connected to the real server' },
+    summary: {
+      ko: '통신사 보안팀이 보안 장비에 내려보낼 URL 차단 목록을 관리하는 시스템입니다. 기존 시스템을 새로 만드는 일이고, 네 명이 한 저장소에서 일하며 저는 프론트엔드를 맡았습니다. URL 관리, 변경 기록, 사용자 관리, 2단계 인증, 접속 IP 제한 화면을 한국어와 영어로 만들고 있습니다.',
+      en: 'A system a telecom security team uses to manage the URL block lists sent to its security devices. It replaces an existing system. Four of us work in one repository, and I own the frontend. I am building URL management, change history, user management, two-factor sign-in, and IP allowlist screens in Korean and English.',
+    },
+    project: 'puus',
+    cases: [
+      {
+        title: { ko: '서버가 나오기 전에 화면을 먼저 만든 방법', en: 'Building screens before the server existed' },
+        problem: {
+          ko: '서버와 화면 개발이 같은 날 시작했습니다. 화면을 만들 때 부를 API가 없었습니다.',
+          en: 'Server and frontend work started on the same day, so there was no API to call while building screens.',
+        },
+        solution: {
+          ko: '데이터 모양을 문서로 먼저 정했습니다. 화면은 api 객체 하나만 부르게 하고, 그 뒤에 가짜 서버(목 API)와 실제 서버를 같은 모양으로 두었습니다. 연결 실패나 잠긴 계정 같은 상황도 가짜 서버에서 만들어 볼 수 있게 했습니다.',
+          en: 'We agreed on the data shapes in documents first. Screens call a single api object, with a mock API and the real API behind it in the same shape. The mock can also produce failures such as a lost connection or a locked account.',
+        },
+        result: {
+          ko: '11월 30일에 가짜 서버로 1차와 2차 화면을 만들었고, 12월 4일부터 준비된 기능 순서대로 실제 서버에 연결했습니다. 연결할 때는 화면 코드를 그대로 두고 메뉴 표시만 바꿉니다. 실패 화면도 서버 없이 미리 확인했습니다.',
+          en: 'The phase 1 and 2 screens were built on the mock by November 30, and from December 4 they were connected to the real server as each feature landed. Connecting keeps the screen code and flips one menu flag. Failure screens were checked ahead of time without a server.',
+        },
+        diagram: {
+          caption: { ko: '화면은 api 객체만 부릅니다', en: 'Screens call only the api object' },
+          steps: [
+            [{ label: { ko: '화면', en: 'Screens' }, note: { ko: '목록, 입력 창, 오류 화면', en: 'Lists, forms, error states' } }],
+            [{ label: { ko: 'api 객체', en: 'api object' }, note: { ko: '문서로 정한 모양 하나', en: 'One shape, fixed in the document' }, strong: true }],
+            [
+              { label: { ko: '가짜 서버', en: 'Mock API' }, note: { ko: '서버가 없을 때, 실패 상황 연습', en: 'Before the server exists, and for failure cases' } },
+              { label: { ko: '실제 서버', en: 'Real API' }, note: { ko: '기능이 준비되면 전환', en: 'Switched on as each feature lands' } },
+            ],
+          ],
+        },
+      },
+      {
+        title: { ko: '1차와 2차 배포를 같은 코드로 내보내기', en: 'Shipping phase 1 and phase 2 from one codebase' },
+        problem: {
+          ko: '1차는 기존 시스템과 함께 돌리는 읽기 전용이고, 2차에서 등록과 수정이 열립니다. 같은 화면이 두 가지 모습으로 나가야 했습니다.',
+          en: 'Phase 1 is read-only and runs next to the old system. Phase 2 opens create and edit. The same screens had to ship in two forms.',
+        },
+        solution: {
+          ko: '배포 차수를 빌드 설정 한 곳에서 정하게 했습니다. 아직 서버가 없는 화면은 메뉴와 주소에서 함께 빠집니다. 버튼을 보여줄지는 역할과 운영 모드를 보는 권한 함수 한 곳에서 판단합니다.',
+          en: 'The phase is set in one build setting. Screens without a server yet are removed from both the menu and the routes. Whether a button shows is decided in one permission function that reads the role and the operating mode.',
+        },
+        result: {
+          ko: '코드 하나에서 1차 빌드, 2차 빌드, 시연용 빌드를 만듭니다. 화면마다 조건문을 따로 넣지 않습니다.',
+          en: 'One codebase produces the phase 1 build, the phase 2 build, and a demo build, with no per-screen conditions.',
+        },
+        diagram: {
+          caption: { ko: '무엇을 내보낼지는 빌드 설정 한 곳에서 정합니다', en: 'One build setting decides what ships' },
+          steps: [
+            [{ label: { ko: '코드 하나', en: 'One codebase' }, note: { ko: '화면마다 조건문 없음', en: 'No per-screen conditions' } }],
+            [{ label: { ko: '빌드 설정', en: 'Build setting' }, note: { ko: '배포 차수, 서버 종류', en: 'Phase and API type' }, strong: true }],
+            [
+              { label: { ko: '1차 빌드', en: 'Phase 1 build' }, note: { ko: '읽기 전용, 실제 서버', en: 'Read-only, real API' } },
+              { label: { ko: '2차 빌드', en: 'Phase 2 build' }, note: { ko: '등록과 수정, 실제 서버', en: 'Create and edit, real API' } },
+              { label: { ko: '시연용 빌드', en: 'Demo build' }, note: { ko: '가짜 서버', en: 'Mock API' } },
+            ],
+          ],
+        },
+      },
+    ],
+  },
+  {
+    id: 'hillmaru',
+    name: { ko: 'GOOS', en: 'GOOS' },
+    company: { ko: '동훈아이텍 · 정규직 · 자사 솔루션', en: 'Donghun I-Tech · Full-time · in-house product' },
+    period: { ko: '2026 ~ 진행 중', en: '2026 - In progress' },
+    role: { ko: '요구사항 수집, 디자인, 프론트엔드', en: 'Requirements, design, frontend' },
+    tech: 'React, TypeScript, Vite, styled-components, Figma',
+    headline: { ko: '골프장 운영 시스템입니다. 시연 후 실제 운영에 채택됐습니다.', en: 'A golf course operations system. It was adopted after my demo.' },
+    stage: { ko: '시연 후 운영에 채택됐고, 파일럿 환경에서 다듬는 중', en: 'Adopted after the demo, now being refined in a pilot environment' },
+    summary: {
+      ko: '골프장 본사, 운영팀, 지점이 예약 현황과 매출을 보고 운영 안건을 결재하는 시스템(Golf Operation OS)입니다. HILLMARU 골프장 현장에 가서 요구사항을 듣고 화면 디자인, 개발, 시연까지 맡았고, 시연 후 실제 운영에 채택됐습니다. 지금은 현황 달력, 안건 결재, 통계, 고객 문자 발송 화면을 만들고 있습니다.',
+      en: 'A system (Golf Operation OS) where golf course headquarters, operations, and branches review bookings and sales and approve operating proposals. I gathered requirements on site at the HILLMARU golf courses, then designed, built, and demoed it, and it was adopted for real operations. I am now building the status calendar, proposal approval, statistics, and customer text message screens.',
+    },
+    project: 'hillmaru',
+    cases: [
+      {
+        title: { ko: '자료를 못 받았는데 "없어요"나 0으로 보이던 화면', en: 'Screens that showed "no data" or 0 when the load had failed' },
+        problem: {
+          ko: '서버 응답이 실패하거나 늦으면 달력, 통계, 알림 화면이 "자료가 없어요"나 0으로 보였습니다. 실제 서버 자료를 못 받았을 때 시연용 숫자가 나오는 곳도 있었습니다.',
+          en: 'When a response failed or was slow, the calendar, statistics, and alerts showed "no data" or 0. In some places demo numbers appeared when real data had not arrived.',
+        },
+        cause: {
+          ko: '화면이 "못 받았다"와 "정말 없다"를 구분하지 않았습니다.',
+          en: 'The screens did not tell "failed to load" apart from "really empty".',
+        },
+        solution: {
+          ko: '모든 화면을 점검해, 못 받은 곳에는 이유와 다시 불러오기 버튼을 넣었습니다. 결재와 안건 올리기는 중간에 끊겨도 같은 것이 두 번 만들어지지 않게 했습니다. 시연용 값은 실제 서버에서는 나오지 않게 했습니다.',
+          en: 'I went through every screen and added the reason and a retry button wherever a load can fail. Approvals and new proposals no longer create duplicates when the connection drops midway. Demo values no longer appear against the real server.',
+        },
+        result: {
+          ko: '자료를 못 받으면 빈 칸과 이유가 나오고, 0은 실제로 0일 때만 보입니다.',
+          en: 'A failed load now shows a blank with the reason, and 0 appears only when the value really is 0.',
+        },
+        diagram: {
+          caption: { ko: '고친 뒤 화면이 구분하는 세 가지', en: 'The three states the screens now tell apart' },
+          steps: [
+            [{ label: { ko: '서버 응답', en: 'Server response' } }],
+            [
+              { label: { ko: '값이 있음', en: 'Has data' }, note: { ko: '값을 그대로 표시', en: 'Show the value' } },
+              { label: { ko: '정말 없음', en: 'Really empty' }, note: { ko: '"없어요" 또는 0', en: '"No data" or 0' } },
+              { label: { ko: '못 받음', en: 'Failed to load' }, note: { ko: '빈 칸, 이유, 다시 불러오기', en: 'Blank, the reason, and retry' }, strong: true },
+            ],
+          ],
+        },
+      },
+    ],
+  },
+  {
     id: 'winnticket',
     name: { ko: '윈앤티켓', en: 'WinnTicket' },
     company: { ko: '티켓 커머스 · 외주', en: 'Ticket commerce · Freelance' },
     period: { ko: '2025.11 ~ 2026.03, 이후 유지보수', en: 'Nov 2025 - Mar 2026, then maintenance' },
     role: { ko: '프론트엔드 전체, 서버 일부 · 3인 팀', en: 'All frontend, part of the server · team of 3' },
     tech: 'React, TypeScript, Tailwind CSS, Spring Boot, MyBatis, PostgreSQL',
-    headline: { ko: '첫 로딩 파일 79% 감소, 결제 문제 2건 해결', en: 'Initial bundle cut by 79%, two payment bugs fixed' },
+    headline: { ko: '티켓 쇼핑몰입니다. 첫 로딩 파일을 79% 줄였습니다.', en: 'A ticket shop. I cut the initial bundle by 79%.' },
     summary: {
       ko: '공연, 레저, 숙박 티켓을 파는 서비스입니다. 쇼핑몰, 관리자, 현장 확인 화면을 React 앱 하나로 만들었습니다. 서버에서는 배너와 채널 관리, 현장 주문 관리 API와 결제 로직 일부를 맡았습니다.',
       en: 'A service selling event, leisure, and lodging tickets. I built the shop, admin, and on-site screens as one React app. On the server I worked on banner and channel management, on-site order APIs, and parts of the payment logic.',
@@ -335,7 +418,7 @@ export const CAREER: CareerWork[] = [
     period: { ko: '2024.03 ~ 2024.08', en: 'Mar - Aug 2024' },
     role: { ko: '프론트엔드 1명 · 3인 팀 (백엔드 1, PM 1)', en: 'The one frontend developer · team of 3 (1 backend, 1 PM)' },
     tech: 'React, TypeScript, WebSocket',
-    headline: { ko: '계약 처리 25분에서 10분, 서명 완료율 52%에서 87%', en: 'Contract time 25 to 10 minutes, completion 52% to 87%' },
+    headline: { ko: '이사 전자계약 앱입니다. 계약 시간을 25분에서 10분으로 줄였습니다.', en: 'An e-contract app for a moving company. Contract time went from 25 to 10 minutes.' },
     summary: {
       ko: '영업사원이 현장에서 쓰던 종이 계약서를 태블릿 웹앱으로 바꿨습니다.',
       en: 'I replaced the paper contracts sales staff used on site with a tablet web app.',
@@ -368,29 +451,13 @@ export const CAREER: CareerWork[] = [
 /* 진행 중이고 아직 풀어 쓴 사례가 없는 일. 한 칸에 짧게 묶어 보여 준다. */
 export const ONGOING: CareerWork[] = [
   {
-    id: 'hillmaru',
-    name: { ko: 'HILLMARU', en: 'HILLMARU' },
-    company: { ko: '동훈아이텍 · 정규직', en: 'Donghun I-Tech · Full-time' },
-    period: { ko: '2026 ~ 진행 중', en: '2026 - In progress' },
-    role: { ko: '요구사항 수집, 디자인, 프론트엔드', en: 'Requirements, design, frontend' },
-    tech: 'React, TypeScript, Figma',
-    headline: { ko: '현장 요구사항부터 시연까지 맡아 운영에 채택', en: 'From on-site requirements to the demo that got it adopted' },
-    stage: { ko: '시연 후 운영에 채택됐고, 이어서 개발하는 중', en: 'Adopted after the demo, development continues' },
-    summary: {
-      ko: '골프장 본사, 운영팀, 지점이 운영 제안과 매출을 함께 보고 결정하는 시스템입니다. 현장에 가서 요구사항을 듣고 화면 디자인, 개발, 시연까지 맡았고, 시연 후 실제 운영에 채택됐습니다. 결재 단계와 조직에 따라 보이는 지점과 할 수 있는 일이 달라지는 화면을 만들고 있습니다.',
-      en: 'A system where golf course headquarters, operations, and branches review proposals and sales together. I gathered requirements on site, then designed, built, and demoed it, and it was adopted for real operations. I am building screens where visible branches and allowed actions change by approval step and organization.',
-    },
-    project: 'hillmaru',
-    cases: [],
-  },
-  {
     id: 'auth-console',
     name: { ko: '인증 관리자 콘솔', en: 'Auth admin console' },
     company: { ko: '동훈아이텍 · 정규직 · 고객사 보험사', en: 'Donghun I-Tech · Full-time · insurance client' },
     period: { ko: '2026.09 ~ 진행 중', en: 'Sep 2026 - In progress' },
     role: { ko: '프론트엔드', en: 'Frontend' },
     tech: 'Next.js, React, TypeScript, styled-components',
-    headline: { ko: '관리자 콘솔을 Next.js로 다시 만드는 중', en: 'Rebuilding an admin console with Next.js' },
+    headline: { ko: '보험사 인증 서버의 관리 화면입니다. Next.js로 다시 만들고 있습니다.', en: 'The admin of an auth server at an insurer. I am rebuilding it with Next.js.' },
     stage: { ko: '공용 컴포넌트와 주요 화면을 먼저 만든 단계', en: 'Shared components and the main screens are built first' },
     summary: {
       ko: '보험사에서 쓰는 인증 서버의 관리자 콘솔을 Next.js로 다시 만들고 있습니다. 사용자, 관리자, 감사 기록, 라이선스 화면을 맡았습니다. 외부 UI 라이브러리 없이 버튼, 표, 폼, 알림 같은 공용 컴포넌트를 직접 만들어 모든 화면에 씁니다.',
@@ -406,7 +473,7 @@ export const ONGOING: CareerWork[] = [
     period: { ko: '2026.12 ~ 진행 중', en: 'Dec 2026 - In progress' },
     role: { ko: '기획안, 디자인, 프론트엔드, 관리자 화면', en: 'Proposal, design, frontend, admin' },
     tech: 'HTML, CSS, JavaScript',
-    headline: { ko: '시안 다섯 개와 관리자 화면까지 직접 제작', en: 'Five design drafts plus an admin, all built myself' },
+    headline: { ko: '시안 다섯 개를 만들어 비교했고, 관리자 화면도 만들었습니다.', en: 'I made five drafts to compare and built the admin too.' },
     stage: { ko: '다섯 번째 시안을 기준으로 다듬는 중', en: 'Refining the fifth draft' },
     summary: {
       ko: '회사 홈페이지를 새로 만들고 있습니다. 시안 다섯 개를 만들어 비교했고, 지금은 다섯 번째 시안을 기준으로 다듬고 있습니다. 개발자가 아니어도 글, 메뉴, 메인 화면 구성을 고칠 수 있게 관리자 화면도 함께 만들었습니다. 관리자 화면은 사용성 점검표를 만들어 넓은 화면과 휴대폰에서 하나씩 확인했습니다.',
@@ -429,8 +496,8 @@ export const TEAM_NOTES: AiNote[] = [
   {
     title: { ko: '고객 요청은 화면으로 만들어 확인받습니다', en: 'I turn client requests into screens to confirm them' },
     body: {
-      ko: 'PUUS는 12월 고객사 방문 때 받은 요청 세 건(국가 표시, 긴 주소 보기와 복사, 화면 안 설명 문구)을 먼저 화면으로 만들어 검토받고 반영했습니다. HILLMARU는 현장에서 요구사항을 직접 듣고 시연했고, 시연 후 운영에 채택됐습니다.',
-      en: 'On PUUS, three requests from a client visit in December (country display, viewing and copying long addresses, in-screen help text) were built as screens first, reviewed, then shipped. On HILLMARU I gathered requirements on site and ran the demo that led to its adoption.',
+      ko: 'PUUS는 12월 고객사 방문 때 받은 요청 세 건(국가 표시, 긴 주소 보기와 복사, 화면 안 설명 문구)을 먼저 화면으로 만들어 검토받고 반영했습니다. GOOS는 골프장 현장에서 요구사항을 직접 듣고 시연했고, 시연 후 운영에 채택됐습니다.',
+      en: 'On PUUS, three requests from a client visit in December (country display, viewing and copying long addresses, in-screen help text) were built as screens first, reviewed, then shipped. On GOOS I gathered requirements on site at the golf courses and ran the demo that led to its adoption.',
     },
   },
   {
@@ -475,8 +542,8 @@ export const AI_NOTES: AiNote[] = [
   {
     title: { ko: 'AI 기능을 제품에 넣어 봤습니다', en: 'I have shipped AI features' },
     body: {
-      ko: '청년 정책을 말 한마디로 찾아 주는 카카오톡 AI용 MCP 서버를 혼자 만들어 배포했습니다. HILLMARU에는 AI 챗봇 모듈을 넣었고, API 키가 브라우저에 드러나지 않게 서버를 거쳐 호출하도록 했습니다.',
-      en: 'I built and deployed an MCP server that lets a KakaoTalk AI search youth policies in plain language. In HILLMARU I added an AI chatbot module that calls the model through the server so the API key never reaches the browser.',
+      ko: '청년 정책을 말 한마디로 찾아 주는 카카오톡 AI용 MCP 서버를 혼자 만들어 배포했습니다. GOOS에는 질문에 그래프로 답하는 AI 비서를 시연용으로 만들었고, 1차 출시 범위에서는 뺐습니다.',
+      en: 'I built and deployed an MCP server that lets a KakaoTalk AI search youth policies in plain language. For GOOS I built a demo AI assistant that answers with charts. It was left out of the first release.',
     },
     project: 'youth-jupjup',
   },
